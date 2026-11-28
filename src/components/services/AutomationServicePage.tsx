@@ -1,90 +1,93 @@
-import type { ReactNode } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import {
+  ArrowDownLeft,
+  ArrowLeft,
   ArrowUpLeft,
+  BellRing,
   Bot,
+  ChartNoAxesCombined,
+  Check,
+  ClipboardCheck,
+  CodeXml,
+  FileSpreadsheet,
+  LayoutGrid,
+  Layers3,
+  Link2,
+  ListChecks,
   PackageOpen,
-  Plus,
+  Rocket,
+  Search,
+  Send,
+  Settings2,
   ShieldCheck,
+  ShoppingCart,
+  Workflow,
+  Wrench,
 } from "lucide-react";
+import { ContactForm, FormField, FormSubmit } from "@/components/ContactForm";
+import { automationServiceId } from "@/lib/service-routes";
 import { lookupContent } from "@/server/content";
-import { AutomationDemo, AutomationMotion } from "./AutomationMotion";
+import { AutomationDemo, AutomationQuestions } from "./AutomationInteractions";
 import { automationTemplateImages } from "./automation-template-images";
-import {
-  automationFaq,
-  automationProcess,
-  automationServices,
-} from "./automation-copy";
+import { automationProcess, automationServices } from "./automation-copy";
 import styles from "./AutomationServicePage.module.css";
 
-const inquiryHref = "/contact?service=connect";
+const artPath = "/brand/services/automation";
+const serviceIcons = [
+  Send,
+  BellRing,
+  ShoppingCart,
+  Link2,
+  FileSpreadsheet,
+  Workflow,
+  ChartNoAxesCombined,
+  CodeXml,
+];
+const processIcons = [
+  Search,
+  ListChecks,
+  Settings2,
+  Workflow,
+  ClipboardCheck,
+  Rocket,
+];
 const shortcuts = [
-  { id: "telegram", title: "ربات تلگرام", label: "ثبت درخواست" },
-  { id: "orders", title: "خودکارسازی سفارش‌ها", label: "فروشگاه و انبار" },
-  { id: "integrations", title: "اتصال سیستم‌ها", label: "حسابداری و API" },
-  { id: "spreadsheets", title: "اکسل و گزارش‌ها", label: "فایل و داده" },
+  { href: "/services/software", title: "نرم‌افزار اختصاصی", icon: Settings2 },
+  { href: "/services/support", title: "پشتیبانی و توسعه مستمر", icon: Rocket },
+  { href: "/services/rescue", title: "رفع باگ و توسعه پروژه‌ها", icon: Wrench },
+  {
+    href: "#automation-services",
+    title: "ربات‌ها و خودکارسازی",
+    icon: Layers3,
+  },
+  { href: "/work", title: "مشاهده نمونه‌کارهای رایکد", icon: LayoutGrid },
 ];
 const related = [
-  ["software", "طراحی نرم‌افزار اختصاصی"],
-  ["build", "طراحی سایت و فروشگاه"],
-  ["data", "داده و ابزارهای کاری"],
-  ["rescue", "رفع باگ و توسعه پروژه"],
-  ["continue", "پشتیبانی و توسعه مستمر"],
+  ["/services/telegram-bot-development", "ربات تلگرام"],
+  ["#automation-notifications", "اطلاع‌رسانی خودکار"],
+  ["/services/data-tools", "ابزارهای اکسل و داده"],
+  ["#automation-integrations", "اتصال سیستم‌ها"],
+  ["/services/software", "نرم‌افزار اختصاصی"],
+  ["/services/build", "طراحی سایت و فروشگاه"],
 ];
-
-function number(index: number) {
-  return (index + 1).toLocaleString("fa-IR", { minimumIntegerDigits: 2 });
-}
-
-function Rail({ index, label }: { index: number; label: string }) {
-  return (
-    <div className={styles.rail} aria-hidden="true">
-      <span>{number(index - 1)}</span>
-      <small>{label}</small>
-    </div>
-  );
-}
-
-function Section({
-  id,
-  index,
-  label,
-  title,
-  accent,
-  description,
-  blue = false,
-  children,
-}: {
-  id: string;
-  index: number;
-  label: string;
-  title: string;
-  accent: string;
-  description?: string;
-  blue?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      className={`${styles.sheet} ${blue ? styles.blue : ""}`}
-      aria-labelledby={`${id}-title`}
-    >
-      <div className={styles.inner}>
-        <Rail index={index} label={label} />
-        <header className={styles.sectionHead} data-reveal>
-          <h2 id={`${id}-title`}>
-            {title}{" "}
-            <em>{accent}</em>
-          </h2>
-          {description && <p>{description}</p>}
-        </header>
-        {children}
-      </div>
-    </section>
-  );
-}
+const decisions = [
+  [
+    "ربات تلگرام یا پنل وب؟",
+    "ربات برای ثبت و پیگیری سریع مناسبه. پنل برای کار روزانه با جدول‌ها، گزارش‌ها و دسترسی کارکنان جا داره.",
+    Bot,
+  ],
+  [
+    "ابزار آماده یا اختصاصی؟",
+    "ابزارهای آماده رو بررسی می‌کنیم. برای فرآیند خاص یا اتصال به نرم‌افزار داخلی، می‌تونیم ابزار اختصاصی بسازیم.",
+    PackageOpen,
+  ],
+  [
+    "اطلاعات و دسترسی‌ها",
+    "دسترسی‌های لازم رو مشخص می‌کنیم و برای کارهای حساس می‌تونیم تأیید انسانی و ثبت خطا داشته باشیم.",
+    ShieldCheck,
+  ],
+] as const;
 
 export async function AutomationServicePage() {
   const { content: telegram } = await lookupContent(
@@ -95,131 +98,115 @@ export async function AutomationServicePage() {
 
   return (
     <main className={styles.page} data-automation-page dir="rtl">
-      <AutomationMotion />
-      <header className={`${styles.hero} ${styles.blue}`}>
-        <div className={styles.inner}>
-          <Rail index={0} label="SERVICES" />
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <h1>
-                <span>ربات‌ها و</span> <span>خودکارسازی کارها</span>
-              </h1>
-              <p>
-                ثبت سفارش، ارسال پیامک و جابه‌جایی اطلاعات بین فروشگاه، حسابداری
-                و فایل‌ها رو بسپار به سیستمی که خودش انجامشون می‌ده.
-              </p>
-              <div className={styles.actions}>
-                <Link href={inquiryHref} data-fill-button className={styles.primary}>
-                  می‌خوام کارهام خودکار بشن{" "}
-                  <ArrowUpLeft size={17} aria-hidden="true" />
-                </Link>
-                <a href="#automation-services" data-secondary-action>
-                  ببین چه چیزهایی می‌شه ساخت
-                </a>
-              </div>
+      <header className={styles.hero}>
+        <div className={styles.heroGrid}>
+          <div className={styles.heroCopy}>
+            <h1>
+              ربات‌ها و<br />
+              خودکارسازی کارها
+            </h1>
+            <p>
+              ثبت سفارش، ارسال پیامک و جابه‌جایی اطلاعات بین فروشگاه، حسابداری و
+              فایل‌ها رو بسپار به سیستمی که خودش انجامشون می‌ده.
+            </p>
+            <div className={styles.actions}>
+              <a
+                className={styles.primary}
+                href="#automation-inquiry"
+                data-fill-button
+              >
+                درباره کار توضیح می‌دم
+              </a>
+              <Link className={styles.secondary} href="/services">
+                همه خدمات رایکد <ArrowLeft size={17} aria-hidden="true" />
+              </Link>
             </div>
-            <nav
-              className={styles.shortcuts}
-              aria-label="پرش به خدمات خودکارسازی"
-            >
-              {shortcuts.map(({ id, title, label }) => (
-                <a key={id} href={`#automation-${id}`}>
-                  <span className={styles.code}>
-                    {number(
-                      automationServices.findIndex(
-                        (service) => service.id === id,
-                      ),
-                    )}
-                  </span>
-                  <strong>{title}</strong>
-                  <small>{label}</small>
-                </a>
-              ))}
-            </nav>
           </div>
-          <nav className={styles.indexStrip} aria-label="بخش‌های صفحه">
-            <a href="#automation-services">
-              <small>زیرخدمت‌ها</small>
-              <strong>۸ مسیر خودکارسازی</strong>
-            </a>
-            <a href="#automation-examples">
-              <small>کاربردها</small>
-              <strong>مسیر تعاملی</strong>
-            </a>
-            <a href="#automation-process">
-              <small>همکاری</small>
-              <strong>مراحل اجرا</strong>
-            </a>
-            <a href="#automation-questions">
-              <small>هزینه و جزئیات</small>
-              <strong>پرسش‌های متداول</strong>
-            </a>
-          </nav>
+          <Image
+            className={styles.heroArt}
+            src={`${artPath}/hero-dashboard.webp`}
+            alt=""
+            width={960}
+            height={720}
+            sizes="(max-width: 640px) 90vw, (max-width: 1100px) 46vw, 580px"
+            preload
+          />
         </div>
+        <nav
+          className={styles.shortcuts}
+          aria-label="دسترسی به خدمات و نمونه‌کارهای رایکد"
+        >
+          {shortcuts.map(({ href, title, icon: Icon }) => (
+            <Link key={href} href={href}>
+              <span className={styles.icon}>
+                <Icon size={23} aria-hidden="true" />
+              </span>
+              {title}
+            </Link>
+          ))}
+        </nav>
       </header>
 
-      <Section
+      <section
         id="automation-services"
-        index={1}
-        label="زیرخدمت‌ها"
-        title="چه ابزارهایی"
-        accent="می‌تونیم بسازیم؟"
-        description="از یک ربات تلگرام تا فرآیندی که سفارش، انبار و حسابداری رو به هم وصل می‌کنه. برای هر خدمت ببین چه چیزی وارد می‌شه و چه نتیجه‌ای می‌گیری."
+        className={styles.servicesSection}
+        aria-labelledby="automation-services-title"
       >
+        <div className={styles.sectionHeading}>
+          <h2 id="automation-services-title">
+            چه ابزارهایی می‌تونیم بسازیم<span>؟</span>
+          </h2>
+          <p>
+            از یک ربات تلگرام تا فرآیندی که سفارش، انبار و حسابداری رو به هم وصل
+            می‌کنه. راه‌حل رو متناسب با نیاز و ابزارهای فعلی‌ت طراحی می‌کنیم.
+          </p>
+        </div>
         <div className={styles.services}>
           {automationServices.map(
             (
               { id, title, intro, items, input, output, tools, condition },
               index,
             ) => {
+              const Icon = serviceIcons[index];
+              const detailHref =
+                id === "telegram" && telegram
+                  ? `/services/${telegram.slug}`
+                  : id === "spreadsheets"
+                    ? "/services/data-tools"
+                    : undefined;
               return (
                 <article
                   id={`automation-${id}`}
                   className={styles.service}
                   key={id}
-                  data-reveal
                 >
+                  <span className={styles.serviceIcon}>
+                    <Icon size={23} aria-hidden="true" />
+                  </span>
                   <div className={styles.serviceCopy}>
-                    <span className={styles.code}>{number(index)}</span>
                     <h3>{title}</h3>
                     <p>{intro}</p>
-                    {id === "telegram" && telegram && (
-                      <Link
-                        className={styles.textLink}
-                        href={`/services/${telegram.slug}`}
-                      >
-                        جزئیات ساخت ربات تلگرام{" "}
-                        <ArrowUpLeft size={15} aria-hidden="true" />
-                      </Link>
-                    )}
-                    {id === "spreadsheets" && (
-                      <Link className={styles.textLink} href="/services/data">
-                        داده و ابزارهای کاری{" "}
-                        <ArrowUpLeft size={15} aria-hidden="true" />
-                      </Link>
-                    )}
                   </div>
-                  <ul className={styles.serviceList}>
-                    {items.map((item, itemIndex) => (
+                  <ul className={styles.serviceList} role="list">
+                    {items.map((item) => (
                       <li key={item}>
-                        <span className={styles.code} aria-hidden="true">
-                          {number(itemIndex)}
-                        </span>
+                        <Check size={16} aria-hidden="true" />
                         {item}
                       </li>
                     ))}
                   </ul>
-                  <div className={`${styles.spec} ${styles.crosshair}`}>
-                    <div className={styles.diagram} aria-hidden="true">
-                      <Image
-                        src={automationTemplateImages[index]}
-                        alt=""
-                        fill
-                        sizes="(max-width: 540px) 100vw, 360px"
-                      />
-                      <span className={styles.code}>{number(index)}</span>
-                      <span className={styles.imageTag}>FRAMER / {number(index + 1)}</span>
-                    </div>
+                  <div className={styles.servicePhoto}>
+                    <Image
+                      src={automationTemplateImages[index]}
+                      alt=""
+                      fill
+                      sizes="(max-width: 620px) 90vw, (max-width: 950px) 42vw, 330px"
+                    />
+                  </div>
+                  <details className={styles.serviceDetails}>
+                    <summary aria-label={`جزئیات ${title}`}>
+                      <ArrowDownLeft size={17} aria-hidden="true" />
+                    </summary>
                     <dl>
                       <div>
                         <dt>ورودی</dt>
@@ -234,125 +221,194 @@ export async function AutomationServicePage() {
                         <dd>{tools}</dd>
                       </div>
                     </dl>
-                    <p className={styles.specNote}>{condition}</p>
-                  </div>
+                    <p>{condition}</p>
+                    {detailHref && (
+                      <Link className={styles.textLink} href={detailHref}>
+                        مطالعه بیشتر{" "}
+                        <ArrowUpLeft size={15} aria-hidden="true" />
+                      </Link>
+                    )}
+                  </details>
                 </article>
               );
             },
           )}
         </div>
-      </Section>
+      </section>
 
-      <Section
-        id="automation-examples"
-        index={2}
-        label="کاربردها"
-        title="یک اتفاق،"
-        accent="چند کار مرتبط"
-        blue
-        description="یک موقعیت رو انتخاب کن و ببین سیستم از کجا شروع می‌کنه، چی رو بررسی می‌کنه و چه خروجی‌هایی می‌سازه."
+      <section
+        id="automation-inquiry"
+        className={styles.inquiry}
+        aria-labelledby="automation-inquiry-title"
+        data-action-banner="quiet"
       >
-        <div className={styles.manual} data-reveal>
-          <p>
-            <strong>الان</strong> سفارش رو توی حسابداری وارد می‌کنی، موجودی رو
-            چک می‌کنی و جداگانه پیام می‌فرستی.
-          </p>
-          <p>
-            <strong>بعد از اتصال</strong> ثبت سفارش می‌تونه همین کارها رو
-            به‌ترتیب شروع کنه. مرحله‌هایی که تصمیم‌گیری می‌خوان، برای تأیید به
-            مسئولشون می‌رسن.
-          </p>
+        <div className={styles.inquiryIntro}>
+          <Image
+            className={styles.inquiryArt}
+            src={`${artPath}/inquiry-checklist.webp`}
+            alt=""
+            width={440}
+            height={440}
+            sizes="(max-width: 640px) 125px, 172px"
+          />
+          <div>
+            <h2 id="automation-inquiry-title">
+              یک توافق، <span>شروع کار مرتب</span>
+            </h2>
+            <p>
+              کوتاه بگو الان این کار رو چطور انجام می‌دی و چه نتیجه‌ای می‌خوای.
+              برای بررسی مسیر و زمان‌بندی باهات تماس می‌گیریم.
+            </p>
+          </div>
         </div>
-        <div data-reveal>
-          <AutomationDemo />
-        </div>
-      </Section>
+        <ContactForm
+          className={styles.form}
+          messageContext={{ field: "Collaboration", label: "نوع همکاری" }}
+        >
+          <input type="hidden" name="Service" value={automationServiceId} />
+          <label className={styles.projectField}>
+            عنوان و توضیح پروژه
+            <FormField
+              as="input"
+              name="Message"
+              placeholder="مثلاً ثبت خودکار سفارش‌های فروشگاه در حسابداری"
+              required
+              minLength={10}
+              maxLength={3000}
+            />
+          </label>
+          <label>
+            نوع همکاری
+            <FormField as="select" name="Collaboration">
+              <option value="پروژه‌ای">پروژه‌ای</option>
+              <option value="مستمر">مستمر</option>
+              <option value="نیاز به مشاوره">نیاز به مشاوره</option>
+            </FormField>
+          </label>
+          <label>
+            نام شما
+            <FormField
+              as="input"
+              name="Name"
+              autoComplete="name"
+              required
+              maxLength={160}
+            />
+          </label>
+          <label>
+            شماره تماس
+            <FormField
+              as="input"
+              name="Phone"
+              type="tel"
+              autoComplete="tel"
+              required
+              maxLength={40}
+            />
+          </label>
+          <FormSubmit type="submit" className={styles.primary}>
+            ارسال درخواست
+          </FormSubmit>
+        </ContactForm>
+      </section>
 
-      <Section
+      <section
         id="automation-process"
-        index={3}
-        label="همکاری"
-        title="از همون کاری شروع کنیم"
-        accent="که بیشتر وقتت رو می‌گیره"
-        description="مثلاً اول انتقال سفارش‌ها به اکسل رو خودکار کنیم. بعد، اگر نیاز بود، اعلان یا اتصال به حسابداری رو اضافه می‌کنیم."
+        className={styles.workflow}
+        aria-labelledby="automation-process-title"
       >
-        <ol className={`${styles.process} ${styles.crosshair}`} data-reveal>
-          {automationProcess.map(([title, description], index) => (
-            <li key={title}>
-              <span className={styles.code}>{number(index)}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
+        <header className={styles.workflowHeading}>
+          <h2 id="automation-process-title">
+            از همون کاری شروع کنیم
+            <br />
+            <span>که بیشتر وقتت رو می‌گیره</span>
+          </h2>
+          <p>
+            کارهای تکراری رو مرحله‌به‌مرحله خودکار می‌کنیم تا وقت بیشتری برای
+            کارهای مهم‌تر کسب‌وکارت داشته باشی.
+          </p>
+        </header>
+        <div className={styles.steps}>
+          {automationProcess.map(([title, description], index) => {
+            const Icon = processIcons[index];
+            return (
+              <article key={title}>
+                <span className={styles.icon}>
+                  <Icon size={21} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              </article>
+            );
+          })}
+          {decisions.map(([title, description, Icon]) => (
+            <article key={title}>
+              <span className={styles.icon}>
+                <Icon size={21} aria-hidden="true" />
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </article>
           ))}
-        </ol>
-        <div className={styles.decision} data-reveal>
-          <article>
-            <Bot size={24} aria-hidden="true" />
-            <h3>ربات تلگرام یا پنل وب؟</h3>
-            <p>
-              ربات برای ثبت و پیگیری سریع مناسبه. پنل برای کار روزانه با
-              جدول‌ها، گزارش‌ها و دسترسی کارکنان جا داره. می‌شه مشتری در ربات
-              درخواست بده و مدیر توی پنل بررسیش کنه.
-            </p>
-          </article>
-          <article>
-            <PackageOpen size={24} aria-hidden="true" />
-            <h3>ابزار آماده یا اختصاصی؟</h3>
-            <p>
-              اگر ابزار آماده نیازت رو پوشش می‌ده، همون رو بررسی می‌کنیم. فرآیند
-              خاص، اتصال به نرم‌افزار داخلی یا کنترل داده‌ها می‌تونه طراحی
-              اختصاصی رو منطقی کنه.
-            </p>
-          </article>
-          <article>
-            <ShieldCheck size={24} aria-hidden="true" />
-            <h3>اطلاعات و دسترسی‌ها</h3>
-            <p>
-              فقط اطلاعات و دسترسی‌های لازم رو مشخص می‌کنیم. برای مراحل حساس
-              می‌شه تأیید انسانی، توقف و ثبت خطا گذاشت. رمز عبور یا توکن ربات رو
-              در فرم عمومی وارد نکن.
-            </p>
-          </article>
         </div>
-      </Section>
+        <section
+          id="automation-examples"
+          className={styles.example}
+          aria-labelledby="automation-examples-title"
+        >
+          <h3 id="automation-examples-title">نمونه یک جریان خودکار</h3>
+          <AutomationDemo />
+        </section>
+      </section>
 
-      <Section
+      <section
         id="automation-questions"
-        index={4}
-        label="هزینه و جزئیات"
-        title="هزینه، دسترسی‌ها"
-        accent="و سؤال‌های رایج"
-        description="هزینه به تعداد مراحل، اتصال‌ها، امکانات پنل، حجم داده و شرایط نگهداری بستگی داره. هزینه سرویس‌هایی مثل پیامک یا میزبانی جدا مشخص می‌شه."
+        className={styles.questions}
+        aria-labelledby="automation-questions-title"
       >
-        <div className={styles.faq} data-public-faq data-reveal>
-          {automationFaq.map(([question, answer]) => (
-            <details key={question}>
-              <summary>
-                {question}
-                <Plus size={18} aria-hidden="true" />
-              </summary>
-              <p>{answer}</p>
-            </details>
-          ))}
+        <div className={styles.questionsGrid}>
+          <div>
+            <h2 id="automation-questions-title">
+              هزینه، دسترسی‌ها و <span>سؤال‌های رایج</span>
+            </h2>
+            <p>
+              هزینه به مراحل، اتصال‌ها، امکانات پنل و شرایط نگهداری بستگی داره.
+              هزینه سرویس‌هایی مثل پیامک یا میزبانی جدا مشخص می‌شه.
+            </p>
+            <AutomationQuestions />
+          </div>
+          <Image
+            className={styles.questionsArt}
+            src={`${artPath}/faq-bubbles.webp`}
+            alt=""
+            width={580}
+            height={580}
+            sizes="(max-width: 640px) 130px, 320px"
+          />
         </div>
-        <div className={styles.related} data-reveal>
-          <h3>خدمات مرتبط</h3>
-          <ul>
-            {related.map(([slug, title]) => (
-              <li key={slug}>
-                <Link href={`/services/${slug}`}>
-                  {title}
-                  <ArrowUpLeft size={15} aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
+        <nav className={styles.related} aria-label="خدمات مرتبط با خودکارسازی">
+          <strong>خدمات مرتبط</strong>
+          <ul role="list">
+            {related
+              .filter(
+                ([href]) =>
+                  telegram || href !== "/services/telegram-bot-development",
+              )
+              .map(([href, title]) => (
+                <li key={href}>
+                  <Link href={href}>{title}</Link>
+                </li>
+              ))}
           </ul>
-          <Link className={styles.textLink} href="/work">
-            مشاهده پروژه‌های رایکد{" "}
-            <ArrowUpLeft size={15} aria-hidden="true" />
+          <Link href="/services" className={styles.textLink}>
+            مشاهده همه خدمات <ArrowLeft size={15} aria-hidden="true" />
           </Link>
-        </div>
-      </Section>
+        </nav>
+      </section>
     </main>
   );
 }

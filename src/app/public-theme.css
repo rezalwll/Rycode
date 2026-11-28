@@ -303,7 +303,10 @@ html.dark:has(.rycode-public) {
 }
 /* Tint only decorative service illustrations; photos and logos retain their colors. */
 .rycode-public
-  img:is([src*="/brand/services/"], [src*="%2Fbrand%2Fservices%2F"]) {
+  img:is([src*="/brand/services/"], [src*="%2Fbrand%2Fservices%2F"]):not(
+    [src*="/brand/services/automation/"],
+    [src*="%2Fbrand%2Fservices%2Fautomation%2F"]
+  ) {
   filter: hue-rotate(220deg) saturate(0.35) brightness(1.05) !important;
 }
 @media (max-width: 639px) {
