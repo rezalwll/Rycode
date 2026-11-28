@@ -13925,6 +13925,10 @@ html body {
   position: relative;
   overflow: visible;
 }
+/* Keep the project copy and gallery aligned below the compact header. */
+.framer-KWZQu :is(.framer-1xkf4yz, .framer-ei1yql, .framer-4ckpkf, .framer-9p6543) {
+  top: calc(var(--header-scrolled-height, 60px) + 17px);
+}
 .framer-KWZQu .framer-1xkf4yz {
   z-index: 1;
   flex-flow: column;
@@ -13938,7 +13942,6 @@ html body {
   padding: 0;
   display: flex;
   position: sticky;
-  top: 20px;
   overflow: visible;
 }
 .framer-KWZQu .framer-ywyqyr {
@@ -14081,7 +14084,6 @@ html body {
   padding: 0;
   display: flex;
   position: sticky;
-  top: 20px;
 }
 .framer-KWZQu .framer-1ur3v6h-container {
   aspect-ratio: 0.837209;
@@ -14117,7 +14119,6 @@ html body {
   padding: 0;
   display: flex;
   position: sticky;
-  top: 20px;
 }
 .framer-KWZQu .framer-1hrvm8r-container,
 .framer-KWZQu .framer-rn8pjv-container,
