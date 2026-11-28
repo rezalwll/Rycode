@@ -5,6 +5,7 @@ export async function HomeFAQSection() {
   const { t } = await getTranslations();
   return (
     <FaqSection
+      home
       entries={[
         {
           question: t("How long does a typical project take?"),

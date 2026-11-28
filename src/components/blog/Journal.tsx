@@ -82,11 +82,6 @@ export async function Journal({
                 {fa ? "انتخاب سردبیر" : "Featured reads"}
               </h2>
             </div>
-            <span>
-              {fa
-                ? "پاسخ‌هایی برای سؤال‌های پیش از سفارش"
-                : "Useful answers before your next project"}
-            </span>
           </div>
           <div className={styles.featured}>
             {featured.map((article, i) => (

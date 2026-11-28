@@ -1,13 +1,34 @@
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  Code2,
+  Gauge,
+  Layers3,
+  Lightbulb,
+  Rocket,
+  ShieldCheck,
+  UsersRound,
+  Workflow,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ActionBannerArt } from "@/components/content/ActionBannerArt";
+import { ProjectInvite } from "@/components/content/ProjectInvite";
 import { Reveal } from "@/components/Motion";
 import { ServiceArtwork } from "@/components/services/ServiceArtwork";
 import { getTranslations } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
 import { aboutCopy, capabilityLinks } from "./copy";
 import styles from "./about.module.css";
+
+const principleIcons = [
+  Lightbulb,
+  Layers3,
+  Code2,
+  Gauge,
+  UsersRound,
+  ShieldCheck,
+];
+const audienceIcons = [Rocket, Building2, Workflow];
 
 export async function generateMetadata() {
   const { locale } = await getTranslations();
@@ -36,10 +57,8 @@ function SectionHeading({
       duration={650}
       initialOpacity={0.55}
     >
-      <div>
-        <h2 id={id}>{title}</h2>
-        {description && <p className={styles.description}>{description}</p>}
-      </div>
+      <h2 id={id}>{title}</h2>
+      {description && <p className={styles.description}>{description}</p>}
     </Reveal>
   );
 }
@@ -53,28 +72,24 @@ export default async function AboutPage() {
 
   return (
     <main className={styles.page} dir={locale === "fa" ? "rtl" : "ltr"}>
-      <div className={styles.shell}>
-        <header className={styles.hero}>
+      <div className={styles.heroBand}>
+        <header className={`${styles.shell} ${styles.hero}`}>
           <div className={styles.heroIntro}>
             <Reveal duration={700} initialOpacity={0.55}>
               <h1>
-                {copy.headline[0]} <em>{copy.headline[1]}</em>
+                {copy.headline[0]} <span>{copy.headline[1]}</span>
               </h1>
               <p className={styles.heroDescription}>{copy.intro}</p>
               <div className={styles.actions}>
-                <Link
-                  data-fill-button
-                  className={styles.button}
-                  href={href("/contact")}
-                >
+                <Link className={styles.button} href={href("/contact")}>
                   {copy.contact}
-                  <ArrowUpRight
+                  <ArrowRight
                     size={16}
                     className={styles.arrow}
                     aria-hidden="true"
                   />
                 </Link>
-                <Link data-secondary-action href={href("/services")}>
+                <Link data-secondary-action="pill" href={href("/services")}>
                   {copy.services}
                 </Link>
               </div>
@@ -96,32 +111,35 @@ export default async function AboutPage() {
             </a>
           </div>
         </header>
+      </div>
 
+      <div className={styles.identityBand}>
         <section
-          className={`${styles.section} ${styles.identity}`}
+          className={`${styles.shell} ${styles.section} ${styles.identity}`}
           aria-labelledby="about-identity"
         >
           <div>
-            <SectionHeading
-              id="about-identity"
-              title={copy.identity.title}
-            />
+            <SectionHeading id="about-identity" title={copy.identity.title} />
             <div className={styles.identityCopy}>
               {copy.identity.description.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
           </div>
-          <div className={`${styles.photo} ${styles.detailPhoto}`}>
-            <Image
-              src="/brand/project-rescue/code-workspace.webp"
-              alt={copy.photoAlts[1]}
-              fill
-              sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1200px) 36vw, 430px"
-            />
+          <div className={styles.detailFrame}>
+            <div className={`${styles.photo} ${styles.detailPhoto}`}>
+              <Image
+                src="/brand/project-rescue/code-workspace.webp"
+                alt={copy.photoAlts[1]}
+                fill
+                sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1200px) 44vw, 510px"
+              />
+            </div>
           </div>
         </section>
+      </div>
 
+      <div className={styles.shell}>
         <section
           className={styles.section}
           id="approach"
@@ -130,14 +148,21 @@ export default async function AboutPage() {
           <SectionHeading
             id="about-principles"
             title={copy.principles.title}
+            description={copy.principles.description}
           />
-          <ul className={styles.principles}>
-            {copy.principles.items.map(([title, description]) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
+          <ul className={styles.featureGrid}>
+            {copy.principles.items.map(([title, description], index) => {
+              const Icon = principleIcons[index];
+              return (
+                <li className={styles.featureCard} key={title}>
+                  <span className={styles.cardIcon}>
+                    <Icon size={23} aria-hidden="true" />
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
@@ -148,6 +173,7 @@ export default async function AboutPage() {
           <SectionHeading
             id="about-capabilities"
             title={copy.capabilities.title}
+            description={copy.capabilities.description}
           />
           <ul className={styles.capabilities}>
             {capabilityLinks.map(({ image, path }, index) => {
@@ -158,13 +184,17 @@ export default async function AboutPage() {
                     <ServiceArtwork
                       src={image}
                       className={styles.capabilityPhoto}
+                      framing="card"
                       sizes="(max-width: 560px) 94vw, (max-width: 900px) 46vw, (max-width: 1200px) 23vw, 275px"
                     />
                     <div className={styles.capabilityCopy}>
+                      <span className={styles.stepNumber} aria-hidden="true">
+                        {formatNumber.format(index + 1)}
+                      </span>
                       <h3>{title}</h3>
                       <p>{description}</p>
                       <span className={styles.linkIcon} aria-hidden="true">
-                        <ArrowUpRight className={styles.arrow} size={16} />
+                        <ArrowRight className={styles.arrow} size={16} />
                       </span>
                     </div>
                   </Link>
@@ -182,18 +212,24 @@ export default async function AboutPage() {
           <SectionHeading
             id="about-process"
             title={copy.process.title}
+            description={copy.process.description}
           />
-          <ol className={styles.steps}>
+          <div className={styles.steps}>
             {copy.process.items.map(([title, description], index) => (
-              <li key={title}>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  {formatNumber.format(index + 1)}
-                </span>
-                <h3>{title}</h3>
+              <details
+                className={styles.step}
+                name="about-process-steps"
+                key={title}
+                open={index === 0}
+              >
+                <summary>
+                  {title}
+                  <span className={styles.toggle} aria-hidden="true" />
+                </summary>
                 <p>{description}</p>
-              </li>
+              </details>
             ))}
-          </ol>
+          </div>
         </section>
 
         <section className={styles.section} aria-labelledby="about-fit">
@@ -202,49 +238,31 @@ export default async function AboutPage() {
             title={copy.fit.title}
             description={copy.fit.description}
           />
-          <ul className={styles.audiences}>
-            {copy.fit.items.map(([title, description]) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
+          <ul className={styles.featureGrid}>
+            {copy.fit.items.map(([title, description], index) => {
+              const Icon = audienceIcons[index];
+              return (
+                <li className={styles.featureCard} key={title}>
+                  <span className={styles.cardIcon}>
+                    <Icon size={23} aria-hidden="true" />
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
-        <section
-          id="next-step"
-          className={styles.closing}
-          aria-labelledby="about-closing"
-          data-action-banner="centered"
-          data-closing-banner="standard"
-        >
-          <div className={styles.closingBody}>
-            <SectionHeading
-              id="about-closing"
-              title={copy.closing.title}
-              description={copy.closing.description}
-            />
-            <div className={styles.closingActions}>
-              <Link
-                data-fill-button
-                className={styles.button}
-                href={href("/contact")}
-              >
-                {copy.closing.action}
-                <ArrowUpRight
-                  size={16}
-                  className={styles.arrow}
-                  aria-hidden="true"
-                />
-              </Link>
-              <Link data-secondary-action href={href("/services")}>
-                {copy.services}
-              </Link>
-            </div>
-          </div>
-          <ActionBannerArt />
-        </section>
+        <div id="next-step" className={styles.closing}>
+          <ProjectInvite
+            id="about-closing"
+            title={copy.closing.title}
+            description={copy.closing.description}
+            primary={{ href: href("/contact"), label: copy.closing.action }}
+            secondary={{ href: href("/services"), label: copy.services }}
+          />
+        </div>
       </div>
     </main>
   );

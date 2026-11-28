@@ -1,18 +1,18 @@
 const capabilityLinks = [
   {
-    image: "/brand/channel-services/capabilities/build.webp",
+    image: "/brand/home-service-cards/online-store.webp",
     path: "/services/build",
   },
   {
-    image: "/brand/channel-services/capabilities/rescue.webp",
+    image: "/brand/home-service-cards/website-support.webp",
     path: "/services/rescue",
   },
   {
-    image: "/brand/channel-services/capabilities/connect.webp",
-    path: "/services/connect",
+    image: "/brand/home-service-cards/workflow-automation.webp",
+    path: "/services/integrations-bots",
   },
   {
-    image: "/brand/channel-services/capabilities/grow.webp",
+    image: "/brand/home-service-cards/technical-seo.webp",
     path: "/services/grow",
   },
 ] as const;
@@ -28,12 +28,13 @@ type AboutCopy = {
   contact: string;
   services: string;
   identity: { title: string; description: readonly string[] };
-  principles: { title: string; items: readonly Entry[] };
+  principles: { title: string; description: string; items: readonly Entry[] };
   capabilities: {
     title: string;
+    description: string;
     items: readonly [Entry, Entry, Entry, Entry];
   };
-  process: { title: string; items: readonly Entry[] };
+  process: { title: string; description: string; items: readonly Entry[] };
   fit: {
     title: string;
     description: string;
@@ -53,8 +54,8 @@ export const aboutCopy = {
     intro:
       "فکر، دقت و تصمیم‌های درست هم هست. ما توی رایکد اول مسئله رو می‌فهمیم، راه مناسب رو پیدا می‌کنیم و چیزی می‌سازیم که واقعاً به کار بیاد.",
     photoAlts: [
-      "میز کار روشن با لپ‌تاپ و دفتر یادداشت کنار پنجره",
-      "صفحه کد روی لپ‌تاپ کنار دفتر یادداشت",
+      "میز کار چوبی و صندلی سبز در فضای روشن کنار پنجره",
+      "لپ‌تاپ با صفحهٔ کدنویسی روی میز کار",
     ],
     photoNote: "اول مسئله، بعد راه‌حل",
     contact: "بیا درباره پروژه‌ات حرف بزنیم",
@@ -67,7 +68,9 @@ export const aboutCopy = {
       ],
     },
     principles: {
-      title: "چند چیز که توی رایکد برامون مهمه",
+      title: "توی رایکد چطور کار می‌کنیم؟",
+      description:
+        "از اولین گفت‌وگو تا تحویل، تصمیم‌ها رو بر اساس نیاز واقعی پروژه می‌گیریم",
       items: [
         [
           "اول مسئله رو بفهمیم",
@@ -97,6 +100,8 @@ export const aboutCopy = {
     },
     capabilities: {
       title: "از ساختن تا بهتر کردن",
+      description:
+        "بسته به مرحله‌ای که پروژه‌ات در اون قرار داره، می‌تونیم در ساخت، اصلاح، اتصال یا توسعه همراهت باشیم",
       items: [
         [
           "می‌سازیم",
@@ -118,6 +123,7 @@ export const aboutCopy = {
     },
     process: {
       title: "از یک گفت‌وگوی ساده شروع می‌کنیم",
+      description: "مراحل همکاری رو ببین و هر مرحله‌ای رو که می‌خوای باز کن",
       items: [
         [
           "تو از مسئله میگی",
@@ -142,7 +148,7 @@ export const aboutCopy = {
       ],
     },
     fit: {
-      title: "لازم نیست همه‌چیز رو از اول بدونی",
+      title: "رایکد برای چه کسانی مناسبه؟",
       description:
         "از یک اصلاح محدود تا طراحی یک محصول اختصاصی، اول نیاز، امکانات فنی و شرایط همکاری رو بررسی می‌کنیم.",
       items: [
@@ -161,7 +167,7 @@ export const aboutCopy = {
       ],
     },
     closing: {
-      title: "پروژه‌ات رو برامون تعریف کن",
+      title: "پروژه‌ات رو با رایکد تعریف کن",
       description:
         "بگو چه چیزی می‌خوای بسازی یا کدوم کار رو می‌خوای ساده‌تر کنی. اگه سایت یا نرم‌افزاری داری که درست کار نمی‌کنه، لینک و شرح کوتاهی از مشکل رو بفرست.",
       action: "ثبت درخواست پروژه",
@@ -173,8 +179,8 @@ export const aboutCopy = {
     intro:
       "It takes thought, care, and good decisions. At RYCODE, we start by understanding the problem, find the right approach, and build something people can use.",
     photoAlts: [
-      "A sunlit workspace with a laptop and notebook by the window",
-      "A laptop showing code beside a notebook",
+      "A wooden desk and green chair in a sunlit workspace",
+      "A laptop showing code on a wooden desk",
     ],
     photoNote: "Start with the problem",
     contact: "Let’s talk about your project",
@@ -189,6 +195,8 @@ export const aboutCopy = {
     },
     principles: {
       title: "What matters to us at RYCODE",
+      description:
+        "From the first conversation to delivery, we make decisions around what the project needs.",
       items: [
         [
           "Understand the problem first",
@@ -218,6 +226,8 @@ export const aboutCopy = {
     },
     capabilities: {
       title: "From building to improving",
+      description:
+        "We can build, fix, connect, or improve your product at the stage you’re in.",
       items: [
         [
           "We build",
@@ -239,6 +249,7 @@ export const aboutCopy = {
     },
     process: {
       title: "We start with a simple conversation",
+      description: "Explore each step to see what working together looks like.",
       items: [
         [
           "Tell us what you’re dealing with",
@@ -263,7 +274,7 @@ export const aboutCopy = {
       ],
     },
     fit: {
-      title: "You don’t need all the answers up front",
+      title: "Who do we work with?",
       description:
         "From a targeted fix to a custom product, we start by reviewing the need, technical options, and terms of working together.",
       items: [

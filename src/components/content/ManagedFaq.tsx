@@ -18,6 +18,7 @@ export async function ManagedFaq({
   if (!rows.length) return children;
   return (
     <FaqSection
+      home={scope === "home"}
       entries={rows.map(({ question, answer }) => ({ question, answer }))}
     />
   );

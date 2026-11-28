@@ -1,0 +1,54 @@
+.intro {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-block-start: clamp(1rem, 1.8vw, 1.75rem);
+  text-align: start;
+}
+
+.intro h2 {
+  position: relative;
+  margin: 0;
+  padding-inline-start: clamp(0.75rem, 1.5vw, 1.25rem);
+  font-size: var(--public-section-title-size);
+  font-weight: 750;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.intro h2::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.28em 0.23em;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(var(--brand-blue), var(--brand-blue-wash));
+}
+
+.intro h2 span {
+  display: block;
+  color: light-dark(#22618e, #91cefa);
+}
+
+.intro p {
+  max-inline-size: 46em;
+  margin: 0.85rem 0 0;
+  color: var(--ui-muted);
+  font-size: var(--public-section-copy-size);
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+
+.intro a {
+  flex: none;
+}
+
+@media (max-width: 809px) {
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -124,8 +124,8 @@
   border: 0;
   padding: 13px 17px;
   border-radius: 9px;
-  background: var(--brand-blue);
-  color: var(--brand-on-blue);
+  background: color-mix(in srgb, var(--brand-blue) 50%, #003461);
+  color: #fff;
   font: inherit;
   font-size: var(--public-secondary-action-size);
   font-weight: 600;
@@ -133,7 +133,11 @@
   transition: background-color 180ms;
 }
 .search button:is(:hover, :focus-visible) {
-  background: var(--brand-blue-hover);
+  background: color-mix(in srgb, var(--brand-blue) 30%, #003461);
+}
+.search button:focus-visible {
+  outline: 2px solid var(--ui-ink);
+  outline-offset: 2px;
 }
 .terminal {
   overflow: hidden;
