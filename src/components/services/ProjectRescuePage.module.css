@@ -15,9 +15,9 @@
 }
 
 .container {
-  width: min(1240px, calc(100% - 80px));
+  width: var(--public-content-width);
   margin-inline: auto;
-  padding-block: 24px clamp(55px, 8vw, 100px);
+  padding-block: 16px var(--public-section-space);
 }
 
 .page :is(h1, h2, h3, p, ul, ol) {
@@ -89,9 +89,9 @@
 }
 
 .introContainer {
-  width: min(1440px, calc(100% - clamp(48px, 10vw, 160px)));
+  width: var(--public-content-width);
   margin-inline: auto;
-  padding-block: 20px clamp(36px, 5vw, 76px);
+  padding-block: 16px var(--public-section-space);
 }
 
 .heroNav {
@@ -129,8 +129,8 @@
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(26px, 4.2vw, 70px);
-  margin-block: clamp(25px, 3vw, 48px) 0;
+  gap: clamp(16px, 3vw, 42px);
+  margin-block: clamp(14px, 2vw, 28px) 0;
 }
 
 .sectionHeading,
@@ -179,8 +179,10 @@
 .heroVisual {
   position: relative;
   isolation: isolate;
+  width: min(100%, var(--public-hero-media-width));
+  justify-self: center;
   min-width: 0;
-  aspect-ratio: 1.28;
+  aspect-ratio: 1.4;
 }
 
 .heroVisual::before {
@@ -359,7 +361,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 2.2vw, 28px);
-  padding-block: clamp(30px, 5.2vw, 64px);
+  padding-block: var(--public-section-space);
   border-block-start: 1px solid var(--rescue-line);
 }
 
@@ -816,7 +818,6 @@
 
 @media (max-width: 820px) {
   .introContainer {
-    width: min(660px, calc(100% - 36px));
     padding-block-start: 16px;
   }
 
@@ -824,17 +825,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .heroVisual {
-    width: min(100%, 620px);
-    margin-inline: auto;
-  }
 }
 
 @media (max-width: 760px) {
-  .container {
-    width: calc(100% - 36px);
-  }
-
   .closing,
   .faq,
   .inquiryGrid,

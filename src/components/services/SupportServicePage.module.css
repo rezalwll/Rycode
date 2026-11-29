@@ -5,9 +5,6 @@
   --support-muted: light-dark(#566674, #b7c4d3);
   --support-line: light-dark(#dce7ef, #405064);
   --support-tint: light-dark(#eef7ff, #253447);
-  --support-content-width: min(1120px, calc(100% - 80px));
-  --support-section-space: clamp(28px, 4vw, 56px);
-  --support-card-padding: clamp(14px, 1.8vw, 24px);
   --ui-ink: var(--support-ink);
   color: var(--support-ink);
   background: var(--ui-surface, #fff);
@@ -16,7 +13,7 @@
 
 .shell,
 .heroShell {
-  width: var(--support-content-width);
+  width: var(--public-content-width);
   margin-inline: auto;
 }
 .page :is(h1, h2, h3, p, dl, dd, ol, ul) {
@@ -212,14 +209,14 @@
 .models > article {
   min-width: 0;
   background: var(--ui-surface, #fff);
-  padding: var(--support-card-padding);
+  padding: var(--public-card-padding);
 }
 .heroPanel {
   isolation: isolate;
   position: relative;
   overflow: clip;
   min-width: 0;
-  padding: var(--support-card-padding);
+  padding: var(--public-card-padding);
   border: 1px solid light-dark(#f5f9fd, #3b5570);
   border-radius: 18px;
   background: light-dark(#ffffffed, #202e3e);
@@ -331,7 +328,7 @@
 }
 
 .section {
-  padding-block: var(--support-section-space);
+  padding-block: var(--public-section-space);
   border-block-start: 1px solid var(--support-line);
 }
 .sectionHead {
@@ -553,7 +550,7 @@
   display: grid;
   align-content: center;
   gap: 10px;
-  padding: var(--support-card-padding);
+  padding: var(--public-card-padding);
 }
 .scenarioCopy h3 {
   font-size: var(--public-card-title-size);
@@ -683,18 +680,12 @@
 }
 
 @media (max-width: 920px) {
-  .page {
-    --support-content-width: calc(100% - 48px);
-  }
   .process,
   .qualityGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 760px) {
-  .page {
-    --support-content-width: min(640px, calc(100% - 40px));
-  }
   .heroNav {
     gap: 8px 12px;
   }

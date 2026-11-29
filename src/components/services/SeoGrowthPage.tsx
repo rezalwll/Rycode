@@ -70,7 +70,7 @@ export function SeoGrowthPage() {
                 src="/brand/seo-growth/search-analysis.webp"
                 alt="لپ‌تاپ با تحلیل جست‌وجو کنار نقشه صفحات سایت"
                 fill
-                sizes="(max-width: 760px) 100vw, 55vw"
+                sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
                 preload
               />
             </div>

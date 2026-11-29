@@ -111,7 +111,7 @@ export function SoftwareServicePage() {
                 src="/brand/software-service/desktop-workspace.webp"
                 alt="مانیتور و میز کار در نور پنجره"
                 fill
-                sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1384px) 52vw, 710px"
+                sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
                 preload
               />
             </div>

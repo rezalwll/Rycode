@@ -69,7 +69,7 @@ export function CorporateWebsitePage() {
                 alt="نمای دسکتاپ و موبایل یک سایت شرکتی صنعتی"
                 fill
                 loading="eager"
-                sizes="(max-width: 520px) calc(100vw - 32px), (max-width: 850px) calc(100vw - 64px), (max-width: 1300px) 53vw, 670px"
+                sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
               />
             </div>
           </figure>

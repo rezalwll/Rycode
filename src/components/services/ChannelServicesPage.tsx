@@ -102,7 +102,7 @@ export function ChannelServicesPage({
               src="/brand/channel-services/hero-workspace.webp"
               alt=""
               fill
-              sizes="(max-width: 700px) 94vw, (max-width: 1500px) 54vw, 770px"
+              sizes="(max-width: 700px) min(82vw, 288px), (max-width: 760px) 288px, 416px"
               fetchPriority="high"
             />
           </div>
@@ -179,7 +179,7 @@ export function ChannelServicesPage({
                       <ServiceArtwork
                         src={item.image}
                         className={styles.detailMedia}
-                        sizes="(max-width: 809px) calc(100vw - 74px), (max-width: 979px) calc(100vw - 86px), (max-width: 1300px) 36vw, 440px"
+                        sizes="(max-width: 979px) calc(100vw - 76px), 350px"
                         framing="card"
                       />
                     </article>

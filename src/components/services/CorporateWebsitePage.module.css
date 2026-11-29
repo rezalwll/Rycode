@@ -16,11 +16,11 @@
   text-wrap: balance;
 }
 .shell {
-  width: min(1376px, calc(100% - 80px));
+  width: var(--public-content-width);
   margin-inline: auto;
 }
 .heroShell {
-  width: min(1240px, calc(100% - 64px));
+  width: var(--public-content-width);
   margin-inline: auto;
 }
 .heroNav {
@@ -54,8 +54,8 @@
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
-  gap: clamp(24px, 6vw, 80px);
-  padding-block: clamp(46px, 8vw, 100px);
+  gap: clamp(16px, 3vw, 42px);
+  padding-block: var(--public-section-space);
 }
 .heroCopy {
   display: grid;
@@ -117,6 +117,8 @@
   background: light-dark(#edf7fd, #253447);
 }
 .heroImage {
+  width: min(100%, var(--public-hero-media-width));
+  margin-inline: auto;
   aspect-ratio: 16 / 10;
   border-radius: 18px;
 }
@@ -129,7 +131,7 @@
 }
 .section,
 .journeySection {
-  padding-block: clamp(52px, 8vw, 96px);
+  padding-block: var(--public-section-space);
   border-block-start: 1px solid var(--line);
 }
 .journeySection {
@@ -140,7 +142,7 @@
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: end;
   gap: 7px 30px;
-  margin-block-end: clamp(22px, 3.2vw, 45px);
+  margin-block-end: clamp(14px, 2vw, 24px);
 }
 .sectionIntro h2 {
   margin: 0;
@@ -230,7 +232,7 @@
   animation: preview-in 220ms ease-out both;
 }
 .typeImage {
-  min-height: 320px;
+  min-height: 220px;
 }
 .typeImage figcaption {
   position: absolute;
@@ -243,7 +245,7 @@
 }
 .typeDetails {
   align-self: center;
-  padding: clamp(15px, 2.3vw, 30px);
+  padding: var(--public-card-padding);
 }
 .typeDetails h3 {
   font-size: var(--public-card-title-size);
@@ -332,7 +334,7 @@
   background: var(--ui-surface, #fff);
 }
 .features li {
-  padding: clamp(15px, 2.3vw, 30px);
+  padding: var(--public-card-padding);
   border-inline-end: 1px solid var(--line);
   border-block-end: 1px solid var(--line);
 }
@@ -531,9 +533,6 @@
   }
 }
 @media (max-width: 850px) {
-  .shell {
-    width: calc(100% - 48px);
-  }
   .hero,
   .sectionIntro,
   .types,
@@ -553,10 +552,6 @@
   }
 }
 @media (max-width: 520px) {
-  .shell,
-  .heroShell {
-    width: calc(100% - 32px);
-  }
   .features,
   .process,
   .journeySteps,

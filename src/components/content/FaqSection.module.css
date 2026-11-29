@@ -1,6 +1,6 @@
 .section {
   width: 100%;
-  padding: 88px 32px;
+  padding: var(--public-section-space) var(--public-gutter);
   background: var(--ui-surface, #fff);
   color: var(--ui-ink, #1a1a1a);
 }
@@ -184,9 +184,6 @@
   flex: none;
 }
 @media (max-width: 639px) {
-  .section {
-    padding: 60px 20px;
-  }
   .intro {
     margin-bottom: 28px;
   }

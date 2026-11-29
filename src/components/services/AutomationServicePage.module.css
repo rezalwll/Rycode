@@ -5,7 +5,7 @@
   --soft: var(--brand-blue-wash);
   --accent: var(--brand-blue);
   --surface: var(--ui-surface);
-  --section-width: min(1280px, calc(100% - 64px));
+  --section-width: var(--public-content-width);
   --panel-edge: color-mix(in srgb, var(--accent) 16%, var(--rule));
   width: 100%;
   padding-block-end: clamp(36px, 6vw, 80px);
@@ -46,13 +46,13 @@
 .hero {
   width: var(--section-width);
   margin-inline: auto;
-  padding-block-start: clamp(20px, 4vw, 54px);
+  padding-block-start: clamp(18px, 3vw, 36px);
 }
 .heroGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(22px, 5vw, 82px);
+  gap: clamp(16px, 3vw, 42px);
 }
 .heroCopy h1 {
   font-weight: 800;
@@ -64,9 +64,8 @@
 }
 .heroArt {
   display: block;
-  width: min(100%, 570px);
+  width: min(100%, var(--public-hero-media-width));
   height: auto;
-  max-block-size: 420px;
   object-fit: contain;
   justify-self: center;
 }
@@ -93,7 +92,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-block-size: 94px;
+  min-block-size: 74px;
   padding: 8px;
   border-radius: 14px;
   color: var(--ink);
@@ -122,7 +121,7 @@
 .workflow,
 .questions {
   width: var(--section-width);
-  margin: clamp(32px, 5vw, 68px) auto 0;
+  margin: var(--public-section-space) auto 0;
 }
 .servicesSection {
   position: relative;
@@ -286,7 +285,7 @@
 
 .inquiry,
 .questions {
-  padding: clamp(16px, 3vw, 38px);
+  padding: var(--public-card-padding);
   border: 1px solid var(--panel-edge);
   border-radius: clamp(18px, 3vw, 28px);
   background:
@@ -553,9 +552,6 @@
 }
 
 @media (max-width: 900px) {
-  .page {
-    --section-width: calc(100% - 42px);
-  }
   .service {
     grid-template-columns: 42px minmax(0, 1fr) minmax(0, 0.84fr);
     grid-template-areas: "icon copy photo" "icon list photo" "details details details";
@@ -568,9 +564,6 @@
   }
 }
 @media (max-width: 640px) {
-  .page {
-    --section-width: calc(100% - 32px);
-  }
   .heroGrid,
   .questionsGrid,
   .serviceDetails dl,

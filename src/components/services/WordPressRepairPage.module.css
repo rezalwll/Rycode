@@ -11,7 +11,7 @@
 }
 
 .shell {
-  width: min(1280px, calc(100% - 72px));
+  width: var(--public-content-width);
   margin-inline: auto;
 }
 .page :is(h1, h2, h3, p, ol, fieldset) {
@@ -75,8 +75,8 @@
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
-  gap: clamp(23px, 5vw, 74px);
-  padding-block: clamp(40px, 6.2vw, 87px);
+  gap: clamp(16px, 3vw, 42px);
+  padding-block: var(--public-section-space);
 }
 .intro h1 {
   width: fit-content;
@@ -301,7 +301,7 @@
 }
 
 .section {
-  padding-block: clamp(36px, 5.8vw, 77px);
+  padding-block: var(--public-section-space);
   border-block-start: 1px solid var(--line);
 }
 .sectionIntro {
@@ -309,7 +309,7 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: end;
   gap: 7px 23px;
-  margin-block-end: clamp(20px, 3vw, 34px);
+  margin-block-end: clamp(14px, 2vw, 24px);
 }
 .sectionIntro p {
   max-width: 51ch;
@@ -434,7 +434,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   gap: 20px clamp(18px, 5vw, 63px);
-  padding: clamp(15px, 3.7vw, 50px);
+  padding: var(--public-card-padding);
   border: 1px solid var(--line);
   border-radius: 16px;
   background: light-dark(#f1f8fd, #253447);
@@ -505,23 +505,18 @@
   }
 }
 @media (max-width: 900px) {
-  .shell {
-    width: calc(100% - 48px);
-  }
   .hero {
     grid-template-columns: minmax(0, 1fr);
   }
   .triage {
-    width: min(100%, 670px);
+    width: min(100%, 520px);
+    justify-self: center;
   }
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 670px) {
-  .shell {
-    width: calc(100% - 30px);
-  }
   .sectionIntro,
   .faq,
   .inquiry,

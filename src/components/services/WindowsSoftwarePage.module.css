@@ -44,9 +44,9 @@
   scroll-margin-block-start: 95px;
 }
 .container {
-  width: min(1280px, calc(100% - 64px));
+  width: var(--public-content-width);
   margin-inline: auto;
-  padding-block: 18px clamp(32px, 6vw, 85px);
+  padding-block: 18px var(--public-section-space);
 }
 
 .breadcrumb {
@@ -70,8 +70,8 @@
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
-  gap: clamp(28px, 5.1vw, 74px);
-  padding-block: clamp(38px, 5.8vw, 84px) clamp(30px, 4.3vw, 62px);
+  gap: clamp(16px, 3vw, 42px);
+  padding-block: var(--public-section-space);
 }
 .heroCopy {
   display: grid;
@@ -217,7 +217,7 @@
 }
 .chartBars {
   align-items: end;
-  height: clamp(76px, 10vw, 140px);
+  height: clamp(62px, 7vw, 100px);
   margin-block: 8px 5px;
   border-block-end: 1px solid var(--preview-line);
   background: repeating-linear-gradient(
@@ -285,7 +285,7 @@
 .architecture,
 .process,
 .faq {
-  padding-block: clamp(39px, 6vw, 82px);
+  padding-block: var(--public-section-space);
   border-block-start: 1px solid var(--line);
 }
 .sectionIntro > p,
@@ -416,7 +416,7 @@
   display: grid;
   align-content: center;
   gap: 12px;
-  padding: clamp(18px, 4vw, 54px);
+  padding: var(--public-card-padding);
 }
 .existingCopy p {
   max-width: 48ch;
@@ -545,13 +545,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .productStage {
-    width: min(100%, 740px);
+    width: min(100%, 550px);
+    justify-self: center;
   }
 }
 @media (max-width: 740px) {
-  .container {
-    width: calc(100% - 34px);
-  }
   .sectionHeader,
   .faq,
   .existing {
@@ -570,9 +568,6 @@
   }
 }
 @media (max-width: 480px) {
-  .container {
-    width: calc(100% - 28px);
-  }
   .page :is(.heroGrid, .heroCopy) {
     gap: 18px;
   }

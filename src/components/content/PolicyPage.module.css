@@ -7,9 +7,9 @@
 }
 
 .container {
-  width: min(1152px, calc(100% - 2 * clamp(16px, 4.5vw, 56px)));
+  width: var(--public-content-width);
   margin-inline: auto;
-  padding-block: clamp(30px, 5.5vw, 80px) clamp(58px, 8vw, 114px);
+  padding-block: var(--public-section-space);
 }
 
 .heroCopy h1 {

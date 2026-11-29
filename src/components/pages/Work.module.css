@@ -1,6 +1,23 @@
 .heading {
   color: #fff;
 }
+.page.page :global(.framer-10d3fdc),
+:global(.framer-1ucgqp2:has([data-project-frame])) {
+  padding: var(--public-section-space) var(--public-gutter);
+}
+.page.page :global(.framer-1fqxwy5),
+.detailFrame :global([data-framer-name="Content"]),
+.detailFrame :global([data-framer-name="Title & Text"]) {
+  gap: clamp(22px, 4vw, 42px);
+}
+.page.page :global(.framer-10d3fdc) :global(.framer-1qqezkx) {
+  height: clamp(220px, 28vw, 380px);
+}
+.detailFrame :global([data-framer-name="Image Wrapper"])
+  > :global(:is([data-framer-name="Card Image"], [data-framer-name="Image"]))
+  > div {
+  max-block-size: clamp(240px, 34vw, 420px);
+}
 .page:lang(fa) :global(.framer-18pgrnb) h2 {
   direction: rtl;
 }

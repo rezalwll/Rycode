@@ -18,8 +18,21 @@
 
 /* Public-site palette; brand colors are shared with the app icons and emblem. */
 .rycode-public {
+  --public-content-max: 70rem;
+  --public-gutter: 2.5rem;
+  --public-content-width: min(
+    var(--public-content-max),
+    calc(100% - 2 * var(--public-gutter))
+  );
+  --public-content-inset: max(
+    var(--public-gutter),
+    calc((100% - var(--public-content-max)) / 2)
+  );
+  --public-section-space: clamp(28px, 4vw, 56px);
+  --public-card-padding: clamp(14px, 1.8vw, 24px);
+  --public-hero-media-width: 26rem;
   --closing-banner-width: 60rem;
-  --closing-banner-height: 18rem;
+  --closing-banner-height: 14rem;
   --closing-banner-gutter: 2rem;
   --closing-banner-inline-size: min(
     var(--closing-banner-width),
@@ -309,6 +322,20 @@ html.dark:has(.rycode-public) {
   ) {
   filter: hue-rotate(220deg) saturate(0.35) brightness(1.05) !important;
 }
+@media (max-width: 920px) {
+  .rycode-public {
+    --public-gutter: 1.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .rycode-public {
+    --public-content-max: 40rem;
+    --public-gutter: 1.25rem;
+    --public-hero-media-width: 18rem;
+  }
+}
+
 @media (max-width: 639px) {
   .rycode-public .rycode-header .rycode-header-tools {
     display: none;
@@ -354,6 +381,7 @@ html.dark:has(.rycode-public) {
 @media (max-width: 639px) {
   .rycode-public {
     --closing-banner-gutter: 1.25rem;
+    --closing-banner-height: 0px;
   }
   :root {
     --public-meta-size: var(--public-caption-size);

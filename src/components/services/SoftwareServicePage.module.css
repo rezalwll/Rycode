@@ -16,7 +16,7 @@
 }
 
 .container {
-  width: min(1220px, calc(100% - 64px));
+  width: var(--public-content-width);
   margin-inline: auto;
   padding-block-end: clamp(22px, 3.5vw, 52px);
 }
@@ -91,7 +91,7 @@
 
 .heroGrid,
 .heroLinks {
-  width: min(1320px, calc(100% - 64px));
+  width: var(--public-content-width);
   margin-inline: auto;
 }
 
@@ -99,7 +99,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: clamp(22px, 4.8vw, 74px);
+  gap: clamp(16px, 3vw, 42px);
 }
 
 .heroCopy {
@@ -184,6 +184,8 @@
 .heroVisual {
   position: relative;
   isolation: isolate;
+  width: min(100%, var(--public-hero-media-width));
+  justify-self: center;
   min-inline-size: 0;
   aspect-ratio: 1.55;
   filter: drop-shadow(0 16px 20px light-dark(#204a7a24, #040b1677));
@@ -311,7 +313,7 @@
 .quality,
 .examples,
 .faq {
-  padding-block: clamp(30px, 5.5vw, 70px);
+  padding-block: var(--public-section-space);
   border-block-start: 1px solid var(--line);
 }
 
@@ -343,7 +345,7 @@
 .timeline li,
 .decisions article {
   min-width: 0;
-  padding: clamp(15px, 2vw, 23px);
+  padding: var(--public-card-padding);
   border: 1px solid var(--line);
   border-radius: 15px;
 }
@@ -378,8 +380,8 @@
 
 .serviceIcon {
   display: grid;
-  width: 43px;
-  height: 43px;
+  width: 36px;
+  height: 36px;
   place-items: center;
   border-radius: 10px;
   background: var(--blue-tint);
@@ -391,9 +393,9 @@
 .serviceCard .serviceFeatures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px 20px;
-  margin-block-start: 15px;
-  padding-block-start: 12px;
+  gap: 6px 14px;
+  margin-block-start: 10px;
+  padding-block-start: 9px;
   padding-inline-start: 1em;
   border-block-start: 1px solid var(--line);
   list-style: disc;
@@ -511,7 +513,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-  margin-block-start: clamp(30px, 5.5vw, 70px);
+  margin-block-start: var(--public-section-space);
 }
 .questions {
   border-block-start: 1px solid var(--line);
@@ -532,11 +534,6 @@
 }
 
 @media (max-width: 760px) {
-  .container,
-  .heroGrid,
-  .heroLinks {
-    width: calc(100% - 36px);
-  }
   .heroGrid,
   .quality,
   .examples {
@@ -568,7 +565,12 @@
   .needGrid,
   .serviceGrid,
   .timeline,
-  .decisions,
+  .decisions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 359px) {
   .serviceCard .serviceFeatures {
     grid-template-columns: minmax(0, 1fr);
   }

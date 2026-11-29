@@ -124,7 +124,7 @@ export async function AutomationServicePage() {
             alt=""
             width={960}
             height={720}
-            sizes="(max-width: 640px) 90vw, (max-width: 1100px) 46vw, 580px"
+            sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
             preload
           />
         </div>

@@ -98,7 +98,7 @@ export function WebsiteDesignHero({
             alt={copy.artworkAlt}
             width={829}
             height={558}
-            sizes="(max-width: 630px) calc(100vw - 40px), (max-width: 900px) 590px, (max-width: 1800px) 53vw, 900px"
+            sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
             fetchPriority="high"
             loading="eager"
           />

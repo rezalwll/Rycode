@@ -9,7 +9,7 @@
   line-height: 1.8;
 }
 .shell {
-  width: min(1280px, calc(100% - 72px));
+  width: var(--public-content-width);
   margin-inline: auto;
 }
 .page :is(h1, h2, h3, p, ul, ol, dl, dd, fieldset) {
@@ -75,9 +75,9 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(24px, 5vw, 76px);
+  gap: clamp(16px, 3vw, 42px);
   align-items: center;
-  padding-block: clamp(42px, 6.3vw, 90px);
+  padding-block: var(--public-section-space);
 }
 .hero h1 {
   color: var(--tg-blue);
@@ -326,7 +326,7 @@
 }
 
 .section {
-  padding-block: clamp(37px, 5.8vw, 78px);
+  padding-block: var(--public-section-space);
   border-block-start: 1px solid var(--tg-line);
 }
 .heading {
@@ -334,7 +334,7 @@
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: end;
   gap: 7px 25px;
-  margin-block-end: clamp(21px, 3vw, 34px);
+  margin-block-end: clamp(14px, 2vw, 24px);
 }
 .heading p {
   max-width: 52ch;
@@ -501,7 +501,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 18px clamp(20px, 4vw, 65px);
-  padding: clamp(17px, 3.9vw, 51px);
+  padding: var(--public-card-padding);
   border: 1px solid var(--tg-line);
   border-radius: 17px;
   background: light-dark(#f1f8fd, #253447);
@@ -566,7 +566,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .demo {
-    width: min(100%, 690px);
+    width: min(100%, 520px);
+    justify-self: center;
   }
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -584,9 +585,6 @@
   }
 }
 @media (max-width: 690px) {
-  .shell {
-    width: calc(100% - 32px);
-  }
   .heading,
   .scope,
   .panelPair,
@@ -596,9 +594,6 @@
   }
 }
 @media (max-width: 440px) {
-  .shell {
-    width: calc(100% - 26px);
-  }
   .cards,
   .estimate,
   .formRow {

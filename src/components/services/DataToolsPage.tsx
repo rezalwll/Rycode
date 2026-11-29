@@ -76,7 +76,7 @@ export function DataToolsPage() {
               src="/brand/data-tools/excel-workspace.webp"
               alt="لپ‌تاپ با صفحه اکسل و نمودارهای گزارش"
               fill
-              sizes="(max-width: 760px) 95vw, (max-width: 1480px) 54vw, 780px"
+              sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
               preload
             />
           </div>

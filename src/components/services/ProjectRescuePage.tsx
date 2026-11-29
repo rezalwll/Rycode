@@ -127,7 +127,7 @@ export async function ProjectRescuePage() {
                     src="/brand/project-rescue/hero-code-desk.webp"
                     alt="لپ‌تاپ با ویرایشگر کد روی میز کار"
                     fill
-                    sizes="(max-width: 820px) 92vw, (max-width: 1560px) 48vw, 740px"
+                    sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
                     fetchPriority="high"
                   />
                 </div>

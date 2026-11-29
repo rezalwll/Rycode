@@ -13,7 +13,7 @@
 }
 
 .frame {
-  width: min(1320px, calc(100% - 48px));
+  width: var(--public-content-width);
   margin-inline: auto;
 }
 
@@ -82,7 +82,7 @@
 }
 
 .heroGrid {
-  width: min(1440px, calc(100% - 64px));
+  width: var(--public-content-width);
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
@@ -113,6 +113,8 @@
 
 .heroArt {
   position: relative;
+  width: min(100%, var(--public-hero-media-width));
+  justify-self: center;
   aspect-ratio: 1.67;
 }
 
@@ -444,14 +446,14 @@
 }
 
 .section {
-  padding-block: clamp(42px, 6vw, 84px);
+  padding-block: var(--public-section-space);
   border-block-start: 1px dashed var(--data-line);
 }
 .heading {
   display: grid;
   gap: 8px;
   max-width: 730px;
-  margin-block-end: clamp(20px, 4vw, 38px);
+  margin-block-end: clamp(14px, 2vw, 24px);
 }
 .heading h2,
 .closing h2 {
@@ -524,8 +526,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(20px, 7vw, 100px);
-  padding-block: clamp(26px, 5vw, 66px);
+  gap: clamp(14px, 3vw, 36px);
+  padding-block: clamp(18px, 3.2vw, 40px);
   border-block-start: 1px solid var(--data-line);
 }
 .service:nth-child(even) .sample {
@@ -736,7 +738,6 @@
     display: none;
   }
   .heroGrid {
-    width: calc(100% - 36px);
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
@@ -746,8 +747,6 @@
   }
   .heroArt {
     isolation: isolate;
-    width: min(100%, 590px);
-    justify-self: center;
   }
   .heroArt::before {
     position: absolute;
@@ -776,9 +775,6 @@
 }
 
 @media (max-width: 680px) {
-  .frame {
-    width: calc(100% - 24px);
-  }
   .section {
     padding-inline: 13px;
   }

@@ -12,7 +12,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(180px, 34%);
   align-items: center;
   gap: clamp(12px, 3vw, 36px);
-  padding: clamp(24px, 4vw, 46px);
+  padding: var(--closing-banner-padding);
   scroll-margin-block-start: 90px;
   border: 1px solid var(--invite-border);
   border-radius: clamp(20px, 3vw, 30px);
@@ -84,7 +84,7 @@
 .art {
   position: relative;
   display: grid;
-  min-block-size: 175px;
+  min-block-size: 152px;
   place-items: center;
   pointer-events: none;
 }
@@ -154,7 +154,7 @@
 
   .art {
     grid-row: 1;
-    min-block-size: 112px;
+    min-block-size: 96px;
     justify-self: start;
     inline-size: min(100%, 174px);
   }

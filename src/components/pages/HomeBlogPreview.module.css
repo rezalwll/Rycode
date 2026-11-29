@@ -4,13 +4,13 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: clamp(64px, 7vw, 96px) 32px;
+  padding-block: var(--public-section-space);
   background: var(--home-canvas, #f2f2f2);
   color: var(--ui-ink, #303b48);
   scroll-margin-top: 88px;
 }
 .inner {
-  max-width: 1120px;
+  width: var(--public-content-width);
   margin-inline: auto;
 }
 .header {
@@ -191,9 +191,6 @@
   }
 }
 @media (max-width: 600px) {
-  .preview {
-    padding: 56px 20px;
-  }
   .header {
     align-items: flex-start;
     flex-direction: column;

@@ -6,7 +6,7 @@
   --paper: #ffffff;
   --accent: #ff1a05;
   min-height: 100vh;
-  padding: 132px max(24px, calc((100% - 1180px) / 2)) 110px;
+  padding: var(--public-section-space) var(--public-content-inset);
   background:
     radial-gradient(ellipse 45% 30% at 90% 4%, #ff1a0518, transparent 72%),
     var(--cream);
@@ -28,7 +28,7 @@
   gap: 10px;
   color: #8b8177;
   font-size: var(--public-caption-size);
-  margin-bottom: 70px;
+  margin-bottom: 26px;
 }
 .breadcrumb a {
   color: #444;
@@ -37,11 +37,11 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 78px;
+  gap: clamp(16px, 3vw, 42px);
   align-items: center;
 }
 .heroCopy {
-  padding-block: 30px;
+  padding-block: 14px;
 }
 .hero h1 {
   max-width: 630px;
@@ -107,7 +107,7 @@
 }
 .heroMedia {
   position: relative;
-  min-height: 620px;
+  min-height: 360px;
   margin: 0;
   border-radius: 2px;
   overflow: hidden;
@@ -117,7 +117,7 @@
 .heroMedia img {
   width: 100%;
   height: 100%;
-  min-height: 620px;
+  min-height: 360px;
   display: block;
   object-fit: cover;
   filter: saturate(0.82);
@@ -239,7 +239,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(20px, 3.2vw, 38px);
-  padding-block-start: clamp(42px, 6vw, 82px);
+  padding-block-start: var(--public-section-space);
   border-block-start: 1px solid var(--line);
 }
 .contentAside h2 {
@@ -328,16 +328,13 @@
   color: var(--brand-on-blue);
 }
 @media (max-width: 850px) {
-  .page {
-    padding-top: 115px;
-  }
   .hero {
     grid-template-columns: 1fr;
-    gap: 55px;
+    gap: 24px;
   }
   .heroMedia,
   .heroMedia img {
-    min-height: 480px;
+    min-height: min(360px, 65vw);
   }
   .statement {
     grid-template-columns: 1fr;
@@ -345,16 +342,8 @@
   }
 }
 @media (max-width: 560px) {
-  .page {
-    padding-inline: 20px;
-    padding-bottom: 70px;
-  }
   .breadcrumb {
-    margin-bottom: 42px;
-  }
-  .heroMedia,
-  .heroMedia img {
-    min-height: 390px;
+    margin-bottom: 18px;
   }
   .statement {
     margin-block: 90px;
@@ -375,8 +364,7 @@
     padding: 24px 20px;
   }
   .cta {
-    margin-top: 95px;
-    margin-inline: -20px;
+    margin-top: var(--public-section-space);
   }
 }
 
@@ -712,7 +700,7 @@
   color: #fff;
 }
 .softwarePage .hero {
-  gap: clamp(42px, 7vw, 105px);
+  gap: clamp(16px, 3vw, 42px);
 }
 .softwarePage .hero h1 {
   max-width: 680px;
@@ -747,7 +735,7 @@
 }
 .softwareHeroVisual {
   position: relative;
-  min-height: 620px;
+  min-height: 360px;
   isolation: isolate;
 }
 .softwareGrid {
@@ -1181,7 +1169,7 @@
 }
 @media (max-width: 850px) {
   .softwareHeroVisual {
-    min-height: min(620px, 85vw);
+    min-height: min(360px, 82vw);
   }
   .softwareArchitecture {
     grid-template-columns: 1fr;
@@ -1707,10 +1695,9 @@
   );
 }
 .currentPage .hero {
-  min-height: 680px;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 55px;
+  gap: clamp(16px, 3vw, 42px);
 }
 .currentPage .hero h1 {
   max-width: 740px;
@@ -1742,7 +1729,7 @@
   display: none;
 }
 .currentPage .softwareHeroVisual {
-  min-height: 580px;
+  min-height: 430px;
   border: 1px solid #dfe2dc;
   border-radius: 32px;
   background: #fffefa;
@@ -1967,7 +1954,7 @@
     gap: 48px;
   }
   .currentPage .softwareHeroVisual {
-    min-height: min(580px, 82vw);
+    min-height: min(430px, 82vw);
   }
   .currentPage .moduleGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2054,7 +2041,7 @@
 }
 .rescuePage .hero {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 72px;
+  gap: clamp(16px, 3vw, 42px);
 }
 .rescuePage .hero h1 {
   max-width: 680px;
@@ -2100,7 +2087,7 @@
 }
 .rescueHeroVisual {
   position: relative;
-  min-height: 600px;
+  min-height: 420px;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid #ffffff25;
@@ -2473,7 +2460,7 @@
     gap: 45px;
   }
   .rescueHeroVisual {
-    min-height: min(600px, 82vw);
+    min-height: min(420px, 82vw);
   }
   .findingGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2558,9 +2545,8 @@
   color: var(--ink);
 }
 .connectPage .hero {
-  min-height: 650px;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: clamp(42px, 6vw, 92px);
+  gap: clamp(16px, 3vw, 42px);
 }
 .connectPage .hero h1 {
   max-width: 700px;
@@ -2605,7 +2591,7 @@
 }
 .connectWorkflowVisual {
   position: relative;
-  min-height: 590px;
+  min-height: 430px;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid #cfd5e5;
@@ -3151,7 +3137,7 @@
     gap: 48px;
   }
   .connectWorkflowVisual {
-    min-height: min(590px, 82vw);
+    min-height: min(430px, 82vw);
   }
   .connectProof {
     grid-template-columns: 1fr;
@@ -3310,9 +3296,8 @@
   color: var(--acid);
 }
 .brutalistPage .hero {
-  min-height: 750px;
   grid-template-columns: minmax(0, 1.13fr) minmax(0, 0.87fr);
-  gap: clamp(38px, 5vw, 80px);
+  gap: clamp(16px, 3vw, 42px);
 }
 .brutalistPage .hero h1 {
   max-width: 880px;
@@ -3371,7 +3356,7 @@
   color: var(--brand-on-blue);
 }
 .brutalistPage .connectWorkflowVisual {
-  min-height: 630px;
+  min-height: 450px;
   border: 1px solid #60635e;
   border-radius: 0;
   background: #181a18;
@@ -3748,7 +3733,7 @@
     grid-template-columns: 1fr;
   }
   .brutalistPage .connectWorkflowVisual {
-    min-height: min(630px, 82vw);
+    min-height: min(450px, 82vw);
   }
   .brutalistPage .connectProof {
     grid-template-columns: 1fr;
@@ -3859,9 +3844,8 @@
   color: var(--ink);
 }
 .fintlyPage .hero {
-  min-height: 690px;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
-  gap: clamp(42px, 6vw, 95px);
+  gap: clamp(16px, 3vw, 42px);
 }
 .fintlyPage .hero h1 {
   max-width: 680px;
@@ -3909,7 +3893,7 @@
 }
 .dataDashboardVisual {
   position: relative;
-  min-height: 575px;
+  min-height: 420px;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid #103f39;
@@ -4503,7 +4487,7 @@
     gap: 48px;
   }
   .dataDashboardVisual {
-    min-height: min(575px, 82vw);
+    min-height: min(420px, 82vw);
   }
   .dataStats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4661,9 +4645,9 @@
   color: var(--ink);
 }
 .ledgerPage .hero {
-  min-height: 710px;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 96px);
+  gap: clamp(16px, 3vw, 42px);
+  margin-block-end: var(--public-section-space);
 }
 .ledgerPage .hero h1 {
   max-width: 700px;
@@ -4711,7 +4695,7 @@
 }
 .continueLineVisual {
   position: relative;
-  min-height: 610px;
+  min-height: 430px;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid #b8b3a7;
@@ -5120,7 +5104,7 @@
     gap: 48px;
   }
   .continueLineVisual {
-    min-height: min(610px, 82vw);
+    min-height: min(430px, 82vw);
   }
   .continueServiceRows {
     margin-inline-start: 8%;
@@ -5261,9 +5245,8 @@
   color: var(--brand-blue);
 }
 .seoPage .hero {
-  min-height: 700px;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.97fr);
-  gap: clamp(40px, 6vw, 98px);
+  gap: clamp(16px, 3vw, 42px);
 }
 .seoPage .hero h1 {
   max-width: 690px;
@@ -5312,7 +5295,7 @@
 }
 .growthSearchVisual {
   position: relative;
-  min-height: 610px;
+  min-height: 430px;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid #ffffff2c;
@@ -5769,7 +5752,7 @@
     gap: 48px;
   }
   .growthSearchVisual {
-    min-height: min(610px, 82vw);
+    min-height: min(430px, 82vw);
   }
   .growthSignals {
     grid-template-columns: 1fr;
