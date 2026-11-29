@@ -153,8 +153,8 @@ export const aboutCopy = {
         "از یک اصلاح محدود تا طراحی یک محصول اختصاصی، اول نیاز، امکانات فنی و شرایط همکاری رو بررسی می‌کنیم.",
       items: [
         [
-          "کسب‌وکار کوچک",
-          "برای اولین سایت یا فروشگاه، با امکاناتی شروع می‌کنیم که واقعاً لازم داری.",
+          "راه‌اندازی سایت یا فروشگاه",
+          "اگه می‌خوای کسب‌وکارت رو آنلاین معرفی کنی یا فروش اینترنتی داشته باشی، با هم امکاناتی رو مشخص می‌کنیم که برای شروع لازم داری.",
         ],
         [
           "شرکت یا تیم",
@@ -279,8 +279,8 @@ export const aboutCopy = {
         "From a targeted fix to a custom product, we start by reviewing the need, technical options, and terms of working together.",
       items: [
         [
-          "Small businesses",
-          "Launch your first website or store with the features you actually need.",
+          "Launching a website or online store",
+          "Whether you want to introduce your business online or start selling, we’ll help you choose the features you need to launch.",
         ],
         [
           "Companies and teams",
