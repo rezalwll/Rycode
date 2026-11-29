@@ -17,10 +17,10 @@
   max-inline-size: 100%;
   min-block-size: 44px;
   padding-block: 8px;
-  padding-inline: 42px 5px;
+  padding-inline: calc(var(--secondary-tile-size, 28px) + 14px) 5px;
   background: transparent;
   color: var(--secondary-label-color, var(--ui-ink));
-  font-size: var(--public-secondary-action-size);
+  font-size: var(--secondary-text-size, var(--public-secondary-action-size));
   font-weight: 700;
   line-height: 1.55;
   text-align: start;
@@ -37,15 +37,15 @@
 }
 #main.rycode-public a[data-secondary-action]::before {
   inset-inline-start: 5px;
-  inline-size: 28px;
-  block-size: 28px;
+  inline-size: var(--secondary-tile-size, 28px);
+  block-size: var(--secondary-tile-size, 28px);
   border-radius: 7px;
   background-color: var(--secondary-tile);
   rotate: -9deg;
   transition: background-color 280ms ease, rotate 280ms ease;
 }
 #main.rycode-public a[data-secondary-action]::after {
-  inset-inline-start: 11px;
+  inset-inline-start: calc(5px + (var(--secondary-tile-size, 28px) - 16px) / 2);
   inline-size: 16px;
   block-size: 16px;
   background-color: var(--secondary-arrow);
@@ -97,10 +97,10 @@
   gap: 0 !important;
   width: auto !important;
   max-width: 100%;
-  min-height: 52px !important;
+  min-height: var(--cta-height, 52px) !important;
   height: auto !important;
-  padding-block: 12px !important;
-  padding-inline: 60px 20px !important;
+  padding-block: var(--cta-padding-block, 12px) !important;
+  padding-inline: calc(var(--cta-badge-size, 44px) + 16px) var(--cta-space-end, 20px) !important;
   overflow: hidden !important;
   border: 1px solid var(--cta-border, color-mix(in srgb, var(--brand-blue) 23%, var(--ui-rule))) !important;
   border-radius: 999px !important;
@@ -111,7 +111,7 @@
   color: var(--ui-ink) !important;
   box-shadow: none !important;
   font-family: inherit;
-  font-size: var(--public-action-size) !important;
+  font-size: var(--cta-text-size, var(--public-action-size)) !important;
   font-weight: 600 !important;
   line-height: 26px !important;
   letter-spacing: normal !important;
@@ -133,7 +133,7 @@
   z-index: -1 !important;
   inset: 3px !important;
   inset-inline-end: auto !important;
-  width: 44px !important;
+  width: var(--cta-badge-size, 44px) !important;
   height: auto !important;
   border: 0 !important;
   border-radius: inherit !important;
@@ -148,10 +148,10 @@
   position: absolute !important;
   z-index: 1;
   inset: auto !important;
-  inset-inline-start: 15px !important;
-  top: calc(50% - 10px) !important;
-  width: 20px !important;
-  height: 20px !important;
+  inset-inline-start: calc(3px + (var(--cta-badge-size, 44px) - var(--cta-arrow-size, 20px)) / 2) !important;
+  top: calc(50% - var(--cta-arrow-size, 20px) / 2) !important;
+  width: var(--cta-arrow-size, 20px) !important;
+  height: var(--cta-arrow-size, 20px) !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;

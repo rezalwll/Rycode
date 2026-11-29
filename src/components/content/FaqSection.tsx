@@ -60,26 +60,24 @@ export async function FaqSection({
         {home ? (
           <ProjectInvite
             id="home-project-invite"
-            tone="blue"
+            tone="paper"
             title={
               fa
-                ? "ایده‌ات رو با رایکد در میون بذار"
-                : "Tell RYCODE about your idea"
+                ? "قدم بعدی پروژه‌ات چیه؟"
+                : "What’s next for your project?"
             }
             description={
               fa
-                ? "چه بخوای چیزی از صفر بسازی، چه بخوای محصول فعلی‌ات رو بهتر کنی، دربارهٔ قدم بعدی با هم حرف می‌زنیم"
-                : "Building something new or improving what you already have? Let’s talk through the next step together."
+                ? "از هدفت، زمان‌بندی و چیزی که الان داری بگو. با هم مشخص می‌کنیم از کجا شروع کنیم."
+                : "Tell us what you want to achieve, what you already have, and when you need it. We’ll figure out where to start together."
             }
             primary={{
               href: href("/contact"),
-              label: fa
-                ? "درباره پروژه حرف بزنیم"
-                : "Let’s talk about your project",
+              label: fa ? "شروع گفت‌وگو" : "Start a conversation",
             }}
             secondary={{
               href: href("/services"),
-              label: fa ? "مشاهده خدمات" : "Explore our services",
+              label: fa ? "همه خدمات" : "All services",
             }}
           />
         ) : (
