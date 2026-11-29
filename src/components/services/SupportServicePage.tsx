@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   Check,
   CircleAlert,
-  FolderOpen,
   Layers2,
   Plus,
   Rocket,
@@ -39,12 +38,6 @@ const qualities = [
   ],
 ];
 const stepNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
-const supportNavigation = [
-  { href: "#support-intro", label: "نمای کلی" },
-  { href: "#support-lifecycle", label: "مسیر پروژه" },
-  { href: "#support-services", label: "خدمات" },
-  { href: "#support-faq", label: "پرسش‌های متداول" },
-] as const;
 const supportRequestLabel = "برای پروژه‌ام پشتیبانی می‌خوام";
 
 function requestHref(model?: string) {
@@ -108,19 +101,6 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
     <main dir="rtl" data-support-page className={styles.page}>
       <header className={styles.hero} id="support-intro">
         <div className={styles.heroShell}>
-          <div className={styles.heroNav}>
-            <a className={styles.heroBrand} href="#support-intro">
-              <FolderOpen size={20} aria-hidden="true" />
-              تحویل پروژه
-            </a>
-            <nav aria-label="بخش‌های پشتیبانی پروژه">
-              {supportNavigation.map(({ href, label }) => (
-                <a href={href} key={href}>
-                  {label}
-                </a>
-              ))}
-            </nav>
-          </div>
           <div className={styles.heroLayout}>
             <div className={styles.heroCopy}>
               <h1 className={styles.heroTitle}>

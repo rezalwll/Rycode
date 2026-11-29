@@ -73,54 +73,13 @@
   transform: rotate(-34deg);
 }
 .heroShell {
-  padding-block: 10px clamp(22px, 3vw, 38px);
-}
-.heroNav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-}
-.heroNav nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 3px clamp(4px, 1vw, 14px);
-}
-.heroNav nav a {
-  display: inline-flex;
-  min-block-size: 38px;
-  align-items: center;
-  padding: 5px 10px;
-  border-radius: 9px;
-  font-size: var(--public-secondary-action-size);
-  font-weight: 750;
-  line-height: 1.5;
-}
-.heroNav nav a:first-child,
-.heroNav nav a:hover {
-  color: var(--support-blue);
-  background: light-dark(#dceeff, #294562);
-}
-.heroBrand {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--support-ink);
-  font-size: var(--public-secondary-action-size);
-  font-weight: 800;
-}
-.heroBrand svg {
-  color: var(--support-blue);
-  fill: light-dark(#d3eaff, #2c5476);
+  padding-block: clamp(24px, 2.65vw, 38px) clamp(22px, 3vw, 38px);
 }
 .heroLayout {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: clamp(16px, 3vw, 42px);
   align-items: center;
-  margin-block-start: clamp(14px, 2vw, 28px);
 }
 .heroCopy {
   min-width: 0;
@@ -686,19 +645,6 @@
   }
 }
 @media (max-width: 760px) {
-  .heroNav {
-    gap: 8px 12px;
-  }
-  .heroNav nav {
-    order: 1;
-    width: 100%;
-    column-gap: 4px;
-  }
-  .heroNav nav a {
-    min-block-size: 34px;
-    padding-inline: 6px;
-    font-size: var(--public-card-copy-size);
-  }
   .heroLayout,
   .heroPanels {
     grid-template-columns: minmax(0, 1fr);
