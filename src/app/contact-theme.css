@@ -2,6 +2,8 @@
    Apply Rycode's palette and star accents; account for the in-flow header. */
 .rycode-public .framer-UUxDN {
   --token-7b28ac9f-5add-4a4d-85f4-4841d99bfe0b: var(--ui-rule);
+  --contact-trace-length: 20px;
+  --contact-trace-inset: 5px;
 }
 .rycode-public .framer-UUxDN .framer-zh7igo {
   padding: var(--public-section-space) var(--public-gutter);
@@ -51,8 +53,18 @@
     .framer-1ilmqib,
     .framer-ekdjfg
   ) {
+  container-type: size;
   background-color: light-dark(#dde3eb, #253447);
   overflow: visible;
+}
+.rycode-public .framer-UUxDN :is(.framer-1pmlejd, .framer-5dmamn) {
+  --contact-track-bleed: 940px;
+  left: calc(-1 * var(--contact-track-bleed));
+  right: calc(-1 * var(--contact-track-bleed));
+}
+.rycode-public .framer-UUxDN :is(.framer-1ggja40, .framer-ekdjfg) {
+  --contact-track-extension: 124px;
+  top: calc(-1 * var(--contact-track-extension));
 }
 /* A border on both edges makes a 1px track render 2px wide. Paint its
    actual box instead, so the visible intersection matches the star center. */
@@ -73,14 +85,31 @@
   border-radius: 999px;
 }
 .rycode-public .framer-UUxDN [data-line-trace="x"] {
-  width: 20px;
+  --contact-trace-start: calc(
+    var(--contact-track-bleed) + var(--contact-trace-inset)
+  );
+  /* The rule extends beyond the content frame on both sides. */
+  --trace-distance: max(
+    0px,
+    calc(100cqw - 2 * var(--contact-trace-start) - var(--contact-trace-length))
+  );
+  width: var(--contact-trace-length);
   height: 1.5px;
+  left: var(--contact-trace-start);
   top: -0.25px;
   bottom: auto;
 }
 .rycode-public .framer-UUxDN [data-line-trace="y"] {
+  --contact-trace-start: calc(
+    var(--contact-track-extension, 0px) + var(--contact-trace-inset)
+  );
+  --trace-distance: max(
+    0px,
+    calc(100cqh - var(--contact-trace-start) - var(--contact-trace-length))
+  );
   width: 1.5px;
-  height: 20px;
+  height: var(--contact-trace-length);
+  top: var(--contact-trace-start);
   left: -0.25px;
   right: auto;
 }
@@ -154,6 +183,9 @@
   }
 }
 @media (min-width: 768px) and (max-width: 1199.98px) {
+  .rycode-public .framer-UUxDN :is(.framer-1ggja40, .framer-ekdjfg) {
+    --contact-track-extension: 30px;
+  }
   .rycode-public .framer-UUxDN .framer-zh7igo {
     padding-block-start: 16px;
   }

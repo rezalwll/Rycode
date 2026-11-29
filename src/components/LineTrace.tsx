@@ -5,7 +5,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 type LineTraceProps = {
   className: string;
   axis: "x" | "y";
-  distance: number;
+  distance?: number;
   tabletDistance?: number;
   mobileDistance?: number;
 };
@@ -52,11 +52,13 @@ export function LineTrace({
       data-running="false"
       aria-hidden="true"
       style={
-        {
-          "--trace-desktop": `${distance}px`,
-          "--trace-tablet": `${tabletDistance}px`,
-          "--trace-mobile": `${mobileDistance}px`,
-        } as CSSProperties
+        distance === undefined
+          ? undefined
+          : ({
+              "--trace-desktop": `${distance}px`,
+              "--trace-tablet": `${tabletDistance}px`,
+              "--trace-mobile": `${mobileDistance}px`,
+            } as CSSProperties)
       }
     />
   );

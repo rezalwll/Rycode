@@ -77,14 +77,14 @@ export async function ContactHeroSection({
           data-border="true"
           data-framer-name="Layer"
         >
-          <LineTrace className="framer-bjrpan" axis="x" distance={1094} />
+          <LineTrace className="framer-bjrpan" axis="x" />
         </div>
         <div
           className="framer-5dmamn"
           data-border="true"
           data-framer-name="Layer"
         >
-          <LineTrace className="framer-yy9oih" axis="x" distance={1094} />
+          <LineTrace className="framer-yy9oih" axis="x" />
         </div>
         <div
           className="framer-1ggja40"
@@ -92,12 +92,7 @@ export async function ContactHeroSection({
           data-framer-name="Layer"
         >
           <div className="ssr-variant">
-            <LineTrace
-              className="framer-15p1owo"
-              axis="y"
-              distance={703}
-              mobileDistance={1034}
-            />
+            <LineTrace className="framer-15p1owo" axis="y" />
           </div>
         </div>
         <div
@@ -105,7 +100,7 @@ export async function ContactHeroSection({
           data-border="true"
           data-framer-name="Layer"
         >
-          <LineTrace className="framer-1fweau2" axis="y" distance={703} />
+          <LineTrace className="framer-1fweau2" axis="y" />
         </div>
         <div
           className="framer-ekdjfg"
@@ -113,12 +108,7 @@ export async function ContactHeroSection({
           data-framer-name="Layer"
         >
           <div className="ssr-variant">
-            <LineTrace
-              className="framer-5pmhj6"
-              axis="y"
-              distance={703}
-              mobileDistance={1034}
-            />
+            <LineTrace className="framer-5pmhj6" axis="y" />
           </div>
         </div>
         <div className="framer-1h20kp" data-framer-name="Content">
