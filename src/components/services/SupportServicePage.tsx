@@ -110,7 +110,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
         <div className={styles.heroShell}>
           <div className={styles.heroNav}>
             <a className={styles.heroBrand} href="#support-intro">
-              <FolderOpen size={32} aria-hidden="true" />
+              <FolderOpen size={20} aria-hidden="true" />
               تحویل پروژه
             </a>
             <nav aria-label="بخش‌های پشتیبانی پروژه">
@@ -120,9 +120,6 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
                 </a>
               ))}
             </nav>
-            <Link data-fill-button className={styles.heroNavAction} href={inquiryHref}>
-              {supportRequestLabel}
-            </Link>
           </div>
           <div className={styles.heroLayout}>
             <div className={styles.heroCopy}>
@@ -147,7 +144,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
                 alt=""
                 width={1100}
                 height={880}
-                sizes="(max-width: 760px) 90vw, (max-width: 1570px) 47vw, 740px"
+                sizes="(max-width: 760px) min(65vw, 220px), 390px"
                 fetchPriority="high"
               />
               <svg
