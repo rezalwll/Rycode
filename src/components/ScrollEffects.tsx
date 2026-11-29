@@ -7,8 +7,67 @@ import { usePathname } from "next/navigation";
 export function ScrollEffects() {
   const pathname = usePathname();
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const scroll = new Lenis({ duration: 1.5, syncTouch: false });
+    const scroll = matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? null
+      : new Lenis({ duration: 1.5, syncTouch: false });
+    const handlePageLink = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      )
+        return;
+
+      const link = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (
+        !link ||
+        link.hasAttribute("download") ||
+        (link.target && link.target.toLowerCase() !== "_self")
+      )
+        return;
+
+      const url = new URL(link.href);
+      if (
+        url.origin !== location.origin ||
+        url.pathname !== location.pathname ||
+        url.search !== location.search
+      )
+        return;
+
+      if (!url.hash) {
+        event.preventDefault();
+        if (location.hash) history.pushState(null, "", url);
+        if (scroll) {
+          // Cancel easing and resync with the actual position before jumping.
+          scroll.stop();
+          scroll.start();
+          scroll.scrollTo(0, { immediate: true });
+        } else {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        return;
+      }
+
+      if (!scroll) return;
+      const target = document.getElementById(
+        decodeURIComponent(url.hash.slice(1)),
+      );
+      if (!target) return;
+      event.preventDefault();
+      const margin =
+        Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      scroll.scrollTo(target, { offset: -margin });
+      history.pushState(null, "", url.hash);
+    };
+    document.addEventListener("click", handlePageLink, true);
+    const removeClickListener = () =>
+      document.removeEventListener("click", handlePageLink, true);
+    if (!scroll) return removeClickListener;
+
     let frame = 0;
     const hero = document.querySelector<HTMLElement>(".framer-15gz4dg");
     const intro = document.querySelector<HTMLElement>(".home-intro");
@@ -43,43 +102,11 @@ export function ScrollEffects() {
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    const anchor = (event: MouseEvent) => {
-      const link = (event.target as Element).closest<HTMLAnchorElement>(
-        "a[href]",
-      );
-      if (
-        !link ||
-        event.defaultPrevented ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.shiftKey ||
-        event.altKey
-      )
-        return;
-      const url = new URL(link.href);
-      if (
-        url.origin !== location.origin ||
-        url.pathname !== location.pathname ||
-        url.search !== location.search ||
-        !url.hash
-      )
-        return;
-      const target = document.getElementById(
-        decodeURIComponent(url.hash.slice(1)),
-      );
-      if (!target) return;
-      event.preventDefault();
-      const margin =
-        Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      scroll.scrollTo(target, { offset: -margin });
-      history.pushState(null, "", url.hash);
-    };
-    document.addEventListener("click", anchor, true);
     return () => {
       cancelAnimationFrame(frame);
       scroll.destroy();
       resize.disconnect();
-      document.removeEventListener("click", anchor, true);
+      removeClickListener();
       if (hero) hero.style.transform = "none";
       if (videoFrame) videoFrame.style.transform = "none";
     };
