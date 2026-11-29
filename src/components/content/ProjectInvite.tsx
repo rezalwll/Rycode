@@ -15,20 +15,18 @@ export function ProjectInvite({
   description,
   primary,
   secondary,
-  tone = "light",
 }: {
   id: string;
   title: string;
   description: string;
   primary: InviteLink;
   secondary: InviteLink;
-  tone?: "light" | "paper";
 }) {
   return (
     <section
       className={styles.banner}
       aria-labelledby={id}
-      data-project-invite={tone}
+      data-project-invite="light"
       data-closing-banner="standard"
     >
       <div className={styles.body}>
@@ -43,24 +41,17 @@ export function ProjectInvite({
           </Link>
         </div>
       </div>
-      {tone === "paper" ? (
-        <div className={styles.conversation} aria-hidden="true">
-          <span className={styles.message} />
-          <span className={styles.reply} />
-        </div>
-      ) : (
-        <div className={styles.art} aria-hidden="true">
-          <span className={styles.orbit} />
-          <span className={styles.tile}>
-            <Image
-              src={BRAND_MARK_SRC}
-              alt=""
-              width={BRAND_MARK_WIDTH}
-              height={BRAND_MARK_HEIGHT}
-            />
-          </span>
-        </div>
-      )}
+      <div className={styles.art} aria-hidden="true">
+        <span className={styles.orbit} />
+        <span className={styles.tile}>
+          <Image
+            src={BRAND_MARK_SRC}
+            alt=""
+            width={BRAND_MARK_WIDTH}
+            height={BRAND_MARK_HEIGHT}
+          />
+        </span>
+      </div>
     </section>
   );
 }

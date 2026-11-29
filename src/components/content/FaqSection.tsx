@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ActionBannerArt } from "./ActionBannerArt";
-import { ProjectInvite } from "./ProjectInvite";
+import { BrandBanner } from "./BrandBanner";
 import { ArrowUpLeft, ArrowUpRight, MessageCircle } from "lucide-react";
 import { getTranslations } from "@/lib/i18n-server";
 import styles from "./FaqSection.module.css";
@@ -58,9 +58,9 @@ export async function FaqSection({
           ))}
         </div>
         {home ? (
-          <ProjectInvite
+          <BrandBanner
             id="home-project-invite"
-            tone="paper"
+            className={styles.homeInvite}
             title={
               fa
                 ? "قدم بعدی پروژه‌ات چیه؟"
@@ -71,15 +71,16 @@ export async function FaqSection({
                 ? "از هدفت، زمان‌بندی و چیزی که الان داری بگو. با هم مشخص می‌کنیم از کجا شروع کنیم."
                 : "Tell us what you want to achieve, what you already have, and when you need it. We’ll figure out where to start together."
             }
-            primary={{
-              href: href("/contact"),
-              label: fa ? "شروع گفت‌وگو" : "Start a conversation",
-            }}
-            secondary={{
-              href: href("/services"),
-              label: fa ? "همه خدمات" : "All services",
-            }}
-          />
+          >
+            <div className={styles.homeInviteActions}>
+              <Link data-fill-button href={href("/contact")}>
+                {fa ? "شروع گفت‌وگو" : "Start a conversation"}
+              </Link>
+              <Link data-secondary-action href={href("/services")}>
+                {fa ? "همه خدمات" : "All services"}
+              </Link>
+            </div>
+          </BrandBanner>
         ) : (
           <div
             className={styles.help}
