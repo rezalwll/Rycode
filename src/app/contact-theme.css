@@ -10,10 +10,6 @@
   gap: clamp(16px, 3vw, 42px);
   padding: var(--public-card-padding);
 }
-.rycode-public .framer-UUxDN .framer-v5sqzd {
-  gap: clamp(36px, 9vw, 120px);
-  padding: var(--public-card-padding);
-}
 .rycode-public .framer-UUxDN :is(.framer-7whc3i, .framer-lknqqb) {
   gap: clamp(16px, 2.5vw, 28px);
 }
