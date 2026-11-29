@@ -66,38 +66,6 @@
   animation: enter 550ms ease-out both;
 }
 
-.copy .back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7em;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: var(--public-secondary-action-size);
-  font-weight: 700;
-  line-height: 1.55;
-  text-align: center;
-  text-decoration: none;
-  transition: background-color 200ms ease, border-color 200ms ease,
-    box-shadow 200ms ease;
-}
-
-.copy .back:focus-visible {
-  outline: 2px solid var(--brand-blue);
-  outline-offset: 4px;
-}
-
-.copy .back {
-  min-block-size: 44px;
-  padding-inline: 20px;
-  background: light-dark(#e5eafb, #253657);
-  color: var(--hero-ink);
-}
-
-.back svg {
-  color: var(--hero-blue);
-}
-
 .copy .title {
   display: grid;
   gap: 0.09em;
@@ -177,11 +145,6 @@
   gap: clamp(8px, 0.85vw, 15px);
   width: 100%;
   margin-block-start: clamp(26px, 2.8vw, 50px);
-}
-
-.copy .back:hover {
-  border-color: var(--brand-blue);
-  background: var(--hero-tint);
 }
 
 .visual {
@@ -318,9 +281,5 @@
   .shape,
   .codeCard {
     animation: none;
-  }
-
-  .copy .back {
-    transition: none;
   }
 }

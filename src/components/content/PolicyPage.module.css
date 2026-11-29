@@ -33,27 +33,7 @@
 }
 
 .heroLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ui-link);
-  font-size: var(--public-secondary-action-size);
-  font-weight: 700;
-  text-decoration: none;
-  min-block-size: 44px;
   margin-block-start: 18px;
-  padding-inline: 15px;
-  border: 1px solid var(--ui-line);
-  border-radius: 99px;
-  background: var(--ui-surface);
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease;
-}
-
-.heroLink:is(:hover, :focus-visible) {
-  border-color: var(--brand-blue);
-  background: var(--blue-tint);
 }
 
 .page[data-policy="privacy"] .hero {
@@ -432,7 +412,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroLink,
   .dataMap a {
     transition: none;
   }

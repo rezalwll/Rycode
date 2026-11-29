@@ -132,6 +132,7 @@ export async function PolicyPage({ kind }: { kind: PolicyKind }) {
             <a
               href={privacy ? "#data-requests" : "#project-request"}
               className={styles.heroLink}
+              data-secondary-action
             >
               {privacy
                 ? fa

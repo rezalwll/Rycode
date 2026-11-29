@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Search, ArrowLeft, ArrowRight, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { blogListing } from "@/server/blog";
 import { getTranslations } from "@/lib/i18n-server";
 import { listingHref, type ListingSearchParams } from "@/lib/listing-params";
@@ -54,9 +54,8 @@ export async function Journal({
             {filters.category && (
               <input type="hidden" name="category" value={filters.category} />
             )}
-            <button type="submit">
+            <button type="submit" data-fill-button>
               {fa ? "جست‌وجو" : "Search"}
-              <span aria-hidden>{fa ? "↖" : "↗"}</span>
             </button>
           </form>
         </div>
@@ -149,9 +148,8 @@ export async function Journal({
                 ? "عبارت کوتاه‌تری جست‌وجو کن یا همه مقاله‌ها را ببین"
                 : "Try a shorter search or browse all articles."}
             </p>
-            <Link href={href("/blog") + "#articles"}>
+            <Link data-secondary-action href={href("/blog") + "#articles"}>
               {fa ? "دیدن همه مقالات" : "View all articles"}
-              <span aria-hidden>↗</span>
             </Link>
           </div>
         )}
@@ -162,13 +160,13 @@ export async function Journal({
           >
             {filters.page > 1 ? (
               <Link
+                data-fill-button
                 rel="prev"
                 href={
                   href(listingHref("ARTICLE", filters.page - 1, filters)) +
                   "#articles"
                 }
               >
-                {fa ? <ArrowRight size={16} /> : <ArrowLeft size={16} />}
                 {fa ? "صفحه قبل" : "Previous"}
               </Link>
             ) : (
@@ -181,6 +179,7 @@ export async function Journal({
             </span>
             {filters.page < pages ? (
               <Link
+                data-fill-button
                 rel="next"
                 href={
                   href(listingHref("ARTICLE", filters.page + 1, filters)) +
@@ -188,7 +187,6 @@ export async function Journal({
                 }
               >
                 {fa ? "صفحه بعد" : "Next"}
-                {fa ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}
               </Link>
             ) : (
               <span />

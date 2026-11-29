@@ -77,49 +77,6 @@
   gap: 9px 12px;
   margin-block-start: 22px;
 }
-:global(#main.rycode-public) .page .primary[data-fill-button] {
-  min-height: 46px !important;
-  padding-inline: 42px 14px !important;
-  padding-block: 8px !important;
-  border-color: var(--accent) !important;
-  border-radius: 10px !important;
-  background: var(--accent) !important;
-  color: var(--brand-on-blue) !important;
-}
-:global(#main.rycode-public) .page .primary[data-fill-button]::before {
-  display: none !important;
-}
-:global(#main.rycode-public) .page .primary[data-fill-button]::after {
-  inset-inline-start: 12px !important;
-  background: currentColor !important;
-}
-:global(#main.rycode-public)
-  .page
-  .primary[data-fill-button]:not(:disabled):is(:hover, :focus-visible) {
-  background: var(--brand-blue-hover) !important;
-}
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-block-size: 46px;
-  padding: 8px 14px;
-  border: 1px solid var(--panel-edge);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: var(--public-secondary-action-size);
-  font-weight: 700;
-}
-.secondary svg {
-  color: var(--accent);
-}
-.secondary:is(:hover, :focus-visible) {
-  border-color: var(--accent);
-  background: var(--soft);
-}
-
 .shortcuts {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

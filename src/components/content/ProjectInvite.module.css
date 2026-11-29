@@ -5,10 +5,6 @@
   --invite-base: light-dark(#e9f3ff, #142b40);
   --invite-glow: light-dark(#83bafb, #275b8c);
   --invite-glow-soft: light-dark(#c5dffe, #214668);
-  --invite-primary: #1767aa;
-  --invite-primary-hover: #104f88;
-  --invite-primary-ink: #fff;
-  --invite-secondary: light-dark(#f7fbff, #243e55);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -33,10 +29,6 @@
   --invite-base: #0e2841;
   --invite-glow: #247bc2;
   --invite-glow-soft: #174a79;
-  --invite-primary: #e5f3ff;
-  --invite-primary-hover: #fff;
-  --invite-primary-ink: #10395d;
-  --invite-secondary: #173b5d;
   margin-block-start: clamp(28px, 4vw, 48px);
 }
 
@@ -81,67 +73,12 @@
 }
 
 .actions {
+  --secondary-label-color: var(--invite-ink);
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 10px;
   margin-block-start: 1.25rem;
-}
-
-.actions a {
-  display: inline-flex;
-  min-block-size: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.6rem 1rem;
-  text-align: center;
-  font-size: var(--public-action-size);
-  font-weight: 700;
-  line-height: 1.4;
-  text-decoration: none;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    translate 180ms ease;
-}
-
-.actions a:focus-visible {
-  outline: 2px solid var(--invite-ink);
-  outline-offset: 3px;
-}
-
-.actions a:hover {
-  translate: 0 -2px;
-}
-
-.primary {
-  background: var(--invite-primary);
-  color: var(--invite-primary-ink);
-}
-
-.primary:is(:hover, :focus-visible) {
-  background: var(--invite-primary-hover);
-  color: var(--invite-primary-ink);
-}
-
-.actions .secondary {
-  background: var(--invite-secondary);
-  color: var(--invite-ink);
-  border-color: var(--invite-border);
-}
-
-.secondary:is(:hover, :focus-visible) {
-  border-color: var(--brand-blue);
-}
-
-.actions svg {
-  flex: none;
-}
-
-.arrow:dir(rtl) {
-  scale: -1 1;
 }
 
 .art {
@@ -228,15 +165,5 @@
 
   .tile {
     inline-size: 84px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .actions a {
-    transition: none;
-  }
-
-  .actions a:hover {
-    translate: none;
   }
 }

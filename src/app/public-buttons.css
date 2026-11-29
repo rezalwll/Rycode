@@ -19,7 +19,7 @@
   padding-block: 8px;
   padding-inline: 42px 5px;
   background: transparent;
-  color: var(--ui-ink);
+  color: var(--secondary-label-color, var(--ui-ink));
   font-size: var(--public-secondary-action-size);
   font-weight: 700;
   line-height: 1.55;
@@ -51,7 +51,8 @@
   background-color: var(--secondary-arrow);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6.5 6 5.5-6 5.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-#main.rycode-public a[data-secondary-action]:dir(rtl)::after {
+#main.rycode-public a[data-secondary-action]:dir(rtl):not([data-secondary-action="back"])::after,
+#main.rycode-public a[data-secondary-action="back"]:dir(ltr)::after {
   scale: -1 1;
 }
 #main.rycode-public a[data-secondary-action]:is(:hover, :focus-visible) {
@@ -64,16 +65,6 @@
 #main.rycode-public a[data-secondary-action]:focus-visible {
   outline: 2px solid var(--secondary-focus);
   outline-offset: 3px;
-}
-#main.rycode-public a[data-secondary-action="pill"] {
-  border: 1px solid color-mix(in srgb, var(--brand-blue) 32%, var(--ui-rule));
-  border-radius: 999px;
-  padding-inline-end: 16px;
-  background: var(--brand-blue-wash);
-  transition: background-color 280ms ease, border-color 280ms ease;
-}
-#main.rycode-public a[data-secondary-action="pill"]:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--brand-blue) 17%, var(--ui-surface));
 }
 @media (prefers-reduced-motion: reduce) {
   #main.rycode-public a[data-secondary-action],

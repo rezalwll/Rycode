@@ -54,8 +54,11 @@ export function WebsiteDesignHero({
       </svg>
       <div className={styles.layout}>
         <div className={styles.copy}>
-          <Link href={localizedHref("/services", locale)} className={styles.back}>
-            {copy.back} <Arrow size={18} aria-hidden="true" />
+          <Link
+            href={localizedHref("/services", locale)}
+            data-secondary-action="back"
+          >
+            {copy.back}
           </Link>
           <h1 className={styles.title} id="website-title">
             <span>{copy.titleStart}</span>{" "}

@@ -35,9 +35,8 @@ export async function HomeBlogPreview() {
                 : "Practical ideas on websites, software and making everyday work simpler."}
             </p>
           </div>
-          <Link className={styles.allArticles} href={href("/blog")}>
+          <Link data-secondary-action href={href("/blog")}>
             {fa ? "همه مقاله‌ها" : "All articles"}
-            <Arrow size={17} aria-hidden="true" />
           </Link>
         </header>
         {articles.length > 0 ? (

@@ -110,15 +110,11 @@ export async function AutomationServicePage() {
               فایل‌ها رو بسپار به سیستمی که خودش انجامشون می‌ده.
             </p>
             <div className={styles.actions}>
-              <a
-                className={styles.primary}
-                href="#automation-inquiry"
-                data-fill-button
-              >
+              <a href="#automation-inquiry" data-fill-button>
                 درباره کار توضیح می‌دم
               </a>
-              <Link className={styles.secondary} href="/services">
-                همه خدمات رایکد <ArrowLeft size={17} aria-hidden="true" />
+              <Link data-secondary-action href="/services">
+                همه خدمات رایکد
               </Link>
             </div>
           </div>
@@ -306,7 +302,7 @@ export async function AutomationServicePage() {
               maxLength={40}
             />
           </label>
-          <FormSubmit type="submit" className={styles.primary}>
+          <FormSubmit type="submit">
             ارسال درخواست
           </FormSubmit>
         </ContactForm>

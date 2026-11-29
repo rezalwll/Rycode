@@ -33,28 +33,6 @@
   font-size: var(--public-section-copy-size);
   line-height: 1.85;
 }
-.allArticles {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 17px;
-  border-radius: 999px;
-  border: 1px solid light-dark(#dfe3eb, var(--ui-line));
-  color: var(--ui-link, var(--brand-blue));
-  background: var(--journal-surface);
-  font-size: var(--public-secondary-action-size);
-  text-decoration: none;
-  transition:
-    background-color 200ms ease,
-    border-color 200ms ease;
-}
-.allArticles:is(:hover, :focus-visible) {
-  border-color: light-dark(#c2d9eb, var(--ui-link));
-  background: var(--button-hover, #edf6fd);
-}
 .cards {
   display: grid;
   gap: 16px;
@@ -83,8 +61,7 @@
   border-color: light-dark(#a7c9e3, var(--ui-link));
   box-shadow: 0 8px 24px light-dark(rgb(39 71 102 / 7%), rgb(0 0 0 / 24%));
 }
-.card:focus-visible,
-.allArticles:focus-visible {
+.card:focus-visible {
   outline: 2px solid var(--ui-link, var(--brand-blue));
   outline-offset: 4px;
 }
@@ -223,10 +200,6 @@
     gap: 15px;
     margin-bottom: 22px;
   }
-  .allArticles {
-    min-height: 40px;
-    padding-inline: 13px;
-  }
   .body {
     padding: 15px 16px 18px;
   }
@@ -252,7 +225,6 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .media img,
-  .allArticles,
   .read svg {
     transition: none;
   }

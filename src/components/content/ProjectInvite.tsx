@@ -1,4 +1,3 @@
-import { ArrowRight, Layers3 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -36,13 +35,11 @@ export function ProjectInvite({
         <h2 id={id}>{title}</h2>
         <p>{description}</p>
         <div className={styles.actions}>
-          <Link className={styles.primary} href={primary.href}>
+          <Link data-fill-button href={primary.href}>
             {primary.label}
-            <ArrowRight className={styles.arrow} size={17} aria-hidden="true" />
           </Link>
-          <Link className={styles.secondary} href={secondary.href}>
+          <Link data-secondary-action href={secondary.href}>
             {secondary.label}
-            <Layers3 size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

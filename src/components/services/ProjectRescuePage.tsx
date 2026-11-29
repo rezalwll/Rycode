@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import type { ReactNode } from "react";
 import {
-  ArrowRight,
   ArrowUpLeft,
   Bug,
   Calculator,
@@ -98,8 +97,11 @@ export async function ProjectRescuePage() {
                   </Link>
                 ))}
               </nav>
-              <Link className={styles.back} href="/services">
-                <ArrowRight size={17} aria-hidden="true" />
+              <Link
+                className={styles.back}
+                data-secondary-action="back"
+                href="/services"
+              >
                 همه خدمات
               </Link>
             </div>

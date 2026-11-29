@@ -117,27 +117,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-blue) 10%, transparent);
 }
 .search button {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  border: 0;
-  padding: 13px 17px;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--brand-blue) 50%, #003461);
-  color: #fff;
-  font: inherit;
-  font-size: var(--public-secondary-action-size);
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background-color 180ms;
-}
-.search button:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--brand-blue) 30%, #003461);
-}
-.search button:focus-visible {
-  outline: 2px solid var(--ui-ink);
-  outline-offset: 2px;
+  flex: none;
 }
 .terminal {
   overflow: hidden;
@@ -507,11 +487,7 @@
   line-height: 1.9;
 }
 .empty a {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 14px;
-  color: var(--journal-blue);
+  margin-block-start: 14px;
 }
 .pagination {
   display: grid;
@@ -523,24 +499,14 @@
   margin-top: 40px;
   font-size: var(--public-secondary-action-size);
 }
-.pagination a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  border: 1px solid var(--journal-line);
-  padding: 11px 14px;
-  border-radius: 8px;
+.pagination > :first-child {
+  justify-self: start;
 }
 .pagination > :last-child {
   justify-self: end;
 }
 .pagination > span {
   color: var(--journal-muted);
-}
-.pagination a:hover {
-  border-color: var(--brand-blue);
-  color: var(--journal-blue);
 }
 :global(html.dark) .journal {
   --journal-bg: #16212d;
@@ -904,14 +870,6 @@
     display: flex;
   }
   .pagination {
-    gap: 8px;
-  }
-  .pagination a {
-    gap: 4px;
-    padding: 9px;
-  }
-  .search button {
-    padding: 13px;
     gap: 8px;
   }
   .search {

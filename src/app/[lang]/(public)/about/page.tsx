@@ -81,15 +81,10 @@ export default async function AboutPage() {
               </h1>
               <p className={styles.heroDescription}>{copy.intro}</p>
               <div className={styles.actions}>
-                <Link className={styles.button} href={href("/contact")}>
+                <Link data-fill-button href={href("/contact")}>
                   {copy.contact}
-                  <ArrowRight
-                    size={16}
-                    className={styles.arrow}
-                    aria-hidden="true"
-                  />
                 </Link>
-                <Link data-secondary-action="pill" href={href("/services")}>
+                <Link data-secondary-action href={href("/services")}>
                   {copy.services}
                 </Link>
               </div>
