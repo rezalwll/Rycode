@@ -85,7 +85,15 @@
   right: auto;
 }
 .rycode-public .framer-UUxDN .framer-pqxl1p {
-  background-color: rgb(16 29 48 / 20%);
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(5 15 31 / 54%),
+    rgb(5 15 31 / 8%) 42%,
+    rgb(5 15 31 / 12%) 55%,
+    rgb(5 15 31 / 82%)
+  );
 }
 .rycode-public .framer-UUxDN .framer-1d753wm p {
   font-size: var(--public-body-size);

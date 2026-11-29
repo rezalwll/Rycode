@@ -125,7 +125,8 @@ export async function ContactHeroSection({
           <div className="framer-v5sqzd" data-framer-name="Contact Card">
             <div className="framer-hbprlz-container">
               <DistortedImage
-                src="/assets/2b301ea654ac561c.png"
+                src="/brand/contact-observatory.webp"
+                alt=""
                 fade={false}
                 replay={true}
               />

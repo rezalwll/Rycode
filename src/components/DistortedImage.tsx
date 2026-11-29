@@ -5,12 +5,14 @@ import { useLocale } from "./LocaleProvider";
 import { referenceSpringProgress } from "@/lib/reference-spring";
 export function DistortedImage({
   src,
+  alt,
   fade = false,
   replay = false,
   delay = 0,
   referenceSpring = false,
 }: {
   src: string;
+  alt?: string;
   fade?: boolean;
   replay?: boolean;
   delay?: number;
@@ -267,7 +269,7 @@ export function DistortedImage({
     <div ref={root} className="relative h-full w-full overflow-hidden">
       <img
         src={src}
-        alt={t("Abstract artwork")}
+        alt={alt ?? t("Abstract artwork")}
         className="absolute inset-0 h-full w-full object-cover"
         style={{ opacity: ready ? 0 : 1 }}
       />
