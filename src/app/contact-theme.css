@@ -178,6 +178,22 @@
   border-color: light-dark(#cbdfee, #405064);
 }
 @media (min-width: 768px) {
+  .rycode-public .framer-UUxDN .framer-1h20kp {
+    align-items: stretch;
+  }
+  .rycode-public .framer-UUxDN :is(.framer-v5sqzd, .framer-7whc3i) {
+    height: auto;
+  }
+  .rycode-public .framer-UUxDN .framer-v5sqzd {
+    justify-content: space-between;
+  }
+  .rycode-public .framer-UUxDN #project-inquiry {
+    flex: 1 0 auto;
+    justify-content: space-between;
+  }
+  .rycode-public .framer-UUxDN #project-inquiry .framer-19lbbtg {
+    display: contents;
+  }
   html[lang="fa"] .rycode-public .framer-UUxDN .framer-1h20kp {
     flex-direction: row-reverse;
   }
