@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { ArrowUpLeft, Clock3, Compass } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpLeft,
+  CalendarDays,
+  Clock3,
+  Compass,
+  Star,
+} from "lucide-react";
 import type { PublicContent } from "@/server/content";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import { articleDate } from "@/lib/article";
@@ -8,20 +15,23 @@ import styles from "./Journal.module.css";
 export function ArticleCard({
   article,
   locale,
-  featured = false,
-  lead = false,
+  variant,
 }: {
   article: PublicContent;
   locale: Locale;
-  featured?: boolean;
-  lead?: boolean;
+  variant?: "featured" | "row";
 }) {
   const fa = locale === "fa";
+  const featured = variant === "featured";
+  const Heading = featured ? "h2" : "h3";
+  const category =
+    article.category ||
+    article.tags.find((tag) => /\p{Script=Arabic}/u.test(tag) === fa);
   return (
     <article
       data-blog-card
       data-article-id={article.id}
-      className={`${styles.card} ${featured ? styles.featureCard : ""} ${lead ? styles.leadCard : ""}`}
+      className={`${styles.card} ${featured ? styles.featureCard : variant === "row" ? styles.rowCard : ""}`}
     >
       <Link
         href={localizedHref("/blog/" + article.slug, locale)}
@@ -34,8 +44,7 @@ export function ArticleCard({
               alt={article.imageAlt || article.title}
               width={960}
               height={600}
-              loading={lead ? "eager" : "lazy"}
-              fetchPriority={lead ? "high" : "auto"}
+              loading={featured ? "eager" : "lazy"}
             />
           ) : (
             <div className={styles.coverFallback} aria-hidden>
@@ -47,18 +56,40 @@ export function ArticleCard({
               {fa ? "محتوای نمونه" : "Sample content"}
             </span>
           )}
-          <span className={styles.cardArrow} aria-hidden>
-            <ArrowUpLeft size={18} />
-          </span>
+          {!featured && variant !== "row" && (
+            <span className={styles.cardArrow} aria-hidden>
+              <ArrowUpLeft size={18} />
+            </span>
+          )}
         </div>
         <div className={styles.cardCopy}>
-          <span className={styles.category}>
-            {fa ? "راهنمای کسب‌وکار" : "Business guide"}
-          </span>
-          <h3>{article.title}</h3>
+          {featured ? (
+            <span className={styles.featureLabel}>
+              <Star size={15} aria-hidden />
+              {fa ? "انتخاب سردبیر" : "Editor’s pick"}
+            </span>
+          ) : (
+            <span className={styles.category}>
+              {variant === "row" && category
+                ? category
+                : fa
+                  ? "راهنمای کسب‌وکار"
+                  : "Business guide"}
+            </span>
+          )}
+          <Heading id={featured ? "featured-title" : undefined}>
+            {article.title}
+          </Heading>
           <p>{article.summary}</p>
+          {featured && (
+            <span className={styles.featureAction} aria-hidden>
+              {fa ? "مطالعه مقاله" : "Read the article"}
+              <ArrowLeft size={16} />
+            </span>
+          )}
           <div className={styles.cardMeta}>
             <time dateTime={article.publishedAt}>
+              {variant && <CalendarDays size={14} aria-hidden />}
               {articleDate(article.publishedAt, locale)}
             </time>
             <span>
