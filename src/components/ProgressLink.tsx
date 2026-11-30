@@ -1,6 +1,7 @@
 "use client";
 
 import Link, { useLinkStatus } from "next/link";
+import { useSearchParams } from "next/navigation";
 import { createPortal } from "react-dom";
 import type { ComponentProps } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -8,13 +9,10 @@ import { useLocale } from "./LocaleProvider";
 import { BrandLoadingMark } from "./BrandLoading";
 import styles from "./BrandLoading.module.css";
 
-function NavigationLoading({ locale }: { locale?: Locale }) {
-  const { pending } = useLinkStatus();
-  const { locale: currentLocale } = useLocale();
-  if (!pending) return null;
-  const fa = (locale || currentLocale) === "fa";
+function NavigationLoadingIndicator({ locale }: { locale: Locale }) {
+  const fa = locale === "fa";
 
-  return createPortal(
+  return (
     <div
       className={styles.navigation}
       data-brand-loading="navigation"
@@ -27,9 +25,26 @@ function NavigationLoading({ locale }: { locale?: Locale }) {
         <BrandLoadingMark />
         <span>{fa ? "در حال بارگذاری…" : "Loading…"}</span>
       </div>
-    </div>,
+    </div>
+  );
+}
+
+function NavigationLoading({ locale }: { locale?: Locale }) {
+  const { pending } = useLinkStatus();
+  const { locale: currentLocale } = useLocale();
+  if (!pending) return null;
+
+  return createPortal(
+    <NavigationLoadingIndicator locale={locale ?? currentLocale} />,
     document.body,
   );
+}
+
+export function NavigationLoadingPreview({ locale }: { locale: Locale }) {
+  const searchParams = useSearchParams();
+  return searchParams.get("loading-preview") === "1" ? (
+    <NavigationLoadingIndicator locale={locale} />
+  ) : null;
 }
 
 export function ProgressLink({
