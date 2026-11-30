@@ -17,14 +17,11 @@ function NavigationLoadingIndicator({ locale }: { locale: Locale }) {
       className={styles.navigation}
       data-brand-loading="navigation"
       role="status"
+      aria-label={fa ? "در حال بارگذاری" : "Loading"}
       dir={fa ? "rtl" : "ltr"}
       lang={fa ? "fa" : "en"}
     >
-      <span className={styles.progressLine} aria-hidden="true" />
-      <div className={styles.chip}>
-        <BrandLoadingMark />
-        <span>{fa ? "در حال بارگذاری…" : "Loading…"}</span>
-      </div>
+      <BrandLoadingMark />
     </div>
   );
 }
