@@ -65,7 +65,7 @@
 :where(.rycode-public main) p {
   font-size: var(--public-body-size);
 }
-#main.rycode-public main :is(h1:not(.sr-only), .framer-1ucgqp2 h2, .framer-4ent3p h2) {
+#main.rycode-public main :is(h1:not(.sr-only), .framer-1ucgqp2 h2) {
   font-size: var(--public-title-size);
 }
 #main.rycode-public main h2,
