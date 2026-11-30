@@ -64,8 +64,8 @@ export async function Journal({
             src="/brand/journal/journal-hero.webp"
             alt={
               fa
-                ? "کتاب باز با مسیری آبی به سوی یک وب‌سایت؛ از آگاهی تا انتخاب راه‌حل دیجیتال"
-                : "An open book with a blue path leading to a website; from insight to a digital solution"
+                ? "لپ‌تاپ و دفترچه باز روی میز کار در نور طبیعی"
+                : "A laptop and an open notebook on a desk in natural light"
             }
             width={1200}
             height={800}
