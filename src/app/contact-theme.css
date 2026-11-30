@@ -187,12 +187,15 @@
   .rycode-public .framer-UUxDN .framer-v5sqzd {
     justify-content: space-between;
   }
-  .rycode-public .framer-UUxDN #project-inquiry {
+  .rycode-public .framer-UUxDN #project-inquiry,
+  .rycode-public
+    .framer-UUxDN
+    #project-inquiry
+    :is(.framer-19lbbtg, .framer-tgctt4, .framer-762f3r) {
     flex: 1 0 auto;
-    justify-content: space-between;
   }
-  .rycode-public .framer-UUxDN #project-inquiry .framer-19lbbtg {
-    display: contents;
+  .rycode-public .framer-UUxDN #project-inquiry .framer-762f3r {
+    align-items: stretch;
   }
   html[lang="fa"] .rycode-public .framer-UUxDN .framer-1h20kp {
     flex-direction: row-reverse;
