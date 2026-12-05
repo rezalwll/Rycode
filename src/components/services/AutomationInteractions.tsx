@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Play, Plus, Zap } from "lucide-react";
+import { ArrowLeft, Play, Plus, Zap } from "lucide-react";
 import { automationFaqGroups, automationScenarios } from "./automation-copy";
 import styles from "./AutomationServicePage.module.css";
 
@@ -31,22 +31,26 @@ export function AutomationDemo() {
           </button>
         ))}
       </div>
-      <div className={styles.demoBody} key={run} aria-live="polite">
-        <div className={styles.demoNode}>
-          <span>رویداد شروع</span>
-          <strong>{scenario.input}</strong>
+      <div aria-live="polite">
+        <div className={styles.demoBody} key={run}>
+          <div className={styles.demoNode}>
+            <span>رویداد شروع</span>
+            <strong>{scenario.input}</strong>
+          </div>
+          <ArrowLeft size={17} aria-hidden="true" />
+          <div className={`${styles.demoNode} ${styles.demoAction}`}>
+            <span>
+              <Zap size={14} aria-hidden="true" /> پردازش
+            </span>
+            <strong>{scenario.action}</strong>
+          </div>
+          <ArrowLeft size={17} aria-hidden="true" />
+          <ul className={styles.demoResults} aria-label="خروجی‌ها" role="list">
+            {scenario.outputs.map((output) => (
+              <li key={output}>{output}</li>
+            ))}
+          </ul>
         </div>
-        <div className={`${styles.demoNode} ${styles.demoAction}`}>
-          <span>
-            <Zap size={14} aria-hidden="true" /> پردازش
-          </span>
-          <strong>{scenario.action}</strong>
-        </div>
-        <ul className={styles.demoResults} aria-label="خروجی‌ها">
-          {scenario.outputs.map((output) => (
-            <li key={output}>{output}</li>
-          ))}
-        </ul>
       </div>
       <div className={styles.demoFooter}>
         <p>
