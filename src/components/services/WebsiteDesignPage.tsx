@@ -280,12 +280,7 @@ export function WebsiteDesignPage() {
         data-closing-banner="standard"
       >
         <div className={styles.closingCopy}>
-          <h2 id="website-closing-title">
-            <span className={styles.closingSpark} aria-hidden="true" />
-            {copy.closing.title[0]}{" "}
-            {copy.closing.title[1]}{" "}
-            <span className={styles.closingHighlight}>{copy.closing.title[2]}</span>
-          </h2>
+          <h2 id="website-closing-title">{copy.closing.title}</h2>
           <p>{copy.closing.description}</p>
           <div className={styles.actions}>
             <Link href={inquiryHref} data-fill-button>

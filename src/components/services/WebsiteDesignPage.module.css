@@ -505,7 +505,6 @@
 .closing {
   --closing-ink: light-dark(#10284c, #eef6ff);
   --closing-muted: light-dark(#4d5e76, #c6d7eb);
-  --closing-blue: var(--brand-blue);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -532,49 +531,10 @@
 }
 
 :global(.rycode-public) .page .closingCopy h2 {
-  position: relative;
   color: var(--closing-ink) !important;
   font-weight: 800;
   line-height: 1.3;
   text-wrap: balance;
-}
-
-.closingHighlight {
-  color: var(--closing-blue);
-  border-radius: 0.24em;
-  background: linear-gradient(to top, light-dark(#bcdbfb, #254d77) 0 34%, transparent 34%);
-}
-
-.closingSpark,
-.closingSpark::before,
-.closingSpark::after {
-  position: absolute;
-  inline-size: 4px;
-  block-size: 16px;
-  border-radius: 99px;
-  background: var(--closing-blue);
-  pointer-events: none;
-}
-
-.closingSpark {
-  inset-block-start: -9px;
-  inset-inline-start: -13px;
-  rotate: 12deg;
-}
-
-.closingSpark::before,
-.closingSpark::after {
-  content: "";
-}
-
-.closingSpark::before {
-  inset: 4px -10px auto auto;
-  rotate: 32deg;
-}
-
-.closingSpark::after {
-  inset: 15px -15px auto auto;
-  rotate: 62deg;
 }
 
 .page .closingCopy p {
@@ -667,12 +627,6 @@
 }
 
 @media (max-width: 620px) {
-
-  .closingSpark {
-    inset-inline-start: -9px;
-    scale: 0.82;
-  }
-
   .comparisonGrid,
   .qualityGrid,
   .relatedGrid,
