@@ -9,7 +9,6 @@ export const websiteDesignHeroCopy = {
     features: ["واکنش‌گرا (موبایل‌محور)", "امن و پایدار", "سرعت بالا"],
     primary: "می‌خوام سایتم رو بسازم",
     secondary: "ببین چه سایت‌هایی می‌سازیم",
-    artworkAlt: "نمونه وب‌سایت یک استودیوی معماری روی لپ‌تاپ و موبایل",
   },
   en: {
     back: "All services",
@@ -21,7 +20,6 @@ export const websiteDesignHeroCopy = {
     features: ["Mobile-first design", "Secure & reliable", "Built for speed"],
     primary: "Start a project",
     secondary: "See selected work",
-    artworkAlt: "An architecture studio website displayed on a laptop and phone",
   },
 } as const;
 

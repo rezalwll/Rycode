@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  CodeXml,
   MonitorSmartphone,
   Rocket,
   ShieldCheck,
@@ -33,25 +32,16 @@ export function WebsiteDesignHero({
       aria-labelledby="website-title"
       dir={rtl ? "rtl" : "ltr"}
     >
-      <svg
-        className={styles.curves}
-        viewBox="0 0 1820 780"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          className={styles.corner}
-          d="M0 0H242C215 52 191 63 146 100C83 153 39 196 0 239Z"
+      <div className={styles.backdrop} aria-hidden="true">
+        <Image
+          src="/brand/website-design/hero-background.webp"
+          alt=""
+          fill
+          sizes="(max-width: 900px) 100vw, 58vw"
+          fetchPriority="high"
+          loading="eager"
         />
-        <path
-          className={styles.arc}
-          d="M-5 601C54 406 184 329 306 190S517 28 605 12"
-        />
-        <path
-          className={styles.wave}
-          d="M846 787C1067 724 1204 713 1340 721S1674 742 1820 587V787Z"
-        />
-      </svg>
+      </div>
       <div className={styles.layout}>
         <div className={styles.copy}>
           <Link
@@ -87,24 +77,6 @@ export function WebsiteDesignHero({
               {copy.secondary}
             </a>
           </div>
-        </div>
-
-        <div className={styles.visual}>
-          <span className={styles.shape} aria-hidden="true" />
-          <span className={styles.platform} aria-hidden="true" />
-          <Image
-            className={styles.devices}
-            src="/brand/website-design/hero-devices.webp"
-            alt={copy.artworkAlt}
-            width={829}
-            height={558}
-            sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
-            fetchPriority="high"
-            loading="eager"
-          />
-          <span className={styles.codeCard} aria-hidden="true">
-            <CodeXml strokeWidth={1.9} />
-          </span>
         </div>
       </div>
     </section>
