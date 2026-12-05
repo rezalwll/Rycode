@@ -493,11 +493,15 @@
 }
 
 .related {
+  justify-content: center;
+  width: min(100%, var(--closing-banner-inline-size));
+  margin-inline: auto;
   padding-block-start: clamp(18px, 2vw, 26px);
 }
 
 .related > span {
   font-weight: 650;
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: no-preference) {
