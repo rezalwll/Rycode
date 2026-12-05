@@ -624,14 +624,6 @@
 .faq summary::-webkit-details-marker {
   display: none;
 }
-.faq summary svg {
-  flex: none;
-  color: var(--data-blue);
-  transition: rotate 180ms ease;
-}
-.faq details[open] svg {
-  rotate: 45deg;
-}
 .faq details p {
   padding-block-end: 13px;
   font-size: var(--public-answer-size);

@@ -8,6 +8,7 @@ import {
 import { localizedHref, translate, type Locale } from "@/lib/i18n";
 import type { Service } from "@/content/services";
 import { referenceStyles } from "@/styles/reference-styles";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 
 const variants = {
   desktop: { open: "framer-v-16ad7hm", closed: "framer-v-ksyjlc" },
@@ -204,22 +205,11 @@ export function ServiceCard({
         </div>
         <AccordionToggle
           className="framer-hf6rbv"
-          data-border="true"
           data-framer-name="Icon"
           data-reset="button"
-          style={referenceStyles.sbbbd28238a}
           label={service.title[locale]}
         >
-          <div
-            className="framer-6ju8k5"
-            data-framer-name="Line 2"
-            style={referenceStyles.scfd37f3c43}
-          ></div>
-          <div
-            className="framer-qhogpv"
-            data-framer-name="Line 1"
-            style={referenceStyles.s7338eecb53}
-          ></div>
+          <DisclosureIcon />
         </AccordionToggle>
       </AccordionItem>
     </Reveal>

@@ -9,13 +9,13 @@ import {
   LayoutDashboard,
   LayoutGrid,
   Monitor,
-  Plus,
   Settings2,
   Smartphone,
   Users,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import {
   softwareFaq,
   softwareProcess,
@@ -324,7 +324,7 @@ export function SoftwareServicePage() {
               <details key={item.question} name="software-questions">
                 <summary>
                   {item.question}
-                  <Plus size={18} aria-hidden="true" />
+                  <DisclosureIcon />
                 </summary>
                 <p>
                   {item.answer}

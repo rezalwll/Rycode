@@ -391,9 +391,6 @@
   color: var(--blue);
   background: var(--button-hover);
 }
-.page details[open] summary svg path[d="M12 5v14"] {
-  opacity: 0;
-}
 
 .quality,
 .examples,

@@ -7,9 +7,9 @@ import {
   Check,
   FileSpreadsheet,
   Layers3,
-  Plus,
   ShieldCheck,
 } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { dataServiceId } from "@/lib/service-routes";
 import { DataReportDemo, SalesPreview, SampleTable } from "./DataReportDemo";
 import { ServicePhoto } from "./ServicePhoto";
@@ -309,7 +309,7 @@ export function DataToolsPage() {
               <details name="data-tools-faq" key={question}>
                 <summary>
                   {question}
-                  <Plus size={17} aria-hidden="true" />
+                  <DisclosureIcon />
                 </summary>
                 <p>{answer}</p>
               </details>

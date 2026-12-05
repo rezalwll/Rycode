@@ -3,7 +3,8 @@ import { ActionBannerArt } from "@/components/content/ActionBannerArt";
 import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpLeft, Plus } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { ContactForm, FormField, FormSubmit } from "@/components/ContactForm";
 import {
   CorporateCustomerJourney,
@@ -252,7 +253,7 @@ export function CorporateWebsitePage() {
               <details key={question} name="corporate-faq">
                 <summary>
                   {question}
-                  <Plus size={18} aria-hidden="true" />
+                  <DisclosureIcon />
                 </summary>
                 <p>{answer}</p>
               </details>

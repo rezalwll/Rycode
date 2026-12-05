@@ -4,7 +4,6 @@
   --line: light-dark(#e2e1ea, #405064);
   --panel: light-dark(#f2f2f8, #202833);
   --primary: var(--brand-blue);
-  --purple: var(--brand-purple, #8b6bda);
   width: 100%;
   padding-block-end: var(--public-section-space);
   background: light-dark(#faf9fc, #202833);
@@ -281,14 +280,6 @@
 
 .faqGrid summary:hover {
   color: var(--primary);
-}
-
-.plus {
-  color: var(--purple);
-}
-
-.page details[open] .plus > :last-child {
-  opacity: 0;
 }
 
 .qualityIcon {

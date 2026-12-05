@@ -337,8 +337,7 @@
 }
 
 .cardIcon,
-.stepNumber,
-.toggle {
+.stepNumber {
   display: grid;
   place-items: center;
   flex: none;
@@ -467,38 +466,6 @@
   display: none;
 }
 
-.toggle {
-  position: relative;
-  width: 28px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
-
-.step[open] .toggle {
-  background: var(--about-card);
-}
-
-.toggle::before,
-.toggle::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 10px;
-  height: 1.5px;
-  border-radius: 99px;
-  background: currentColor;
-  translate: -50% -50%;
-}
-
-.toggle::after {
-  rotate: 90deg;
-  transition: rotate 200ms ease;
-}
-
-.step[open] .toggle::after {
-  rotate: 0deg;
-}
-
 .step p {
   max-inline-size: 62ch;
   padding: 0 clamp(14px, 2vw, 22px) 15px;
@@ -542,7 +509,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page :is(.capability, .linkIcon, .step, .toggle::after) {
+  .page :is(.capability, .linkIcon, .step) {
     transition: none;
   }
 

@@ -498,12 +498,6 @@
   outline: 2px solid var(--brand-blue);
   outline-offset: 3px;
 }
-.faqs summary svg {
-  transition: transform 160ms;
-}
-.faqs details[open] summary svg {
-  transform: rotate(45deg);
-}
 .srOnly {
   position: absolute;
   width: 1px;
@@ -559,7 +553,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .faqs summary svg,
   .typeChoice {
     transition: none;
   }

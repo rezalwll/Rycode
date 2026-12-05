@@ -336,27 +336,6 @@
   line-height: 1;
 }
 
-.plus {
-  box-sizing: content-box;
-  margin-inline-start: auto;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--purple);
-  transition: background-color 200ms ease;
-}
-
-.page summary:is(:hover, :focus-visible) .plus,
-.page details[open] > summary .plus {
-  background: var(--button-hover);
-  border-color: var(--brand-blue);
-  color: var(--blue);
-}
-
-.page details[open] > summary .plus path[d="M12 5v14"] {
-  opacity: 0;
-}
-
 .disclosureBody {
   display: grid;
   gap: 12px;

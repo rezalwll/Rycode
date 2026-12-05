@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, Play, Plus, Zap } from "lucide-react";
+import { ArrowLeft, Play, Zap } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { automationFaqGroups, automationScenarios } from "./automation-copy";
 import styles from "./AutomationServicePage.module.css";
 
@@ -97,7 +98,7 @@ export function AutomationQuestions() {
           <details key={question} name="automation-faq">
             <summary>
               {question}
-              <Plus size={17} aria-hidden="true" />
+              <DisclosureIcon />
             </summary>
             <p>{answer}</p>
           </details>

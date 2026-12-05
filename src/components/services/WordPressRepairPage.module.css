@@ -416,13 +416,6 @@
 .questions summary::-webkit-details-marker {
   display: none;
 }
-.questions svg {
-  color: var(--blue);
-  transition: transform 180ms;
-}
-.questions details[open] svg {
-  transform: rotate(45deg);
-}
 .questions p {
   max-width: 66ch;
   padding: 0 4px 11px;

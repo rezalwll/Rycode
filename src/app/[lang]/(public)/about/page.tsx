@@ -13,6 +13,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { ProjectInvite } from "@/components/content/ProjectInvite";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { Reveal } from "@/components/Motion";
 import { ServiceArtwork } from "@/components/services/ServiceArtwork";
 import { getTranslations } from "@/lib/i18n-server";
@@ -219,7 +220,7 @@ export default async function AboutPage() {
               >
                 <summary>
                   {title}
-                  <span className={styles.toggle} aria-hidden="true" />
+                  <DisclosureIcon />
                 </summary>
                 <p>{description}</p>
               </details>

@@ -3,6 +3,7 @@ import { getTranslations } from "@/lib/i18n-server";
 import { ProjectCardArtwork } from "./ProjectCardArtwork";
 import artworkStyles from "./ProjectCardArtwork.module.css";
 import { BlogBlogSection } from "@/components/pages/BlogBlogSection";
+import { DisclosureIcon } from "./DisclosureIcon";
 import styles from "./Content.module.css";
 import blogStyles from "@/components/pages/BlogListing.module.css";
 import type { ContentKind } from "@/generated/prisma/client";
@@ -70,7 +71,10 @@ export async function PublishedListing({
             className={blogStyles.filters}
             open={Boolean(filters.q || filters.category)}
           >
-            <summary>{fa ? "جست‌وجو در مقاله‌ها" : "Search articles"}</summary>
+            <summary>
+              {fa ? "جست‌وجو در مقاله‌ها" : "Search articles"}
+              <DisclosureIcon />
+            </summary>
             <form className={blogStyles.search} action={href("/blog")}>
               <input
                 type="search"

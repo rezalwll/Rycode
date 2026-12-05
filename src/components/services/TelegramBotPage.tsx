@@ -8,12 +8,12 @@ import {
   ClipboardList,
   FileText,
   Plug,
-  Plus,
   Send,
   ShoppingBag,
   SlidersHorizontal,
   Users,
 } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
 import {
@@ -259,7 +259,7 @@ export function TelegramBotPage() {
                 <details key={q} name="telegram-faq">
                   <summary>
                     {q}
-                    <Plus size={19} aria-hidden="true" />
+                    <DisclosureIcon />
                   </summary>
                   <p>{a}</p>
                 </details>

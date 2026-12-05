@@ -5,10 +5,10 @@ import {
   Check,
   CircleAlert,
   Layers2,
-  Plus,
   Rocket,
   Wrench,
 } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { supportServiceId } from "@/lib/service-routes";
 import { SupportGallery, SupportScenarios } from "./SupportShowcases";
 import {
@@ -331,7 +331,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
               <details name="support-faq" key={question}>
                 <summary>
                   {question}
-                  <Plus size={19} aria-hidden="true" />
+                  <DisclosureIcon />
                 </summary>
                 <p>{answer}</p>
               </details>

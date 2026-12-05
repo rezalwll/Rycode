@@ -16,10 +16,10 @@ import {
   Monitor,
   Network,
   PackageCheck,
-  Plus,
   Printer,
   Wrench,
 } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { specialtyServices } from "@/content/specialty-services";
 import { getTranslations } from "@/lib/i18n-server";
 import styles from "./WindowsSoftwarePage.module.css";
@@ -639,7 +639,7 @@ export async function WindowsSoftwarePage() {
               <details key={question} name="windows-faq">
                 <summary>
                   {question}
-                  <Plus size={18} aria-hidden="true" />
+                  <DisclosureIcon />
                 </summary>
                 <p>{answer}</p>
               </details>

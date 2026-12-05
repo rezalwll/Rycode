@@ -27,18 +27,11 @@ button.rycode-menu-toggle[aria-expanded="true"] .framer-mbjeww {
   position: relative !important;
   transform: none !important;
 }
-[data-rycode-accordion][data-open="false"] .framer-6ju8k5 {
-  transform: none !important;
-}
-[data-rycode-accordion][data-open="true"] .framer-6ju8k5 {
-  transform: rotate(270deg) !important;
-}
-/* Captured inline styles used different line directions on each service card.
-   Keep the horizontal stroke fixed so every closed/open item shows +/−. */
-[data-rycode-accordion="service"] .framer-qhogpv {
-  transform: rotate(-90deg) !important;
-}
 .framer-IOjX6 button.framer-hf6rbv {
+  --disclosure-size: 32px;
+  --disclosure-radius: 50%;
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
   margin: -6px;
@@ -46,16 +39,6 @@ button.rycode-menu-toggle[aria-expanded="true"] .framer-mbjeww {
   border: 0;
   background: transparent;
   touch-action: manipulation;
-}
-/* Preserve the reference's 32px circle inside a 44px pointer/touch target. */
-.framer-IOjX6 button.framer-hf6rbv::after {
-  inset: 6px;
-  width: calc(100% - 12px);
-  height: calc(100% - 12px);
-  transition: border-color 0.2s ease;
-}
-.framer-IOjX6 button.framer-hf6rbv:is(:hover, :focus-visible) {
-  --border-color: var(--brand-blue) !important;
 }
 [data-rycode-accordion="faq"] .framer-1okky9a {
   transform: rotate(270deg) !important;
@@ -102,15 +85,12 @@ button.rycode-menu-toggle[aria-expanded="true"] .framer-mbjeww {
 .framer-QEDYB button.framer-1mcnny4:is(:hover, :focus-visible)::before {
   background: var(--brand-blue);
 }
-.framer-6ju8k5,
 .framer-dnf87r {
   transition: transform 0.4s ease;
 }
 @media (prefers-reduced-motion: reduce) {
-  .framer-6ju8k5,
   .framer-dnf87r,
-  .framer-QEDYB button.framer-1mcnny4::before,
-  .framer-IOjX6 button.framer-hf6rbv::after {
+  .framer-QEDYB button.framer-1mcnny4::before {
     transition: none;
   }
 }

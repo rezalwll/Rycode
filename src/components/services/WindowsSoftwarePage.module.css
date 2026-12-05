@@ -508,15 +508,8 @@
 .faq summary::-webkit-details-marker {
   display: none;
 }
-.faq summary:hover,
-.faq summary svg {
+.faq summary:hover {
   color: var(--blue);
-}
-.faq summary svg {
-  transition: transform 180ms ease;
-}
-.faq details[open] summary svg {
-  transform: rotate(45deg);
 }
 .faq details p {
   max-width: 66ch;
@@ -592,7 +585,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page :is(a, summary svg) {
+  .page a {
     transition: none;
   }
 }

@@ -10,9 +10,9 @@ import {
   CircleHelp,
   Clock3,
   Handshake,
-  Plus,
   Search,
 } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import type { ReactNode } from "react";
 import { seoGrowthCopy as copy } from "./seo-growth-copy";
 import styles from "./SeoGrowthPage.module.css";
@@ -136,7 +136,7 @@ export function SeoGrowthPage() {
                     {formatNumber.format(index + 1)}
                   </span>
                   <span>{service.title}</span>
-                  <Plus className={styles.plus} size={18} aria-hidden="true" />
+                  <DisclosureIcon />
                 </summary>
                 <div className={styles.disclosureBody}>
                   <p>{service.summary}</p>
@@ -235,7 +235,7 @@ export function SeoGrowthPage() {
               <details key={item.title} name="growth-questions">
                 <summary>
                   {item.title}
-                  <Plus className={styles.plus} size={18} aria-hidden="true" />
+                  <DisclosureIcon />
                 </summary>
                 <div className={styles.disclosureBody}>
                   <p>{item.answer}</p>

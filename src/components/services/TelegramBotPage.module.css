@@ -483,13 +483,6 @@
 .faqList summary::-webkit-details-marker {
   display: none;
 }
-.faqList svg {
-  color: var(--tg-blue);
-  transition: transform 180ms;
-}
-.faqList details[open] svg {
-  transform: rotate(45deg);
-}
 .faqList p {
   padding: 0 3px 13px;
   max-width: 67ch;

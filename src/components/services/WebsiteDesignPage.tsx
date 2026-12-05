@@ -5,11 +5,11 @@ import {
   Blocks,
   Gauge,
   MousePointer2,
-  Plus,
   Search,
   Settings2,
   Smartphone,
 } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { Fragment, type ReactNode } from "react";
 import { HomeWorkSection } from "@/components/pages/HomeWorkSection";
 import { WebsiteDesignHero } from "./WebsiteDesignHero";
@@ -245,7 +245,7 @@ export function WebsiteDesignPage() {
               <details key={item.question} name="website-faq">
                 <summary>
                   {item.question}
-                  <Plus size={17} className={styles.plus} aria-hidden="true" />
+                  <DisclosureIcon />
                 </summary>
                 <p>
                   <InlineCopy text={item.answer} />

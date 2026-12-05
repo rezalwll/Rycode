@@ -502,13 +502,8 @@
   color: var(--accent);
 }
 
-.faq summary svg,
 .faq details[open] summary {
   color: var(--accent);
-}
-
-.faq details[open] summary svg {
-  rotate: 45deg;
 }
 
 .faq details p {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ActionBannerArt } from "./ActionBannerArt";
 import { BrandBanner } from "./BrandBanner";
+import { DisclosureIcon } from "./DisclosureIcon";
 import { ArrowUpLeft, ArrowUpRight, MessageCircle } from "lucide-react";
 import { getTranslations } from "@/lib/i18n-server";
 import styles from "./FaqSection.module.css";
@@ -49,7 +50,7 @@ export async function FaqSection({
                   }).format(index + 1)}
                 </span>
                 <span className={styles.question}>{entry.question}</span>
-                <span className={styles.toggle} aria-hidden="true" />
+                <DisclosureIcon />
               </summary>
               <div className={styles.answer}>
                 <p>{entry.answer}</p>

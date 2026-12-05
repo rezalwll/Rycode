@@ -3,6 +3,7 @@ import { ActionBannerArt } from "./ActionBannerArt";
 import { RichContent } from "./RichContent";
 import { ContentCards } from "./ContentCards";
 import { ContentToc } from "./ContentToc";
+import { DisclosureIcon } from "./DisclosureIcon";
 import {
   contentSegments,
   relatedContent,
@@ -332,7 +333,10 @@ export async function ContentDetail({
           </h2>
           {faqs.map((faq) => (
             <details key={faq.id} className={styles.faq} data-public-faq>
-              <summary>{faq.question}</summary>
+              <summary>
+                {faq.question}
+                <DisclosureIcon />
+              </summary>
               <p>{faq.answer}</p>
             </details>
           ))}

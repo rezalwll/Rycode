@@ -46,6 +46,8 @@
   border-color: color-mix(in srgb, var(--brand-blue) 42%, var(--ui-line));
 }
 .item summary {
+  --disclosure-size: 34px;
+  --disclosure-radius: 10px;
   list-style: none;
   cursor: pointer;
   display: flex;
@@ -73,43 +75,6 @@
   font-size: var(--public-question-size);
   line-height: 1.9;
   font-weight: 500;
-}
-.toggle {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  flex: none;
-  border: 1px solid light-dark(#ddd1f3, #405064);
-  border-radius: 10px;
-  background: light-dark(#f3effc, #253447);
-  color: light-dark(#6f4db3, var(--ui-purple));
-  transition:
-    background-color 250ms ease,
-    border-color 250ms ease,
-    color 250ms ease;
-}
-.item[open] .toggle,
-.item summary:is(:hover, :focus-visible) .toggle {
-  background: var(--brand-blue);
-  border-color: var(--brand-blue);
-  color: var(--brand-on-blue);
-}
-.toggle::before,
-.toggle::after {
-  grid-area: 1 / 1;
-  width: 13px;
-  height: 1.5px;
-  border-radius: 1px;
-  background: currentColor;
-  content: "";
-}
-.toggle::after {
-  transform: rotate(90deg);
-  transition: transform 250ms ease;
-}
-.item[open] .toggle::after {
-  transform: rotate(90deg) scaleX(0);
 }
 .answer {
   padding: 0 68px 24px;
@@ -214,6 +179,8 @@
     border-radius: 14px;
   }
   .item summary {
+    --disclosure-size: 30px;
+    --disclosure-radius: 8px;
     padding: 18px 16px;
     gap: 12px;
   }
@@ -222,11 +189,6 @@
   }
   .number {
     min-width: 18px;
-  }
-  .toggle {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
   }
   .answer {
     padding-inline: 46px 18px;
@@ -248,8 +210,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .item,
-  .toggle,
-  .toggle::after,
   .item::details-content {
     transition: none;
   }

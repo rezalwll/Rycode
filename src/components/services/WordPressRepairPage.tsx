@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpLeft, Clock3, Plus, ShieldCheck } from "lucide-react";
+import { ArrowUpLeft, Clock3, ShieldCheck } from "lucide-react";
+import { DisclosureIcon } from "@/components/content/DisclosureIcon";
 import { ServicePhoto } from "./ServicePhoto";
 import photoStyles from "./ServicePhoto.module.css";
 import { WordPressRepairFlow } from "./WordPressIssuePicker";
@@ -119,7 +120,7 @@ export function WordPressRepairPage() {
                 <details key={question} name="wordpress-repair-faq">
                   <summary>
                     <span>{question}</span>
-                    <Plus size={19} aria-hidden="true" />
+                    <DisclosureIcon />
                   </summary>
                   <p>{answer}</p>
                 </details>
