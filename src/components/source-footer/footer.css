@@ -45,108 +45,49 @@
 /* coorda-reference.css */
 
 .rycode-footer-source .moments-section {
-  --moments-blue: var(--brand-blue);
-  --moments-rule: rgb(249 251 255 / 20%);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  justify-content: center;
-  padding: clamp(70px, 5.5vw, 100px) 20px;
-  background: radial-gradient(
-    ellipse at 50% 51%,
-    #151b23 0%,
-    #111316 33%,
-    #101113 72%
-  );
+  --public-section-title-size: clamp(1.5rem, 1.15rem + 1.15vw, 2.25rem);
+  padding: clamp(20px, 3vw, 32px) var(--public-gutter);
+  background: radial-gradient(ellipse at center, #18212c, #111316 74%);
   color: #f9fbff;
   overflow: clip;
-  scroll-margin-top: 58px;
+  scroll-margin-block-start: 72px;
+}
+.rycode-footer-source .moments-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 6vw, 92px);
+  inline-size: min(100%, 740px);
+  margin-inline: auto;
+}
+.rycode-footer-source .moments-copy h2 {
+  font-size: var(--public-section-title-size);
+  font-weight: 750;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.rycode-footer-source .moments-copy p {
+  margin-block-start: 8px;
+  color: #bdcbe0;
+  font-size: var(--public-body-size);
+  line-height: 1.75;
+  text-wrap: pretty;
 }
 .rycode-footer-source .moments-stage {
   position: relative;
-  z-index: 2;
-  width: clamp(220px, 74vw, 320px);
+  isolation: isolate;
+  inline-size: clamp(176px, 14vw, 208px);
   aspect-ratio: 264 / 536;
-  flex-shrink: 0;
-}
-.rycode-footer-source .moments-text {
-  position: absolute;
-  z-index: 1;
-  top: 37.5%;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  width: min(84%, 1230px);
-  height: 32%;
-  direction: ltr;
-  border-block: 1px solid var(--moments-rule);
-}
-.rycode-footer-source .moments-text::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--moments-rule);
-}
-.rycode-footer-source .moments-text-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  height: 50%;
-  padding-right: 53%;
-}
-.rycode-footer-source .moments-text-row-reverse {
-  justify-content: flex-start;
-  padding-left: 53%;
-  padding-right: 0;
-}
-.rycode-footer-source .moments-text-row p {
-  margin: 0;
-  white-space: nowrap;
-  font-size: clamp(44px, 4.55vw, 90px);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0;
-  text-transform: uppercase;
+  margin-inline: clamp(12px, 3vw, 40px);
 }
 .rycode-footer-source .moments-orbit {
   position: absolute;
-  top: 53%;
-  left: 50%;
-  width: 211%;
-  height: 31%;
-  border: 1px solid var(--moments-blue);
+  z-index: -1;
+  inset: 30% -22%;
+  border: 1px solid rgb(102 170 229 / 28%);
   border-radius: 50%;
-  box-shadow:
-    0 0 20px rgb(0 132 255 / 16%),
-    inset 0 0 16px rgb(0 132 255 / 8%);
-  transform: translate(-50%, -50%) rotate(-30deg);
+  transform: rotate(-24deg);
   pointer-events: none;
-}
-.rycode-footer-source .moments-orbit::before,
-.rycode-footer-source .moments-orbit::after {
-  position: absolute;
-  top: 50%;
-  width: 12px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--brand-blue);
-  box-shadow:
-    0 0 9px var(--brand-blue),
-    0 0 24px 5px rgb(0 138 255 / 49%);
-  content: "";
-}
-.rycode-footer-source .moments-orbit::before {
-  left: 0;
-  transform: translate(-50%, -50%);
-}
-.rycode-footer-source .moments-orbit::after {
-  right: 0;
-  transform: translate(50%, -50%);
 }
 .rycode-footer-source .moments-phone {
   position: relative;
@@ -163,7 +104,7 @@
 }
 .rycode-footer-source .moments-phone-screen {
   position: absolute;
-  inset: 6px;
+  inset: 4px;
   overflow: hidden;
   border-radius: 16% / 8%;
   container-type: inline-size;
@@ -189,106 +130,21 @@
   pointer-events: none;
   content: "";
 }
-.rycode-footer-source .moments-side-button {
-  position: absolute;
-  left: -4px;
-  width: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #888, #111);
-}
-.rycode-footer-source .moments-side-silent {
-  top: 16%;
-  height: 20px;
-}
-.rycode-footer-source .moments-side-volume-one {
-  top: 24%;
-  height: 38px;
-}
-.rycode-footer-source .moments-side-volume-two {
-  top: 32%;
-  height: 38px;
-}
-.rycode-footer-source .moments-side-power {
-  top: 28%;
-  left: auto;
-  right: -4px;
-  height: 62px;
-  background: linear-gradient(90deg, #111, #888);
-}
-.rycode-footer-source .moments-status {
-  position: absolute;
-  top: 4.8cqw;
-  left: 13%;
-  right: 10%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 5cqw;
-  font-size: 4.6cqw;
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.rycode-footer-source .moments-status > div {
-  display: flex;
-  align-items: center;
-  gap: 1px;
-}
-.rycode-footer-source .moments-status svg {
-  width: 5.5cqw;
-  height: 5.5cqw;
-}
 .rycode-footer-source .moments-island {
   position: absolute;
-  top: 3.4cqw;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 29cqw;
-  height: 8cqw;
+  inset-block-start: 3cqw;
+  inset-inline: 37% 37%;
+  height: 5.5cqw;
   border-radius: 100px;
-  background: #000;
-}
-.rycode-footer-source .moments-island > span {
-  position: absolute;
-  top: 2cqw;
-  right: 3cqw;
-  width: 3.7cqw;
-  height: 3.7cqw;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 50%,
-    #272547 0,
-    #100e23 45%,
-    #030308 70%
-  );
+  background: #101923;
 }
 .rycode-footer-source .moments-app {
   position: relative;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-  gap: 1.5cqw;
+  gap: 1.6cqw;
   height: 100%;
-  padding: 15cqw 4.4cqw 3.3cqw;
-}
-.rycode-footer-source .moments-app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: 2cqw;
-}
-.rycode-footer-source .moments-app-menu {
-  display: grid;
-  place-items: center;
-  width: 10.5cqw;
-  aspect-ratio: 1;
-  border: 1px solid rgb(255 255 255 / 80%);
-  border-radius: 3cqw;
-  background: linear-gradient(145deg, #fff, #dbebff);
-  box-shadow: 0 1cqw 3cqw rgb(37 109 175 / 12%);
-}
-.rycode-footer-source .moments-app-menu svg {
-  width: 5.5cqw;
-  height: 5.5cqw;
+  padding: 11cqw 4.4cqw 3.3cqw;
 }
 .rycode-footer-source .moments-app-brand {
   --logo-color: #142e50;
@@ -305,9 +161,6 @@
   width: auto;
   height: 7.4cqw;
 }
-.rycode-footer-source .moments-app-intro {
-  padding-inline: 2cqw;
-}
 .rycode-footer-source .moments-app-title {
   color: #142e50;
   font-size: 11.4cqw;
@@ -319,13 +172,6 @@
 }
 .rycode-footer-source .moments-app-title:dir(ltr) {
   letter-spacing: -0.035em;
-}
-.rycode-footer-source .moments-app-note {
-  margin-block-start: 3cqw;
-  color: #435672;
-  font-size: 3.5cqw;
-  font-weight: 500;
-  line-height: 1.64;
 }
 .rycode-footer-source .moments-app-hero {
   position: relative;
@@ -341,7 +187,7 @@
 }
 .rycode-footer-source .moments-app-tile {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 10.8cqw;
+  grid-template-rows: minmax(0, 1fr) auto;
   aspect-ratio: 1.22;
   margin: 0;
   overflow: hidden;
@@ -373,37 +219,21 @@
 }
 .rycode-footer-source .moments-app-tile-label {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1cqw;
-  padding-inline: 2.7cqw;
+  display: grid;
+  place-items: center;
+  min-block-size: 22px;
+  padding: 2px;
   border-radius: 5cqw 5cqw 0 0;
   background: linear-gradient(155deg, #f7fbff, #e2eeff);
   color: #142e50;
-  font-size: 4.15cqw;
+  font-size: clamp(0.625rem, 4.6cqw, 0.75rem);
   font-weight: 800;
   line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
-.rycode-footer-source .moments-app-tile-label > span {
-  display: grid;
-  flex: 0 0 7.8cqw;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 50%;
+.rycode-footer-source .moments-app-tile:is(:hover, :focus-visible) .moments-app-tile-label {
   background: #cde7ff;
-  color: var(--brand-blue);
-}
-.rycode-footer-source .moments-app-tile:is(:hover, :focus-visible) .moments-app-tile-label > span {
-  background: var(--brand-blue);
-  color: var(--brand-on-blue);
-}
-.rycode-footer-source .moments-app-tile-label svg {
-  width: 4.5cqw;
-  height: 4.5cqw;
-}
-.rycode-footer-source .moments-app-tile-label:dir(rtl) svg {
-  transform: scaleX(-1);
 }
 .rycode-footer-source .moments-home-indicator {
   justify-self: center;
@@ -413,79 +243,16 @@
   border-radius: 100px;
   background: #334767;
 }
-.rycode-footer-source .moments-star {
-  position: absolute;
-  z-index: 3;
-  top: 32px;
-  right: calc(100% + clamp(70px, 9vw, 162px));
-  width: 54px;
-  height: 66px;
-  color: var(--brand-blue);
-  cursor: grab;
-  touch-action: none;
-}
-.rycode-footer-source .moments-star svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.rycode-footer-source .moments-eyes {
-  position: absolute;
-  z-index: 3;
-  bottom: 30px;
-  left: calc(100% + clamp(76px, 9vw, 164px));
-  display: flex;
-  cursor: grab;
-  touch-action: none;
-}
-.rycode-footer-source .moments-star:active,
-.rycode-footer-source .moments-eyes:active {
-  cursor: grabbing;
-}
-.rycode-footer-source .moments-eye {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-}
-.rycode-footer-source .moments-eye > span {
-  position: relative;
-  display: block;
-  width: 43px;
-  height: 43px;
-  border: 1.5px solid var(--moments-blue);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow:
-    0 0 14px rgb(2 149 255 / 24%),
-    0 0 22px rgb(0 0 0 / 45%);
-}
-.rycode-footer-source .moments-eye i {
-  position: absolute;
-  bottom: 10px;
-  right: 16px;
-  display: block;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #0e1d2c;
-}
-@media (max-width: 809px) {
-  .rycode-footer-source .moments-text {
-    width: 100%;
-    opacity: 0.34;
+@media (max-width: 640px) {
+  .rycode-footer-source .moments-layout {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 16px;
+    text-align: center;
   }
-  .rycode-footer-source .moments-orbit {
-    width: min(190%, calc(100vw - 18px));
-  }
-  .rycode-footer-source .moments-star,
-  .rycode-footer-source .moments-eyes {
-    display: none;
-  }
-}
-@media (max-width: 339px) {
-  .rycode-footer-source .moments-section {
-    padding-inline: 10px;
+  .rycode-footer-source .moments-stage {
+    inline-size: clamp(156px, 42vw, 174px);
+    margin-inline: 0;
   }
 }
 .rycode-footer-source .rycode-footer {

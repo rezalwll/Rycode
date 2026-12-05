@@ -105,10 +105,10 @@ html[lang="fa"] :is(.rycode-slide, .ticker-item) {
 html[lang="fa"] :is(
   .brand-logo, .brand-wordmark, .rycode-wordmark, .rycode-brand-name,
   .feature-card-tag, .framer-N5z0F h5,
-  .moments-status, a[href^="tel:"], a[href^="mailto:"],
+  a[href^="tel:"], a[href^="mailto:"],
   input[type="email"], input[type="url"], input[type="tel"]
 ),
-html[lang="fa"] :is(.brand-logo, .brand-wordmark, .rycode-wordmark, .framer-N5z0F h5, .moments-status) * {
+html[lang="fa"] :is(.brand-logo, .brand-wordmark, .rycode-wordmark, .framer-N5z0F h5) * {
   font-family: var(--font-english) !important;
 }
 html[lang="fa"] .brand-wordmark {
