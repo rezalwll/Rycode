@@ -35,7 +35,7 @@ const sectionLinks = [
   { href: "#rescue-faq", label: "سوالات متداول" },
 ] as const;
 const serviceImageSizes =
-  "(max-width: 480px) 34vw, (max-width: 760px) 32vw, 210px";
+  "(max-width: 760px) 28vw, 160px";
 
 function InquiryLink({
   children,
@@ -121,16 +121,14 @@ export async function ProjectRescuePage() {
                 </div>
               </div>
               <div className={styles.heroVisual}>
-                <div className={styles.heroFrame}>
-                  <Image
-                    className={styles.heroPhoto}
-                    src="/brand/project-rescue/hero-code-desk.webp"
-                    alt="لپ‌تاپ با ویرایشگر کد روی میز کار"
-                    fill
-                    sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
-                    fetchPriority="high"
-                  />
-                </div>
+                <Image
+                  className={styles.heroPhoto}
+                  src="/brand/project-rescue/hero-code-desk.webp"
+                  alt="لپ‌تاپ با ویرایشگر کد روی میز کار"
+                  fill
+                  sizes="(max-width: 456px) calc(100vw - 40px), 416px"
+                  fetchPriority="high"
+                />
               </div>
             </div>
           </header>
@@ -208,7 +206,7 @@ export async function ProjectRescuePage() {
                 src="/brand/project-rescue/process-workspace.webp"
                 alt="فضای کار روشن با میزهای مجهز به مانیتور کنار پنجره"
                 fill
-                sizes="(max-width: 760px) 92vw, (max-width: 1320px) 48vw, 630px"
+                sizes="(max-width: 480px) calc(100vw - 40px), 440px"
               />
             </div>
             <ol className={styles.timeline} role="list">
@@ -248,7 +246,7 @@ export async function ProjectRescuePage() {
                 src="/brand/project-rescue/estimate-checklist.webp"
                 alt=""
                 fill
-                sizes="(max-width: 620px) calc(100vw - 36px), (max-width: 920px) 40vw, 440px"
+                sizes="(max-width: 350px) calc(100vw - 40px), (max-width: 620px) 310px, 400px"
               />
             </div>
           </header>

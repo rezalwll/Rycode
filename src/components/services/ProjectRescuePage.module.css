@@ -5,6 +5,13 @@
   --rescue-purple: light-dark(#674c9a, #cfb9fa);
   --rescue-line: light-dark(#dce5ee, #405064);
   --rescue-blue-tint: light-dark(#edf6fd, #253447);
+  --public-title-size: clamp(1.875rem, 1.5rem + 1.6vw, 3.125rem);
+  --public-section-title-size: clamp(1.375rem, 1.24rem + 0.65vw, 2rem);
+  --public-card-title-size: clamp(1rem, 0.96rem + 0.26vw, 1.25rem);
+  --public-question-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  --public-answer-size: var(--public-card-copy-size);
+  --public-section-space: clamp(20px, 2.8vw, 38px);
+  --closing-banner-padding: clamp(14px, 1.8vw, 20px);
   width: 100%;
   background: var(--ui-surface, #fff);
   color: var(--rescue-ink);
@@ -17,7 +24,7 @@
 .container {
   width: var(--public-content-width);
   margin-inline: auto;
-  padding-block: 16px var(--public-section-space);
+  padding-block-end: var(--public-section-space);
 }
 
 .page :is(h1, h2, h3, p, ul, ol) {
@@ -106,11 +113,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px clamp(14px, 3vw, 52px);
+  gap: 4px clamp(12px, 2.6vw, 36px);
 }
 
 .heroNav nav a {
-  padding-block: 8px;
+  padding-block: 6px;
   color: var(--rescue-ink);
   font-size: var(--public-secondary-action-size);
   font-weight: 700;
@@ -129,8 +136,8 @@
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(16px, 3vw, 42px);
-  margin-block: clamp(14px, 2vw, 28px) 0;
+  gap: clamp(14px, 3vw, 36px);
+  margin-block-start: clamp(12px, 1.5vw, 22px);
 }
 
 .sectionHeading,
@@ -145,12 +152,12 @@
   display: grid;
   justify-items: start;
   min-width: 0;
-  gap: clamp(13px, 1.5vw, 24px);
+  gap: clamp(9px, 1.25vw, 16px);
 }
 
 .heroIntro h1 {
   display: grid;
-  margin-block-end: clamp(3px, 1vw, 16px);
+  margin-block-end: 2px;
   font-size: var(--public-title-size);
   font-weight: 800;
   line-height: 1.31;
@@ -165,52 +172,24 @@
 }
 
 .heroIntro > p:not(.lead) {
-  max-width: 630px;
-  font-size: var(--public-lead-size);
-  line-height: 1.85;
+  max-inline-size: 58ch;
+  font-size: var(--public-body-size);
+  line-height: 1.75;
 }
 
 .heroIntro .actions {
   gap: clamp(8px, 1.4vw, 22px);
-  margin-block-start: clamp(4px, 0.9vw, 16px);
+  margin-block-start: 4px;
 }
 
 
 .heroVisual {
   position: relative;
-  isolation: isolate;
-  width: min(100%, var(--public-hero-media-width));
+  width: min(100%, 416px);
   justify-self: center;
-  min-width: 0;
-  aspect-ratio: 1.4;
-}
-
-.heroVisual::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 11% 3% 8%;
-  border-radius: 38% 57% 40% 43% / 54% 45% 50% 38%;
-  background: linear-gradient(164deg, light-dark(#d6e6ff, #2a4771), light-dark(#e8f1fd, #203653));
-  transform: rotate(14deg);
-  content: "";
-}
-
-.heroFrame {
-  position: absolute;
-  inset: 3% 2% 0 3%;
-  overflow: hidden;
-  clip-path: ellipse(50% 49%);
-  /* Adjacent curves share a tangent at each join so the outline stays smooth. */
-  clip-path: shape(
-    from 2% 46%,
-    curve to 45% 14% with 3% 26% / 25% 22%,
-    curve to 80% 5% with 65% 6% / 70% 1%,
-    curve to 98% 49% with 90% 9% / 98% 25%,
-    curve to 55% 98% with 98% 73% / 77% 99%,
-    curve to 2% 46% with 33% 97% / 1% 66%,
-    close
-  );
-  background: var(--rescue-blue-tint);
+  overflow: clip;
+  aspect-ratio: 1.8;
+  border-radius: clamp(12px, 1.5vw, 20px);
 }
 
 .heroPhoto {
@@ -274,13 +253,13 @@
 }
 
 .situations {
-  margin-block-start: clamp(26px, 4vw, 62px);
+  margin-block-start: clamp(16px, 2.6vw, 36px);
 }
 
 .situationGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(11px, 1.45vw, 23px);
+  gap: clamp(8px, 1.2vw, 14px);
 }
 
 .cardImage {
@@ -298,12 +277,11 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-content: start;
   align-items: start;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
-  min-block-size: 137px;
-  padding: clamp(14px, 1.4vw, 22px);
+  padding: clamp(10px, 1.3vw, 16px);
   border: 1px solid light-dark(#e8f0fa, #354962);
-  border-radius: clamp(14px, 1.6vw, 24px);
+  border-radius: 14px;
   background: linear-gradient(140deg, light-dark(#f3f7fc, #233249), light-dark(#f7faff, #1e2c40));
   color: var(--rescue-ink);
   text-decoration: none;
@@ -318,16 +296,16 @@
 
 .situationIcon {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   place-items: center;
   border: 1px solid var(--rescue-line);
-  border-radius: 12px;
+  border-radius: 9px;
   background: var(--ui-surface, #fff);
 }
 
 .situation .situationIcon {
-  width: clamp(39px, 3.6vw, 56px);
+  width: clamp(30px, 2.8vw, 40px);
   height: auto;
   aspect-ratio: 1;
   border: 0;
@@ -343,8 +321,7 @@
 
 .situationCopy {
   display: grid;
-  gap: 8px;
-  padding-block-start: 4px;
+  gap: 4px;
 }
 
 .situationCopy h3 {
@@ -360,13 +337,13 @@
 .section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(16px, 2.2vw, 28px);
+  gap: clamp(14px, 1.8vw, 22px);
   padding-block: var(--public-section-space);
   border-block-start: 1px solid var(--rescue-line);
 }
 
 .sectionBody {
-  gap: 18px;
+  gap: 14px;
 }
 
 .sectionHeading {
@@ -376,16 +353,16 @@
 .serviceGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 clamp(20px, 3vw, 42px);
+  gap: 0 clamp(14px, 2.4vw, 32px);
 }
 
 .service {
   display: grid;
-  grid-template-columns: minmax(0, 0.56fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(12px, 1.8vw, 24px);
+  gap: clamp(9px, 1.35vw, 17px);
   min-width: 0;
-  padding: clamp(14px, 2vw, 24px) 5px;
+  padding: clamp(10px, 1.5vw, 17px) 4px;
   border-block-start: 1px solid light-dark(#e2e5e8, #405064);
 }
 
@@ -396,18 +373,17 @@
 }
 
 .service .cardImage {
-  aspect-ratio: 4 / 3;
-  border: 1px solid light-dark(#e2e5e8, #405064);
+  aspect-ratio: 1.55;
   border-radius: 10px;
 }
 
 .service .cardImage img {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .serviceBody {
   display: grid;
-  gap: 9px;
+  gap: 5px;
   min-width: 0;
 }
 
@@ -449,7 +425,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
-  padding: 14px 16px;
+  padding: 9px 12px;
   border: 1px solid var(--rescue-line);
   border-radius: 14px;
   background: var(--rescue-blue-tint);
@@ -458,15 +434,16 @@
 .processFeature {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(14px, 2.5vw, 32px);
+  align-items: center;
+  gap: clamp(12px, 2.2vw, 26px);
 }
 
 .photoBanner {
   position: relative;
-  min-height: 300px;
+  width: min(100%, 440px);
+  aspect-ratio: 1.85;
   overflow: hidden;
-  border-radius: 22px;
-  background: var(--rescue-blue-tint);
+  border-radius: 15px;
 }
 
 .photoBanner img {
@@ -476,7 +453,7 @@
 .timeline {
   display: grid;
   align-content: center;
-  gap: 10px;
+  gap: 7px;
   padding: 0;
   list-style: none;
 }
@@ -485,15 +462,20 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: 13px;
-  padding: 16px;
+  gap: 9px;
+  padding: 10px 12px;
   border: 1px solid var(--rescue-line);
   border-radius: 14px;
   background: light-dark(#f7fbfe, #202833);
 }
 
 .timeline h3 {
-  margin-block-end: 4px;
+  margin-block-end: 2px;
+}
+
+.timeline p {
+  font-size: var(--public-card-copy-size);
+  line-height: 1.65;
 }
 
 .estimate {
@@ -501,8 +483,7 @@
   --estimate-purple: light-dark(#f2edfc, #332d48);
   --estimate-warm: light-dark(#fdf2e9, #3d302d);
   display: grid;
-  gap: clamp(14px, 2vw, 27px);
-  padding-block-start: clamp(24px, 3.4vw, 46px);
+  gap: clamp(10px, 1.6vw, 19px);
   border-radius: 24px;
   background: radial-gradient(ellipse at 17% 12%, light-dark(#f9f7ff, #29263c), transparent 56%);
 }
@@ -512,7 +493,7 @@
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
   align-items: center;
   gap: clamp(14px, 2.5vw, 36px);
-  padding-inline: clamp(0px, 3vw, 46px);
+  padding-inline: clamp(0px, 1.7vw, 20px);
 }
 
 .page .estimateHead h2 {
@@ -530,52 +511,30 @@
 
 .estimateArt {
   position: relative;
-  isolation: isolate;
-  block-size: clamp(135px, 18vw, 260px);
-}
-
-.estimateArt::before,
-.estimateArt::after {
-  position: absolute;
-  z-index: -1;
-  border-radius: 47% 53% 42% 58%;
-  background: var(--estimate-purple);
-  content: "";
-}
-
-.estimateArt::before {
-  inset: 4% 34% 16% 6%;
-  rotate: -19deg;
-}
-
-.estimateArt::after {
-  inset: 43% 4% 8% 39%;
-  rotate: 12deg;
-  opacity: 0.72;
+  block-size: clamp(96px, 13vw, 168px);
 }
 
 .estimateArt img {
   object-fit: contain;
-  scale: 1.15;
 }
 
 .inquiryGrid,
 .inquiryNotes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 27px);
+  gap: clamp(10px, 1.6vw, 18px);
 }
 
 .inquiryCard {
   --inquiry-accent: var(--rescue-blue);
   --inquiry-surface: var(--estimate-blue);
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-rows: auto 1fr auto;
   align-items: start;
-  gap: clamp(14px, 1.75vw, 24px);
-  padding: clamp(17px, 2.7vw, 34px);
+  gap: clamp(10px, 1.25vw, 16px);
+  padding: clamp(12px, 1.65vw, 20px);
+  border-radius: 16px;
+  background: var(--inquiry-surface);
 }
 
 .inquiryCard:nth-child(2) {
@@ -583,24 +542,14 @@
   --inquiry-surface: var(--estimate-purple);
 }
 
-.inquiryCard::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 7px;
-  transform: skewX(-6deg);
-  border-radius: 32px 37px 36px 32px;
-  background: var(--inquiry-surface);
-  content: "";
-}
-
 .inquiryIcon,
 .inquiryListIcon {
   display: grid;
-  inline-size: 48px;
+  inline-size: 36px;
   aspect-ratio: 1;
   place-items: center;
   border: 1px solid var(--rescue-line);
-  border-radius: 13px;
+  border-radius: 9px;
   background: color-mix(in srgb, var(--ui-surface, #fff) 65%, var(--inquiry-surface));
   color: var(--inquiry-accent);
 }
@@ -609,7 +558,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: 13px;
+  gap: 9px;
 }
 
 .page .inquiryHeading h3,
@@ -627,9 +576,10 @@
 .inquiryList {
   display: grid;
   align-content: start;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
-  font-size: var(--public-body-size);
+  font-size: var(--public-card-copy-size);
+  line-height: 1.65;
 }
 
 .inquiryList > div {
@@ -647,8 +597,8 @@
 }
 
 .inquiryListIcon {
-  flex: 0 0 32px;
-  inline-size: 32px;
+  flex: 0 0 26px;
+  inline-size: 26px;
   border: 0;
   border-radius: 9px;
   background: color-mix(in srgb, var(--inquiry-accent) 10%, var(--inquiry-surface));
@@ -670,8 +620,8 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: 9px 12px;
-  padding: clamp(14px, 2vw, 25px);
-  border-radius: clamp(17px, 2.6vw, 32px);
+  padding: clamp(11px, 1.6vw, 18px);
+  border-radius: 14px;
   background: var(--inquiry-surface);
 }
 
@@ -694,22 +644,14 @@
   }
 }
 
-@media (max-width: 760px) {
-  .inquiryCard::before {
-    inset: 0;
-    transform: none;
-    border-radius: 23px;
-  }
-}
-
 @media (max-width: 620px) {
   .estimateHead {
     grid-template-columns: minmax(0, 1fr);
     gap: 5px;
   }
   .estimateArt {
-    inline-size: min(100%, 370px);
-    block-size: clamp(145px, 45vw, 205px);
+    inline-size: min(100%, 310px);
+    block-size: clamp(95px, 31vw, 140px);
     justify-self: center;
   }
 }
@@ -723,10 +665,10 @@
 .faq > div {
   display: grid;
   align-content: start;
-  gap: 8px;
-  padding: clamp(16px, 2vw, 24px);
+  gap: 5px;
+  padding: clamp(11px, 1.5vw, 17px);
   border: 1px solid var(--rescue-line);
-  border-radius: 16px;
+  border-radius: 12px;
 }
 
 .related {
@@ -787,7 +729,7 @@
 .closingCopy {
   display: grid;
   align-content: center;
-  gap: 14px;
+  gap: 8px;
   min-width: 0;
   padding: var(--closing-banner-padding);
 }
@@ -797,7 +739,7 @@
 }
 
 .closingCopy .actions {
-  margin-block-start: 8px;
+  margin-block-start: 4px;
 }
 
 .closingPhoto {
@@ -841,11 +783,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .photoBanner {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
-  }
-
   .closingPhoto {
     position: absolute;
     z-index: -1;
@@ -878,11 +815,8 @@
   }
 
   .situation {
-    min-block-size: 0;
-  }
-
-  .situationGrid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
   }
 
   .inquiryList > div {
@@ -890,7 +824,7 @@
   }
 
   .inquiryList dd {
-    padding-inline-start: 40px;
+    padding-inline-start: 34px;
   }
 }
 
