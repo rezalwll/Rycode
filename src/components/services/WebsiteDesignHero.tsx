@@ -1,12 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  MonitorSmartphone,
-  Rocket,
-  ShieldCheck,
-} from "lucide-react";
+import { MonitorSmartphone, Rocket, ShieldCheck } from "lucide-react";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import { websiteDesignHeroCopy } from "./website-design-copy";
 import styles from "./WebsiteDesignHero.module.css";
@@ -23,28 +17,17 @@ export function WebsiteDesignHero({
   secondaryHref: string;
 }) {
   const copy = websiteDesignHeroCopy[locale];
-  const rtl = locale === "fa";
-  const Arrow = rtl ? ArrowLeft : ArrowRight;
 
   return (
     <section
       className={styles.hero}
       aria-labelledby="website-title"
-      dir={rtl ? "rtl" : "ltr"}
+      dir={locale === "fa" ? "rtl" : "ltr"}
     >
-      <div className={styles.backdrop} aria-hidden="true">
-        <Image
-          src="/brand/website-design/hero-background.webp"
-          alt=""
-          fill
-          unoptimized
-          fetchPriority="high"
-          loading="eager"
-        />
-      </div>
       <div className={styles.layout}>
         <div className={styles.copy}>
           <Link
+            className={styles.back}
             href={localizedHref("/services", locale)}
             data-secondary-action="back"
           >
@@ -56,28 +39,38 @@ export function WebsiteDesignHero({
           </h1>
           <p className={styles.lead}>{copy.subtitle}</p>
           <p className={styles.description}>{copy.description}</p>
-          <ul className={styles.features} role="list">
-            {copy.features.map((feature, index) => {
-              const Icon = featureIcons[index];
-              return (
-                <li key={feature}>
-                  <span className={styles.featureIcon}>
-                    <Icon size={30} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  {feature}
-                </li>
-              );
-            })}
-          </ul>
           <div className={styles.actions}>
             <Link href={inquiryHref} data-fill-button>
-              {copy.primary} <Arrow size={19} aria-hidden="true" />
+              {copy.primary}
             </Link>
             <a href={secondaryHref} data-secondary-action>
               {copy.secondary}
             </a>
           </div>
         </div>
+        <div className={styles.visual} aria-hidden="true">
+          <div className={styles.imageFrame}>
+            <Image
+              src="/brand/website-design/hero-background.webp"
+              alt=""
+              fill
+              unoptimized
+              fetchPriority="high"
+              loading="eager"
+            />
+          </div>
+        </div>
+        <ul className={styles.features} role="list">
+          {copy.features.map((feature, index) => {
+            const Icon = featureIcons[index];
+            return (
+              <li key={feature}>
+                <Icon size={19} strokeWidth={1.75} aria-hidden="true" />
+                {feature}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
