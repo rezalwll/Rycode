@@ -37,7 +37,7 @@ export function WebsiteDesignHero({
           src="/brand/website-design/hero-background.webp"
           alt=""
           fill
-          sizes="(max-width: 900px) 100vw, 58vw"
+          unoptimized
           fetchPriority="high"
           loading="eager"
         />

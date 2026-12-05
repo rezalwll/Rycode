@@ -156,6 +156,12 @@
   }
 }
 
+@media (min-width: 901px) {
+  .hero:dir(rtl) .backdrop {
+    inset-inline-end: calc(-1 * clamp(44px, 5.5vw, 128px));
+  }
+}
+
 @media (max-width: 900px) {
   .hero {
     --hero-art-height: clamp(216px, 62vw, 390px);
