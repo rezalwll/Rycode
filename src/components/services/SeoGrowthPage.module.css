@@ -155,23 +155,13 @@
   background: var(--soft);
 }
 
-.cover {
-  width: min(100%, 34rem);
-  justify-self: center;
-  min-inline-size: 0;
-  padding: clamp(5px, 0.6vw, 9px);
-  border: 1px solid var(--line);
-  border-radius: clamp(17px, 1.8vw, 28px);
-  background: light-dark(#fff, #253447);
-  box-shadow: 0 16px 38px light-dark(#1e4b7916, #0b142773);
-}
-
 .heroImage {
   position: relative;
+  width: min(100%, 34rem);
+  justify-self: center;
   overflow: clip;
   aspect-ratio: 1.85;
-  border-radius: clamp(11px, 1.35vw, 20px);
-  background: var(--soft);
+  border-radius: clamp(12px, 1.5vw, 22px);
 }
 
 .heroImage img {
@@ -293,35 +283,6 @@
 .signals svg {
   margin-block-start: 5px;
   color: var(--blue);
-}
-
-.dashboard {
-  display: grid;
-  gap: 11px;
-  margin: 0;
-  padding: clamp(18px, 3.3vw, 36px);
-  border: 1px solid light-dark(#dbe7f4, #405064);
-  border-radius: 18px;
-  background: linear-gradient(145deg, light-dark(#eef6ff, #253447), light-dark(#f5f1fc, #253447));
-}
-
-.dashboard > div {
-  overflow: clip;
-  border: 1px solid light-dark(#e0e9f5, #405064);
-  border-radius: 12px;
-  background: var(--ui-surface, #fff);
-  box-shadow: 0 14px 24px -20px rgb(37 65 117 / 38%);
-}
-
-.dashboard img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.dashboard figcaption {
-  color: var(--muted);
-  font-size: var(--public-caption-size);
 }
 
 .services {

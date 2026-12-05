@@ -49,16 +49,14 @@ export function WebsiteDesignHero({
           </div>
         </div>
         <div className={styles.visual} aria-hidden="true">
-          <div className={styles.imageFrame}>
-            <Image
-              src="/brand/website-design/hero-background.webp"
-              alt=""
-              fill
-              unoptimized
-              fetchPriority="high"
-              loading="eager"
-            />
-          </div>
+          <Image
+            src="/brand/website-design/hero-background.webp"
+            alt=""
+            fill
+            unoptimized
+            fetchPriority="high"
+            loading="eager"
+          />
         </div>
         <ul className={styles.features} role="list">
           {copy.features.map((feature, index) => {

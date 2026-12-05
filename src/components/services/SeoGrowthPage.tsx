@@ -63,16 +63,14 @@ export function SeoGrowthPage() {
               </a>
             </div>
           </div>
-          <div className={styles.cover}>
-            <div className={styles.heroImage}>
-              <Image
-                src="/brand/seo-growth/search-analysis.webp"
-                alt="لپ‌تاپ با تحلیل جست‌وجو کنار نقشه صفحات سایت"
-                fill
-                unoptimized
-                preload
-              />
-            </div>
+          <div className={styles.heroImage}>
+            <Image
+              src="/brand/seo-growth/search-analysis.webp"
+              alt="لپ‌تاپ با تحلیل جست‌وجو کنار نقشه صفحات سایت"
+              fill
+              unoptimized
+              preload
+            />
           </div>
         </header>
 
@@ -102,28 +100,15 @@ export function SeoGrowthPage() {
               با بررسی وضعیت فعلی معلوم می‌شه اول باید سراغ مشکل فنی بریم، محتوا
               رو بهتر کنیم یا روی ورودی‌ها کار کنیم.
             </p>
-            <ul className={styles.signals}>
-              {copy.diagnosis.map((text) => (
-                <li key={text}>
-                  <Check size={18} aria-hidden="true" />
-                  {text}
-                </li>
-              ))}
-            </ul>
           </div>
-          <figure className={styles.dashboard}>
-            {/* Chart excerpt from the AIwork Automation Framer template. */}
-            <div>
-              <Image
-                src="/brand/seo-growth/analysis-dashboard.webp"
-                alt="نمونه نمودار میله‌ای در رابط گزارش"
-                width={603}
-                height={294}
-                sizes="(max-width: 760px) 88vw, 530px"
-              />
-            </div>
-            <figcaption>نمونه تصویری گزارش</figcaption>
-          </figure>
+          <ul className={styles.signals}>
+            {copy.diagnosis.map((text) => (
+              <li key={text}>
+                <Check size={18} aria-hidden="true" />
+                {text}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section

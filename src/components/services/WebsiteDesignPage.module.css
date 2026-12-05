@@ -383,10 +383,6 @@
   font-size: var(--public-card-title-size);
 }
 
-.comparisonGrid article:nth-child(2) {
-  background: light-dark(#f6f1ff, #253447);
-}
-
 .qualityGrid p,
 .comparisonGrid p,
 .relatedGrid p {
