@@ -293,7 +293,7 @@ function DesktopNavItem({
             aria-label={showLabel}
             aria-expanded={open}
             aria-controls={panelId}
-            aria-current={active ? "page" : undefined}
+            aria-current={active ? "location" : undefined}
             onClick={onToggle}
             className={cn(
               "rycode-primary-link inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[0.75rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
@@ -388,7 +388,9 @@ function DesktopNavItem({
                           <SubmenuLink
                             href={child.href}
                             onClick={onClose}
-                            current={pathname === child.href}
+                            current={
+                              pathname === child.href ? "page" : undefined
+                            }
                           >
                             {child.label}
                           </SubmenuLink>
@@ -427,7 +429,7 @@ function SubmenuLink({
   href: PrimaryNavItem["href"];
   children: ReactNode;
   onClick: () => void;
-  current: boolean;
+  current?: "page" | "location";
   className?: string;
 }) {
   const Icon = submenuIcons[href] ?? ArrowRight;
@@ -435,7 +437,7 @@ function SubmenuLink({
     <Link
       href={href}
       onClick={onClick}
-      aria-current={current ? "page" : undefined}
+      aria-current={current}
       className={cn("rycode-submenu-link", className)}
     >
       <span className="rycode-submenu-icon" aria-hidden="true">
@@ -463,6 +465,7 @@ function ServicesMenu({
   mobile?: boolean;
 }) {
   const serviceHighlights = useHeaderServices();
+  const currentPath = localizedHref(sourceHref(pathname), locale);
   return (
     <div
       className={cn(
@@ -475,24 +478,38 @@ function ServicesMenu({
           <SubmenuLink
             href="/services"
             onClick={onClose}
-            current={pathname === "/services"}
+            current={
+              currentPath === localizedHref("/services", locale)
+                ? "page"
+                : undefined
+            }
             className="rycode-services-menu-link rycode-services-menu-overview"
           >
             {locale === "fa" ? "همه خدمات" : "All services"}
           </SubmenuLink>
         </li>
-        {serviceHighlights.map((service) => (
-          <li key={service.id}>
-            <SubmenuLink
-              href={`/services/${service.slug}`}
-              onClick={onClose}
-              current={pathname === `/services/${service.slug}`}
-              className="rycode-services-menu-link"
-            >
-              {service.title[locale]}
-            </SubmenuLink>
-          </li>
-        ))}
+        {serviceHighlights.map((service) => {
+          const href = `/services/${service.slug}`;
+          const destination = localizedHref(sourceHref(href), locale);
+          const current =
+            currentPath === destination
+              ? "page"
+              : currentPath.startsWith(`${destination}/`)
+                ? "location"
+                : undefined;
+          return (
+            <li key={service.id}>
+              <SubmenuLink
+                href={href}
+                onClick={onClose}
+                current={current}
+                className="rycode-services-menu-link"
+              >
+                {service.title[locale]}
+              </SubmenuLink>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -714,12 +731,13 @@ function MobileMenu({
                           }
                           aria-expanded={expanded === item.href}
                           aria-controls={`mobile-submenu-${index}`}
+                          aria-current={active ? "location" : undefined}
                           onClick={() =>
                             setExpanded(
                               expanded === item.href ? null : item.href,
                             )
                           }
-                          className="flex min-w-0 flex-1 items-center gap-4 rounded-lg py-3 text-base font-medium text-foreground transition-colors hover:bg-brand-soft"
+                          className="rycode-mobile-primary-link flex min-w-0 flex-1 items-center gap-4 rounded-lg py-3 text-base font-medium text-foreground transition-colors hover:bg-brand-soft"
                         >
                           <span className="font-latin text-[0.65rem] tracking-[0.16em] text-muted-foreground">
                             {String(index + 1).padStart(2, "0")}
@@ -738,7 +756,7 @@ function MobileMenu({
                           href={item.href}
                           onClick={onClose}
                           aria-current={active ? "page" : undefined}
-                          className="flex min-w-0 flex-1 items-center gap-4 py-3 text-base font-medium text-foreground/85 transition-colors hover:text-foreground"
+                          className="rycode-mobile-primary-link flex min-w-0 flex-1 items-center gap-4 py-3 text-base font-medium text-foreground/85 transition-colors hover:text-foreground"
                         >
                           <span className="font-latin text-[0.65rem] tracking-[0.16em] text-muted-foreground">
                             {String(index + 1).padStart(2, "0")}
@@ -779,7 +797,11 @@ function MobileMenu({
                                     <SubmenuLink
                                       href={child.href}
                                       onClick={onClose}
-                                      current={pathname === child.href}
+                                      current={
+                                        pathname === child.href
+                                          ? "page"
+                                          : undefined
+                                      }
                                     >
                                       {child.label}
                                     </SubmenuLink>

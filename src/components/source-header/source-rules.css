@@ -60,7 +60,7 @@
   }
 }
 .rycode-source-header .rycode-primary-link:hover,
-.rycode-source-header .rycode-primary-link[aria-current="page"] {
+.rycode-source-header .rycode-primary-link[aria-current] {
   background: var(--brand-soft);
 }
 .rycode-source-header
@@ -68,7 +68,7 @@
   .rycode-primary-link:hover,
 .rycode-source-header
   header.reference-overlay-header
-  .rycode-primary-link[aria-current="page"] {
+  .rycode-primary-link[aria-current] {
   background: #ffffff18;
 }
 
@@ -85,7 +85,7 @@
 .rycode-public
   .rycode-source-header
   .rycode-header
-  .rycode-primary-link:is(:hover, :focus-visible, [aria-current="page"]) {
+  .rycode-primary-link:is(:hover, :focus-visible, [aria-current]) {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none;
@@ -95,6 +95,20 @@
   .rycode-header
   .rycode-primary-link:focus-visible {
   outline-offset: 5px;
+}
+.rycode-public
+  .rycode-source-header
+  .rycode-header
+  .rycode-primary-link[aria-current],
+.rycode-public
+  .rycode-source-header
+  #site-mobile-menu
+  .rycode-mobile-primary-link[aria-current] {
+  color: light-dark(#17699e, #a4d6ff);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 .rycode-source-header :is(.rycode-submenu-surface, .rycode-mobile-submenu) {
   --submenu-accent: var(--brand-blue);
@@ -193,14 +207,14 @@
   rotate: 180deg;
 }
 .rycode-source-header
-  .rycode-submenu-link:is(:hover, :focus-visible, [aria-current="page"]) {
+  .rycode-submenu-link:is(:hover, :focus-visible, [aria-current]) {
   background: var(--submenu-wash);
   border-color: var(--submenu-edge);
 }
-.rycode-source-header .rycode-submenu-link[aria-current="page"] {
+.rycode-source-header .rycode-submenu-link[aria-current] {
   box-shadow: inset -2px 0 var(--submenu-accent);
 }
-.rycode-source-header .rycode-submenu-link:dir(ltr)[aria-current="page"] {
+.rycode-source-header .rycode-submenu-link:dir(ltr)[aria-current] {
   box-shadow: inset 2px 0 var(--submenu-accent);
 }
 .rycode-source-header
@@ -218,14 +232,14 @@
   --submenu-accent: var(--brand-blue);
   min-height: 56px;
   margin-block-end: 4px;
-  border-color: light-dark(#c8def0, #345774);
+  border-color: var(--submenu-edge);
   border-radius: 10px;
-  background: light-dark(#edf6fd, #172d43);
+  background: var(--surface);
   color: light-dark(#173954, #eef7ff);
 }
 .rycode-source-header
   :is(.rycode-header, #site-mobile-menu)
-  .rycode-services-menu-overview:is(:hover, :focus-visible, [aria-current="page"]) {
+  .rycode-services-menu-overview:is(:hover, :focus-visible) {
   border-color: var(--brand-blue);
   background: light-dark(#dceffc, #223e57);
 }
@@ -240,6 +254,16 @@
 .rycode-source-header .rycode-services-menu-overview .rycode-submenu-arrow {
   color: var(--submenu-accent);
   opacity: 1;
+}
+.rycode-public
+  .rycode-source-header
+  :is(.rycode-header, #site-mobile-menu)
+  .rycode-services-menu
+  .rycode-submenu-link[aria-current] {
+  border-color: var(--submenu-accent);
+  background: var(--button-hover);
+  color: light-dark(#17699e, #a4d6ff);
+  font-weight: 700;
 }
 @media (prefers-reduced-motion: reduce) {
   .rycode-source-header .rycode-submenu-link,
