@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { managedRedirect } from "@/server/redirects";
-import { lookupContent } from "@/server/content";
+import { contentAvailability } from "@/server/content";
 import legacy from "@/content/legacy-content.json";
 import { services } from "@/content/services";
 import { contentRoute } from "@/lib/content-route";
@@ -47,13 +47,13 @@ export async function proxy(request: NextRequest) {
       kind === "SERVICE"
         ? canonicalServiceId(contentPath.slug)
         : contentPath.slug;
-    const result = await lookupContent(kind, slug, locale);
+    const result = await contentAvailability(kind, slug, locale);
     const fallback =
       contentPath.policy ||
       (kind === "SERVICE"
         ? services.some((s) => s.id === slug)
         : legacy.some((item) => item.kind === kind && item.slug === slug));
-    if ((result.owned && !result.content) || (!result.owned && !fallback)) {
+    if (result.owned ? !result.visible : !fallback) {
       const missing = request.nextUrl.clone();
       missing.pathname = localized?.[1] === "en" ? "/en/404" : "/fa/404";
       headers.set("x-rycode-locale-rewrite", "1");

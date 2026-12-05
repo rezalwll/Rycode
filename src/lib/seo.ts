@@ -60,6 +60,7 @@ export function pageMetadata({
   noIndex?: boolean;
 }): Metadata {
   const canonical = absoluteUrl(localizedHref(cleanPath(path), locale));
+  const imageUrl = absoluteUrl(image);
   const languages = Object.fromEntries(
     locales.map((l) => [
       l === "fa" ? "fa-IR" : "en",
@@ -85,15 +86,17 @@ export function pageMetadata({
       siteName: "RYCODE",
       locale: locale === "fa" ? "fa_IR" : "en_US",
       type: "website",
-      images: [
-        { url: absoluteUrl(image), width: 1200, height: 630, alt: title },
-      ],
+      images: [{
+        url: imageUrl,
+        ...(image === "/brand/og-card.png" && { width: 1200, height: 630 }),
+        alt: title,
+      }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl(image)],
+      images: [imageUrl],
     },
     robots: {
       index: !noIndex && process.env.INDEXABLE === "true",

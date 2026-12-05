@@ -44,8 +44,17 @@ export async function ContentDetail({
         : fa
           ? "رایکد"
           : "RYCODE";
-  const related = await relatedContent(content, locale);
-  const hierarchy = await serviceHierarchy(content, locale);
+  const [related, hierarchy, faqs] = await Promise.all([
+    relatedContent(content, locale),
+    serviceHierarchy(content, locale),
+    databaseConfigured()
+      ? database().faq.findMany({
+          where: { scope: `${segment}/${content.slug}`, locale, published: true },
+          orderBy: { position: "asc" },
+          take: 20,
+        })
+      : [],
+  ]);
   const headings =
     content.kind === "SERVICE"
       ? (content.body.content || []).flatMap((node, index) =>
@@ -61,13 +70,6 @@ export async function ContentDetail({
             : [],
         )
       : [];
-  const faqs = databaseConfigured()
-    ? await database().faq.findMany({
-        where: { scope: `${segment}/${content.slug}`, locale, published: true },
-        orderBy: { position: "asc" },
-        take: 20,
-      })
-    : [];
   const projectFacts =
     content.kind === "PROJECT"
       ? [

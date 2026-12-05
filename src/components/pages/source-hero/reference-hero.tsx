@@ -5,6 +5,9 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useReferenceLocale } from "../rycode-services/reference-locale";
 
+const motionPreference = "(prefers-reduced-motion: reduce)";
+const videoSource = "/brand/source-hero/rycode-hero.mp4";
+
 export default function ReferenceHero() {
   const { text, href } = useReferenceLocale();
   const reduceMotion = useReducedMotion();
@@ -13,25 +16,32 @@ export default function ReferenceHero() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (reduceMotion) {
+    if (reduceMotion || matchMedia(motionPreference).matches) {
       video.pause();
+      if (video.hasAttribute("src")) {
+        video.removeAttribute("src");
+        video.load();
+      }
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting && !document.hidden)
+    let visible = false;
+    const syncPlayback = () => {
+      if (visible && !document.hidden) {
+        if (!video.hasAttribute("src")) video.src = videoSource;
         void video.play().catch(() => {});
-      else video.pause();
-    });
-    const onVisibilityChange = () => {
-      if (document.hidden) video.pause();
-      else if (video.getBoundingClientRect().bottom > 0)
-        void video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
     };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      syncPlayback();
+    });
     observer.observe(video);
-    document.addEventListener("visibilitychange", onVisibilityChange);
+    document.addEventListener("visibilitychange", syncPlayback);
     return () => {
       observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibilityChange);
+      document.removeEventListener("visibilitychange", syncPlayback);
     };
   }, [reduceMotion]);
 
@@ -57,15 +67,11 @@ export default function ReferenceHero() {
             <video
               ref={videoRef}
               className="hero-video"
-              src={
-                reduceMotion ? undefined : "/brand/source-hero/rycode-hero.mp4"
-              }
               poster="/brand/source-hero/rycode-hero-poster.jpg"
-              autoPlay={!reduceMotion}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               tabIndex={-1}
             />
           </div>

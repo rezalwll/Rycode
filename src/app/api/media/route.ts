@@ -6,7 +6,12 @@ import { after } from "next/server";
 import { requireStaff } from "@/server/auth";
 import { database } from "@/server/db";
 import { writeOperationalLog } from "@/server/operational-log";
-import { assertSameOrigin, consumeLimit, HttpError } from "@/server/security";
+import {
+  assertSameOrigin,
+  boundedBody,
+  consumeLimit,
+  HttpError,
+} from "@/server/security";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   const started = Date.now();
@@ -15,21 +20,10 @@ export async function POST(request: Request) {
     await assertSameOrigin(request);
     const actor = await requireStaff();
     await consumeLimit("media:" + actor.id, 40, 3600);
-    const reader = request.body?.getReader();
-    if (!reader) throw new HttpError(400, "Missing upload");
-    const parts: Uint8Array[] = [];
-    let size = 0;
-    while (true) {
-      const result = await reader.read();
-      if (result.done) break;
-      size += result.value.length;
-      if (size > 9 * 1024 * 1024) {
-        await reader.cancel();
-        throw new HttpError(413, "حداکثر حجم تصویر ۸ مگابایت است");
-      }
-      parts.push(result.value);
-    }
-    const body = Buffer.concat(parts);
+    const body = await boundedBody(request, 9 * 1024 * 1024, {
+      missing: "Missing upload",
+      tooLarge: "حداکثر حجم تصویر ۸ مگابایت است",
+    });
     const multipart = new Request(request.url, {
       method: "POST",
       headers: { "content-type": request.headers.get("content-type") || "" },

@@ -29,6 +29,7 @@ export function ContactForm({
   const [complete, setComplete] = useState(false);
   const started = useRef(0);
   const key = useRef("");
+  const submitting = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const interacted = useRef(false);
   const invalidFields = useRef(new Set<string>());
@@ -69,7 +70,7 @@ export function ContactForm({
         }}
         onSubmit={async (event) => {
           event.preventDefault();
-          if (busy || complete || !event.currentTarget.reportValidity()) return;
+          if (submitting.current || complete || !event.currentTarget.reportValidity()) return;
           trackInsight("form_submit");
           const form = event.currentTarget;
           const data = new FormData(form);
@@ -95,6 +96,7 @@ export function ContactForm({
             );
             return;
           }
+          submitting.current = true;
           setBusy(true);
           setStatus("");
           try {
@@ -121,8 +123,12 @@ export function ContactForm({
                 startedAt: started.current,
               }),
             });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error);
+            const result = await response.json().catch(() => null);
+            if (!response.ok || typeof result?.receipt !== "string") {
+              throw new Error(
+                typeof result?.error === "string" ? result.error : "",
+              );
+            }
             setComplete(true);
             setStatus(
               locale === "fa"
@@ -138,6 +144,7 @@ export function ContactForm({
                   : "Not saved; please retry"),
             );
           } finally {
+            submitting.current = false;
             setBusy(false);
           }
         }}

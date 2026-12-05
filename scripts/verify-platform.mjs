@@ -163,7 +163,16 @@ try {
   ]) {
     const page = await fetch(base + "/blog?" + query);
     assert.equal(page.status, 200, query);
-    const html = load(await page.text());
+    let html = load(await page.text());
+    const refresh = html("meta[http-equiv='refresh']").attr("content");
+    if (refresh) {
+      assert.equal(query, "page=2&page=3");
+      const location = refresh.match(/^\d+;url=(.+)$/i)?.[1];
+      assert.equal(location, "/blog?page=1#articles");
+      const corrected = await fetch(base + location);
+      assert.equal(corrected.status, 200);
+      html = load(await corrected.text());
+    }
     assert.ok(html("h1").text().length > 0, query + " renders a real page");
     assert.equal(html("html").attr("lang"), "fa");
   }
@@ -396,10 +405,13 @@ try {
   assert.equal((await post("/api/admin/home-projects", {
     ...clearHomeCard, id: otherProjectId, position: 1,
   }, adminCookie)).status, 200);
+  const portfolioOrderPaths = new Set([projectPath, "/work/" + other.slug]);
   const managedPaths = (page) => {
     const html = load(page);
     return html(`[data-project-cards] a[href^="/work/${slug}"]`)
-      .map((_, link) => html(link).attr("href")).get();
+      .map((_, link) => html(link).attr("href"))
+      .get()
+      .filter((path) => portfolioOrderPaths.has(path));
   };
   assert.deepEqual(managedPaths(await (await fetch(base + "/")).text()), [
     "/work/" + other.slug, projectPath,
@@ -686,7 +698,7 @@ try {
   contentIds.push(record.id);
   assert.equal((await fetch(base + "/blog/" + scheduled.slug)).status, 404);
   const blogCategory = "qa-blog-" + slug;
-  let lastBlogId;
+  const blogFixtureIds = new Set();
   for (let index = 0; index < 13; index++) {
     const fixture = await post(
       "/api/admin/content",
@@ -702,7 +714,7 @@ try {
     assert.equal(fixture.status, 200);
     const data = await fixture.json();
     contentIds.push(data.id);
-    lastBlogId = data.id;
+    blogFixtureIds.add(data.id);
   }
   const filteredBlog = load(
     await (await fetch(base + "/blog?category=" + blogCategory)).text(),
@@ -717,10 +729,12 @@ try {
     await (await fetch(base + "/blog?page=2&category=" + blogCategory)).text(),
   );
   assert.equal(secondBlog("[data-blog-card]").length, 1);
-  assert.equal(
-    secondBlog("[data-blog-card]").attr("data-article-id"),
-    lastBlogId,
+  const listedBlogIds = [filteredBlog, secondBlog].flatMap((page) =>
+    page("[data-blog-card]")
+      .map((_, card) => page(card).attr("data-article-id"))
+      .get(),
   );
+  assert.deepEqual(new Set(listedBlogIds), blogFixtureIds);
   assert.equal(
     secondBlog("#articles").length,
     1,

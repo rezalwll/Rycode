@@ -1,7 +1,7 @@
 import { describe, it, expect, afterAll } from "vitest";
 import { randomUUID } from "node:crypto";
 import { database } from "../../src/server/db";
-import { lookupContent } from "../../src/server/content";
+import { contentAvailability, lookupContent } from "../../src/server/content";
 import { consumeLimit, HttpError } from "../../src/server/security";
 const enabled = process.env.RUN_INTEGRATION === "1";
 if (
@@ -42,6 +42,10 @@ describe.skipIf(!enabled)("Real PostgreSQL publication and persistence", () => {
       owned: true,
       content: null,
     });
+    expect(await contentAvailability("ARTICLE", slug, "fa")).toEqual({
+      owned: true,
+      visible: false,
+    });
     await database().content.update({
       where: { id: record.id },
       data: { status: "PUBLISHED", publishedAt: new Date() },
@@ -54,11 +58,23 @@ describe.skipIf(!enabled)("Real PostgreSQL publication and persistence", () => {
         ?.title,
     ).toBe("آزمون فارسی");
     expect((await lookupContent("ARTICLE", slug, "en")).content).toBeNull();
+    expect(await contentAvailability("ARTICLE", encodeURIComponent(slug), "fa")).toEqual({
+      owned: true,
+      visible: true,
+    });
+    expect(await contentAvailability("ARTICLE", slug, "en")).toEqual({
+      owned: true,
+      visible: false,
+    });
     await database().content.update({
       where: { id: record.id },
       data: { status: "ARCHIVED" },
     });
     expect((await lookupContent("ARTICLE", slug, "fa")).content).toBeNull();
+    expect(await contentAvailability("ARTICLE", slug, "fa")).toEqual({
+      owned: true,
+      visible: false,
+    });
   });
   it("makes scheduled content visible only when due", async () => {
     const slug = "scheduled-" + randomUUID();
@@ -81,11 +97,13 @@ describe.skipIf(!enabled)("Real PostgreSQL publication and persistence", () => {
     });
     ids.push(record.id);
     expect((await lookupContent("ARTICLE", slug, "fa")).content).toBeNull();
+    expect((await contentAvailability("ARTICLE", slug, "fa")).visible).toBe(false);
     await database().content.update({
       where: { id: record.id },
       data: { scheduledAt: new Date(Date.now() - 1000) },
     });
     expect((await lookupContent("ARTICLE", slug, "fa")).content).not.toBeNull();
+    expect((await contentAvailability("ARTICLE", slug, "fa")).visible).toBe(true);
   });
   it("enforces rate limits atomically across concurrent requests", async () => {
     const results = await Promise.allSettled(

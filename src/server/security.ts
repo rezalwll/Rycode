@@ -27,28 +27,44 @@ export async function assertSameOrigin(request: Request) {
   if (!origin || origin !== expected)
     throw new HttpError(403, "Invalid request origin");
 }
+export async function boundedBody(
+  request: Request,
+  limit: number,
+  {
+    missing = "Missing request body",
+    tooLarge = "Request too large",
+  }: { missing?: string; tooLarge?: string } = {},
+) {
+  const reader = request.body?.getReader();
+  if (!reader) throw new HttpError(400, missing);
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > limit) {
+        void reader.cancel().catch(() => {});
+        throw new HttpError(413, tooLarge);
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, size);
+}
 export async function boundedJson(
   request: Request,
   limit = 120_000,
 ): Promise<unknown> {
-  if (!request.headers.get("content-type")?.includes("application/json"))
+  const mediaType = request.headers.get("content-type")?.split(";", 1)[0];
+  if (mediaType?.trim().toLowerCase() !== "application/json")
     throw new HttpError(415, "JSON required");
-  const reader = request.body?.getReader();
-  if (!reader) throw new HttpError(400, "Missing request body");
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  while (true) {
-    const result = await reader.read();
-    if (result.done) break;
-    size += result.value.byteLength;
-    if (size > limit) {
-      await reader.cancel();
-      throw new HttpError(413, "Request too large");
-    }
-    chunks.push(result.value);
-  }
+  const body = await boundedBody(request, limit);
   try {
-    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    return JSON.parse(body.toString("utf8"));
   } catch {
     throw new HttpError(400, "Invalid JSON");
   }
@@ -86,7 +102,10 @@ export function safeInternalPath(value: string) {
   )
     throw new HttpError(400, "Invalid internal path");
   const normalized = new URL(value, "https://internal.invalid");
-  if (normalized.origin !== "https://internal.invalid")
+  if (
+    normalized.origin !== "https://internal.invalid" ||
+    normalized.pathname.startsWith("//")
+  )
     throw new HttpError(400, "Invalid destination");
   return normalized.pathname + normalized.search + normalized.hash;
 }

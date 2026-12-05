@@ -678,13 +678,14 @@ export async function POST(request: Request, context: Context) {
       let target = destination;
       const visited = new Set([source]);
       for (let depth = 0; depth < 8; depth++) {
-        if (visited.has(target)) throw new HttpError(422, "Redirect cycle");
-        visited.add(target);
+        const pathname = target.split(/[?#]/, 1)[0];
+        if (visited.has(pathname)) throw new HttpError(422, "Redirect cycle");
+        visited.add(pathname);
         const next = await database().redirect.findUnique({
-          where: { source: target },
+          where: { source: pathname },
         });
         if (!next) break;
-        target = next.destination;
+        target = safeInternalPath(next.destination);
         if (depth === 7) throw new HttpError(422, "Redirect chain too long");
       }
       const record = await database().redirect.upsert({

@@ -77,11 +77,10 @@ const persianMetadata: Partial<
 async function resolve(slug: string) {
   const { locale } = await getTranslations();
   const serviceId = canonicalServiceId(slug);
-  const result = await lookupContent("SERVICE", serviceId, locale);
   const service = services.find((s) => s.id === serviceId);
   // Keep the seven canonical service pages on the curated product copy. CMS
   // records still power custom services and specialist child pages.
-  if (!service) return result.owned ? result.content : null;
+  if (!service) return (await lookupContent("SERVICE", serviceId, locale)).content;
   return {
     id: service.id,
     kind: "SERVICE",

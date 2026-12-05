@@ -3,38 +3,29 @@ import { load } from "cheerio";
 import { specialtyServices } from "../src/content/specialty-services.ts";
 import { businessGuides } from "../src/content/business-guides.ts";
 import { legacyArticleDates } from "../src/content/legacy-article-dates.ts";
+import { services } from "../src/content/services.ts";
+import { localizedHref } from "../src/lib/service-routes.ts";
 const base = process.env.VERIFY_URL || "http://127.0.0.1:3014";
 const referenceRoutes = JSON.parse(
   await readFile(".reference/routes.json", "utf8"),
 );
-const routes = [
+const publicRoutes = [
   ...referenceRoutes,
-  ...referenceRoutes.map((route) => "/en" + (route === "/" ? "" : route)),
-  ...[
-    "/services",
-    "/privacy",
-    "/terms",
-    ...[
-      "build",
-      "grow",
-      "software",
-      "rescue",
-      "connect",
-      "data",
-      "continue",
-    ].map((id) => "/services/" + id),
-  ].flatMap((route) => [route, "/en" + route]),
-  ...specialtyServices.flatMap((service) => [
-    "/services/" + service.slug,
-    "/en/services/" + service.slug,
-  ]),
-  ...businessGuides.flatMap((guide) => [
-    "/blog/" + guide.slug,
-    "/en/blog/" + guide.slug,
-  ]),
+  "/about",
+  "/services",
+  "/privacy",
+  "/terms",
+  ...services.map(({ id }) => "/services/" + id),
+  ...specialtyServices.map(({ slug }) => "/services/" + slug),
+  ...businessGuides.map(({ slug }) => "/blog/" + slug),
   "/this-page-does-not-exist",
-  "/en/this-page-does-not-exist",
 ];
+const routes = new Set(publicRoutes.flatMap((route) =>
+  ["fa", "en"].map((locale) => localizedHref(route, locale)),
+));
+const unavailableEnglish = new Set(specialtyServices
+  .filter(({ slug }) => slug !== "windows-software-development")
+  .map(({ slug }) => localizedHref("/services/" + slug, "en")));
 const results = [],
   errors = [],
   assets = new Set(),
@@ -53,9 +44,7 @@ for (const route of routes) {
     Object.keys(legacyArticleDates).some(
       (slug) => route === "/blog/" + slug || route === "/en/blog/" + slug,
     ) ||
-    specialtyServices.some(
-      (service) => route === "/en/services/" + service.slug,
-    )
+    unavailableEnglish.has(route)
       ? 404
       : 200;
   if (response.status !== expected)
@@ -91,7 +80,7 @@ for (const route of routes) {
 }
 for (const href of links) {
   const u = new URL(href, base);
-  if (!routes.includes(u.pathname)) errors.push(`Unimplemented link: ${href}`);
+  if (!routes.has(u.pathname)) errors.push(`Unimplemented link: ${href}`);
   if (u.hash) {
     const $ = documents.get(u.pathname);
     const id = decodeURIComponent(u.hash.slice(1));
@@ -130,10 +119,16 @@ for (const path of await files("src")) {
   const safeHighlightedCode =
     path === "src/components/blog/CodeBlock.tsx" &&
     source.includes("hljs.highlight(code,");
+  const safeThemeBootstrap =
+    path === "src/app/layout.tsx" &&
+    source.includes('import { initializeTheme } from "@/lib/theme-preference";') &&
+    source.includes('<script dangerouslySetInnerHTML={{ __html: initializeTheme }} />') &&
+    source.match(/dangerouslySetInnerHTML/g)?.length === 1;
   if (
     (source.includes("dangerouslySetInnerHTML") &&
       !safeJsonLd &&
-      !safeHighlightedCode) ||
+      !safeHighlightedCode &&
+      !safeThemeBootstrap) ||
     /<iframe|eval\(/.test(source)
   )
     errors.push(`Unacceptable runtime markup: ${path}`);

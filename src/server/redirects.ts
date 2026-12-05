@@ -1,5 +1,5 @@
 import { database, databaseConfigured } from "./db";
-import { safeInternalPath } from "./security";
+import { HttpError, safeInternalPath } from "./security";
 
 async function findRedirect(source: string) {
   try {
@@ -18,10 +18,16 @@ export async function managedRedirect(path: string) {
   const seen = new Set([path]);
   let destination = first.destination;
   for (let depth = 0; depth < 8; depth++) {
-    safeInternalPath(destination);
-    if (seen.has(destination)) return null;
-    seen.add(destination);
-    const next = await findRedirect(destination.split(/[?#]/)[0]);
+    try {
+      destination = safeInternalPath(destination);
+    } catch (error) {
+      if (error instanceof HttpError) return null;
+      throw error;
+    }
+    const pathname = destination.split(/[?#]/, 1)[0];
+    if (seen.has(pathname)) return null;
+    seen.add(pathname);
+    const next = await findRedirect(pathname);
     if (!next) return { destination, permanent: first.permanent };
     destination = next.destination;
   }

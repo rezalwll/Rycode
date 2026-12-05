@@ -25,6 +25,7 @@ export function Comments({
   );
   const submission = useRef({ startedAt: 0, requestKey: "" });
   const submitting = useRef(false);
+  const fetchingPage = useRef(false);
   const locale = fa ? "fa" : "en";
   useEffect(() => {
     submission.current = {
@@ -33,6 +34,8 @@ export function Comments({
     };
   }, []);
   async function loadMore() {
+    if (fetchingPage.current) return;
+    fetchingPage.current = true;
     setLoading(true);
     try {
       const page = (data?.page || 0) + 1;
@@ -58,6 +61,7 @@ export function Comments({
     } catch {
       setLoadError(true);
     } finally {
+      fetchingPage.current = false;
       setLoading(false);
     }
   }

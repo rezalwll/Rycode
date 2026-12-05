@@ -34,7 +34,7 @@ import {
 } from "motion/react";
 
 import { Link, sourceHref, usePathname } from "./navigation";
-import { localizedHref, type Locale } from "@/lib/i18n";
+import { localizedHref, type Locale } from "@/lib/service-routes";
 import { contentCollectionPath } from "@/lib/content-route";
 import { getPrimaryNav, type PrimaryNavItem } from "./nav-content";
 import { useHeaderServices } from "./services";

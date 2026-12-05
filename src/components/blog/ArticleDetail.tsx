@@ -28,10 +28,10 @@ export async function ArticleDetail({
   const fa = locale === "fa";
   const service = services.find((item) => item.id === content.serviceId);
   const href = (path: string) => localizedHref(path, locale);
-  const related = await relatedBlogArticles(content, locale);
-  const comments = preview
-    ? null
-    : await publicComments(content.id, locale).catch(() => null);
+  const [related, comments] = await Promise.all([
+    relatedBlogArticles(content, locale),
+    preview ? null : publicComments(content.id, locale).catch(() => null),
+  ]);
   const path = href("/blog/" + content.slug);
   const breadcrumbs = [
     { name: fa ? "خانه" : "Home", path: href("/") },

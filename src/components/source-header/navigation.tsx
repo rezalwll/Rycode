@@ -3,7 +3,7 @@ import { ProgressLink } from "@/components/ProgressLink";
 import { usePathname as useNextPathname } from "next/navigation";
 import type { ComponentProps } from "react";
 import { useLocale } from "@/components/LocaleProvider";
-import { localizedHref, type Locale } from "@/lib/i18n";
+import { localizedHref, type Locale } from "@/lib/service-routes";
 
 export function sourceHref(path: string) {
   const routes: Record<string, string> = {

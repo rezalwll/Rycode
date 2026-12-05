@@ -55,10 +55,9 @@ type RecordWithTranslations = Prisma.ContentGetPayload<{
   include: typeof include;
 }>;
 export function visibleContent(
-  record: Pick<
-    RecordWithTranslations,
-    "status" | "scheduledAt" | "translations"
-  >,
+  record: Pick<RecordWithTranslations, "status" | "scheduledAt"> & {
+    translations: { locale: string; approved: boolean }[];
+  },
   locale: Locale,
   now = new Date(),
 ) {
@@ -127,6 +126,38 @@ export function publicDto(
     seoDescription: text.seoDescription || text.summary,
   };
 }
+
+function decodedSlug(slug: string) {
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return null;
+  }
+}
+
+// The proxy only needs visibility. The page loads the full document separately.
+export async function contentAvailability(
+  kind: ContentKind,
+  slug: string,
+  locale: Locale,
+) {
+  if (!databaseConfigured()) return { owned: false, visible: false };
+  const decoded = decodedSlug(slug);
+  if (decoded === null) return { owned: true, visible: false };
+  const record = await database().content.findUnique({
+    where: { kind_slug: { kind, slug: decoded } },
+    select: {
+      status: true,
+      scheduledAt: true,
+      translations: {
+        where: { locale },
+        select: { locale: true, approved: true },
+      },
+    },
+  });
+  return { owned: !!record, visible: !!record && visibleContent(record, locale) };
+}
+
 export const lookupContent = cache(
   async (
     kind: ContentKind,
@@ -135,13 +166,10 @@ export const lookupContent = cache(
     preview = false,
   ): Promise<{ owned: boolean; content: PublicContent | null }> => {
     if (!databaseConfigured()) return { owned: false, content: null };
-    try {
-      slug = decodeURIComponent(slug);
-    } catch {
-      return { owned: true, content: null };
-    }
+    const decoded = decodedSlug(slug);
+    if (decoded === null) return { owned: true, content: null };
     const record = await database().content.findUnique({
-      where: { kind_slug: { kind, slug } },
+      where: { kind_slug: { kind, slug: decoded } },
       include,
     });
     if (!record) return { owned: false, content: null };
@@ -243,7 +271,7 @@ export const serviceCatalog = cache(
     if (!databaseConfigured()) return services;
     const rows = await database().content.findMany({
       where: { kind: "SERVICE" },
-      include,
+      include: { translations: { where: { locale } } },
       orderBy: [{ position: "asc" }, { createdAt: "asc" }],
     });
     const result: Service[] = [];
@@ -381,11 +409,22 @@ export async function publishedSitemapRecords() {
         { status: "SCHEDULED", scheduledAt: { lte: new Date() } },
       ],
     },
-    include,
+    select: {
+      id: true,
+      kind: true,
+      slug: true,
+      updatedAt: true,
+      translations: { where: { approved: true }, select: { locale: true } },
+    },
   });
-  return rows.flatMap((record) =>
-    record.translations
-      .filter((t) => t.approved)
-      .map((t) => publicDto(record, t.locale as Locale)),
-  );
+  return rows.flatMap(({ translations, updatedAt, ...record }) => {
+    const locales = translations.map(({ locale }) => locale as Locale);
+    const lastModified = updatedAt.toISOString();
+    return locales.map((locale) => ({
+      ...record,
+      updatedAt: lastModified,
+      locale,
+      locales,
+    }));
+  });
 }

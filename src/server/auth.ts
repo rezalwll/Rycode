@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth/minimal";
 import { prismaAdapter } from "@better-auth/prisma-adapter";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { database } from "./db";
 import { secret, HttpError } from "./security";
 
@@ -40,7 +41,7 @@ let instance: ReturnType<typeof createAuthentication> | undefined;
 export function authentication() {
   return (instance ??= createAuthentication());
 }
-export async function currentStaff() {
+export const currentStaff = cache(async () => {
   if (!process.env.DATABASE_URL || !process.env.BETTER_AUTH_SECRET) return null;
   const session = await authentication().api.getSession({
     headers: await headers(),
@@ -50,7 +51,7 @@ export async function currentStaff() {
     where: { id: session.user.id },
     select: { id: true, name: true, email: true, role: true },
   });
-}
+});
 export async function requireStaff(adminOnly = false) {
   const staff = await currentStaff();
   if (!staff) throw new HttpError(401, "Sign in required");

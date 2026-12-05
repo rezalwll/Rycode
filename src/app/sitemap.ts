@@ -7,15 +7,14 @@ import { absoluteUrl } from "@/lib/seo";
 import { localizedHref, type Locale } from "@/lib/i18n";
 export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const records = await publishedSitemapRecords();
-  const owned = databaseConfigured()
-    ? await database().content.findMany({
-        select: { kind: true, slug: true, sourceKey: true },
-      })
-    : [];
-  const redirects = databaseConfigured()
-    ? await database().redirect.findMany({ select: { source: true } })
-    : [];
+  const db = databaseConfigured() ? database() : null;
+  const [records, owned, redirects] = await Promise.all([
+    publishedSitemapRecords(),
+    db?.content.findMany({
+      select: { kind: true, slug: true, sourceKey: true },
+    }) ?? [],
+    db?.redirect.findMany({ select: { source: true } }) ?? [],
+  ]);
   const redirectedPaths = new Set(redirects.map((redirect) => redirect.source));
   const paths = [
     "/",
@@ -66,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ),
     },
   });
+  const seen = new Set<string>();
   return [
     ...paths.flatMap((path) =>
       (["fa", "en"] as const).map((locale) => item(path, locale)),
@@ -78,9 +78,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         record.updatedAt,
       ),
     ),
-  ].filter(
-    (entry, index, all) =>
-      !redirectedPaths.has(new URL(entry.url).pathname) &&
-      all.findIndex((other) => other.url === entry.url) === index,
-  );
+  ].filter(({ url }) => {
+    if (seen.has(url) || redirectedPaths.has(new URL(url).pathname)) return false;
+    seen.add(url);
+    return true;
+  });
 }

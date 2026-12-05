@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { localizedHref } from "@/lib/i18n";
+import { localizedHref } from "@/lib/service-routes";
 import { useLocale } from "./LocaleProvider";
 
 export function LanguageSwitch({ available = true }: { available?: boolean }) {

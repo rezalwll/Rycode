@@ -12,10 +12,13 @@ async function page(path) {
   checks++;
   return $;
 }
+// React streaming can put list rows in sibling HTML segments before the browser
+// inserts them into #articles. The featured card has an h2, and rows have an h3.
+const journalRows = ($) => $("article[data-blog-card]").has("h3");
 for (const prefix of ["", "/en"]) {
   const locale = prefix ? "en" : "fa";
   const $ = await page(prefix + "/blog");
-  assert.equal($("#articles [data-blog-card]").length, 8);
+  assert.equal(journalRows($).length, businessGuides.length);
   assert.equal(
     $(
       "main nav[aria-label='دسته‌بندی مقالات'], main nav[aria-label='Article categories']",
@@ -28,7 +31,7 @@ for (const prefix of ["", "/en"]) {
     const articlePath = prefix + "/blog/" + guide.slug;
     const coverPath = "/brand/journal/business/" + guide.cover + ".webp";
     const { title, summary, imageAlt } = guide.translations[locale];
-    const cardCover = $(`#articles a[href='${articlePath}'] img`);
+    const cardCover = journalRows($).find(`a[href='${articlePath}'] img`);
     assert.equal(cardCover.attr("src"), coverPath);
     assert.equal(cardCover.attr("alt"), imageAlt);
     const article = await page(articlePath);
@@ -65,10 +68,10 @@ for (const prefix of ["", "/en"]) {
   }
 }
 const search = await page("/blog?q=" + encodeURIComponent("وردپرس"));
-assert.equal(search("#articles [data-blog-card]").length, 1);
+assert.equal(journalRows(search).length, 1);
 assert.match(search("meta[name='robots']").attr("content"), /noindex/);
 const empty = await page("/blog?q=nonexistent-rycode-guide-test");
-assert.equal(empty("#articles [data-blog-card]").length, 0);
+assert.equal(journalRows(empty).length, 0);
 const home = await page("/");
 assert.equal(home("#blog-preview [data-blog-card]").length, 3);
 assert.ok(

@@ -39,8 +39,7 @@ import {
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { Locale } from "@/lib/i18n";
-import { localizedHref } from "@/lib/i18n";
+import { localizedHref, type Locale } from "@/lib/service-routes";
 import { BrandLogo } from "./BrandLogo";
 
 type SourceNavItem = {

@@ -12,7 +12,7 @@ export function AdminLogin({ next }: { next: string }) {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   return (
-    <div className={styles.login}>
+    <main className={styles.login}>
       <div className={styles.loginCard}>
         <aside className={styles.loginBrand}>
           <Link className={styles.brand} href="/" aria-label="سایت رایکد">
@@ -103,7 +103,7 @@ export function AdminLogin({ next }: { next: string }) {
           )}
         </form>
       </div>
-    </div>
+    </main>
   );
 }
 export function AdminLogout() {

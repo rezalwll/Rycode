@@ -86,9 +86,13 @@ export function ScrollEffects() {
       }
 
       if (!scroll) return;
-      const target = document.getElementById(
-        decodeURIComponent(url.hash.slice(1)),
-      );
+      let fragment = url.hash.slice(1);
+      try {
+        fragment = decodeURIComponent(fragment);
+      } catch {
+        // Keep the literal fragment if it contains invalid percent encoding.
+      }
+      const target = document.getElementById(fragment);
       if (!target) return;
       event.preventDefault();
       const margin =
@@ -108,6 +112,7 @@ export function ScrollEffects() {
     const videoFrame = videoHero?.querySelector<HTMLElement>(".hero-frame");
     let introTop = 0;
     let heroHeight = 1;
+    let parallaxOffset: number | undefined;
     let lastProgress = -1;
     const measure = () => {
       introTop = intro ? intro.getBoundingClientRect().top + window.scrollY : 0;
@@ -118,12 +123,18 @@ export function ScrollEffects() {
     if (videoHero) resize.observe(videoHero);
     const tick = (time: number) => {
       scroll.raf(time);
-      if (hero)
-        hero.style.transform = `translateY(${-Math.min(window.scrollY, innerHeight * 2) * 0.2}px)`;
+      const offset = hero || videoFrame ? window.scrollY : 0;
+      if (hero) {
+        const nextOffset = -Math.min(offset, innerHeight * 2) * 0.2;
+        if (nextOffset !== parallaxOffset) {
+          hero.style.transform = `translateY(${nextOffset}px)`;
+          parallaxOffset = nextOffset;
+        }
+      }
       if (videoFrame) {
         const progress = Math.max(
           0,
-          Math.min(1, (window.scrollY - introTop) / (heroHeight * 0.9)),
+          Math.min(1, (offset - introTop) / (heroHeight * 0.9)),
         );
         if (Math.abs(progress - lastProgress) > 0.0001) {
           videoFrame.style.transform = progress

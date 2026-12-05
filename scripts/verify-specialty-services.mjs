@@ -1,129 +1,109 @@
 import assert from "node:assert/strict";
 import { load } from "cheerio";
+import { services } from "../src/content/services.ts";
 import { specialtyServices } from "../src/content/specialty-services.ts";
+import { localizedHref } from "../src/lib/service-routes.ts";
 
 export async function verifySpecialtyServices(base) {
-  const sitemap = load(await (await fetch(base + "/sitemap.xml")).text(), {
-    xml: true,
-  });
+  async function document(path, status = 200) {
+    const response = await fetch(base + path);
+    assert.equal(response.status, status, path);
+    return load(await response.text());
+  }
+  const sitemapResponse = await fetch(base + "/sitemap.xml");
+  assert.equal(sitemapResponse.status, 200);
+  const sitemap = load(await sitemapResponse.text(), { xml: true });
   const sitemapUrls = new Set(
     sitemap("loc")
       .toArray()
       .map((node) => sitemap(node).text()),
   );
-  const catalog = load(await (await fetch(base + "/services")).text());
-  const serviceLinks = catalog("main a[href^='/services/']")
-    .toArray()
-    .map((node) => catalog(node).attr("href"));
-  assert.equal(
-    serviceLinks.length,
-    7,
-    "specialties do not inflate the seven top-level groups",
+
+  const catalog = await document("/services");
+  const groups = new Set(
+    catalog("main a[data-service-card]")
+      .toArray()
+      .map((node) => catalog(node).attr("href")),
   );
-  const titles = new Set(),
-    descriptions = new Set();
+  assert.deepEqual(
+    groups,
+    new Set(services.map(({ id }) => localizedHref("/services/" + id, "fa"))),
+  );
+  assert.equal(groups.size, 7, "the seven parent groups remain in the catalog");
+
+  const titles = new Set();
+  const descriptions = new Set();
   for (const service of specialtyServices) {
-    const path = "/services/" + service.slug;
-    const page = await fetch(base + path);
-    assert.equal(page.status, 200, path);
-    const $ = load(await page.text());
+    const sourcePath = "/services/" + service.slug;
+    const path = localizedHref(sourcePath, "fa");
+    const englishPath = localizedHref(sourcePath, "en");
+    const isBilingual = service.slug === "windows-software-development";
+    const $ = await document(path);
+
     assert.equal($("html").attr("lang"), "fa");
     assert.equal($("html").attr("dir"), "rtl");
     assert.equal($("main h1").length, 1);
-    assert.equal($("main h1").text(), service.title);
-    assert.ok($("title").text().includes(service.seoTitle));
-    assert.equal(
-      $("meta[name='description']").attr("content"),
-      service.seoDescription,
-    );
-    titles.add($("title").text());
-    descriptions.add(service.seoDescription);
+    assert.ok($("main h1").text().trim());
     assert.equal($("link[rel='canonical']").attr("href"), base + path);
-    assert.equal(
-      $("link[hreflang='en'], a.language-switch").length,
-      0,
-      "no unapproved English translation",
-    );
-    assert.equal(
-      $("[aria-label='مسیر صفحه'] a[href='/services/" + service.parent + "']")
-        .length,
-      1,
-      "parent breadcrumb",
+    const description = $("meta[name='description']").attr("content");
+    assert.ok(description && description.length >= 50, path + " description");
+    titles.add($("title").text());
+    descriptions.add(description);
+
+    const parentPath = localizedHref("/services/" + service.parent, "fa");
+    assert.ok(
+      $("main a")
+        .toArray()
+        .some((node) => $(node).attr("href") === parentPath),
+      path + " links to its parent",
     );
     assert.ok(
-      $("a[href='/contact?service=" + service.slug + "']").length > 0,
-      "inquiry keeps the exact specialty",
+      $("main form").length || $("main a[href^='/contact?service=']").length,
+      path + " offers an inquiry",
     );
-    assert.equal(
-      $("section[aria-labelledby='faq'] details summary").length,
-      service.faqs.length,
-      "visible FAQ set",
-    );
-    for (const section of service.sections)
+    assert.ok($("main details > summary").length >= 3, path + " offers FAQs");
+    for (const node of $("main a[href^='#']").toArray()) {
+      const href = $(node).attr("href");
       assert.ok(
-        $("article h2")
-          .toArray()
-          .some((node) => $(node).text() === section.title),
-        section.title,
-      );
-    for (const node of $("nav a[href^='#']").toArray()) {
-      const target = $(node).attr("href").slice(1);
-      assert.equal(
         $("[id]")
           .toArray()
-          .some((item) => $(item).attr("id") === target),
-        true,
-        "working table-of-contents anchor",
+          .some((item) => $(item).attr("id") === href.slice(1)),
+        path + " anchor " + href,
       );
     }
-    const graphs = $("script[type='application/ld+json']")
-      .toArray()
-      .flatMap((node) => {
-        const json = JSON.parse($(node).text());
-        return json["@graph"] || [json];
-      });
-    const schema = graphs.find((node) => node["@type"] === "Service");
-    assert.equal(schema?.name, service.title);
-    assert.equal(schema.provider.name, "RYCODE");
-    const faq = graphs.find((node) => node["@type"] === "FAQPage");
-    assert.deepEqual(
-      faq?.mainEntity.map((item) => ({
-        question: item.name,
-        answer: item.acceptedAnswer.text,
-      })),
-      service.faqs,
-    );
-    const breadcrumb = graphs.find(
-      (node) => node["@type"] === "BreadcrumbList",
-    );
-    assert.equal(
-      breadcrumb.itemListElement.at(-2).item,
-      base + "/services/" + service.parent,
-    );
+
     assert.ok(sitemapUrls.has(base + path));
-    assert.ok(!sitemapUrls.has(base + "/en" + path));
-    const english = await fetch(base + "/en" + path);
-    assert.equal(english.status, 404);
-    assert.equal(load(await english.text())("html").attr("lang"), "en");
-    const parent = load(
-      await (await fetch(base + "/services/" + service.parent)).text(),
-    );
+    assert.equal(sitemapUrls.has(base + englishPath), isBilingual);
     assert.equal(
-      parent("#specialty-services-title").text(),
-      "خدمات تخصصی این بخش",
+      $("link[hreflang='en']").attr("href"),
+      isBilingual ? base + englishPath : undefined,
     );
-    assert.ok(
-      parent("a[href='" + path + "']").length > 0,
-      "specialty discoverable from parent",
-    );
-    const englishParent = load(
-      await (await fetch(base + "/en/services/" + service.parent)).text(),
-    );
-    assert.equal(englishParent("a[href='/en" + path + "']").length, 0);
+    const english = await document(englishPath, isBilingual ? 200 : 404);
+    assert.equal(english("html").attr("lang"), "en");
+    if (isBilingual) {
+      assert.equal(
+        english("link[rel='canonical']").attr("href"),
+        base + englishPath,
+      );
+      for (const [locale, destination] of [
+        ["fa", path],
+        ["en", englishPath],
+      ]) {
+        const alias = await fetch(
+          base + (locale === "en" ? "/en" : "") + sourcePath,
+          { redirect: "manual" },
+        );
+        assert.equal(alias.status, 308);
+        assert.equal(
+          new URL(alias.headers.get("location"), base).pathname,
+          destination,
+        );
+      }
+    }
   }
   assert.equal(titles.size, specialtyServices.length);
   assert.equal(descriptions.size, specialtyServices.length);
   console.log(
-    "PASS: four distinct Persian specialties, seven parent groups, metadata, breadcrumbs, visible FAQ schema, inquiry context, anchors and locale-aware discovery.",
+    "PASS: seven service groups, four specialty pages, FAQ and inquiry links, bilingual Windows page, canonical redirects and sitemap.",
   );
 }

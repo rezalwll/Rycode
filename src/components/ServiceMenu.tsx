@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { localizedHref, type Locale } from "@/lib/i18n";
+import { localizedHref, type Locale } from "@/lib/service-routes";
 import styles from "./ServiceMenu.module.css";
 
 type MenuService = { id: string; title: string };
