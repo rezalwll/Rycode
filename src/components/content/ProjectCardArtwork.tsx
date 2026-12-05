@@ -40,7 +40,7 @@ export function ProjectCardArtwork({
           decoding="async"
         />
       )}
-      {!preview && (
+      {!preview && !stacked && (
         <span className={styles.arrow} aria-hidden="true">
           <ArrowUpRight size={20} />
         </span>

@@ -159,10 +159,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.artwork[data-stacked-project] .arrow {
-  inset-block-start: 14px;
-}
-
 .artwork[data-stacked-project] .caption {
   max-inline-size: 54ch;
   padding-inline-start: 13px;
