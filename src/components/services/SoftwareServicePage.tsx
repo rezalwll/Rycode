@@ -232,7 +232,7 @@ export function SoftwareServicePage() {
             alt="لپ‌تاپ و فنجان قهوه روی میز چوبی"
             width={1440}
             height={810}
-            sizes="(max-width: 760px) 90vw, (max-width: 1200px) 46vw, 560px"
+            sizes="(max-width: 460px) calc(100vw - 40px), 420px"
           />
         </section>
 
@@ -288,7 +288,7 @@ export function SoftwareServicePage() {
             alt="گوشی و دفترچه روی میز کار"
             width={1440}
             height={810}
-            sizes="(max-width: 760px) 90vw, (max-width: 1200px) 46vw, 560px"
+            sizes="(max-width: 400px) calc(100vw - 40px), 360px"
           />
           <div className={styles.examplesCopy}>
             <h2 id="software-examples-title">پروژه‌های رایکد رو ببین</h2>
