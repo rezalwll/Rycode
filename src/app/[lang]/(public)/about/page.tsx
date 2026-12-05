@@ -99,7 +99,7 @@ export default async function AboutPage() {
                 alt={copy.photoAlts[0]}
                 fill
                 fetchPriority="high"
-                sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1200px) 44vw, 510px"
+                sizes="(max-width: 700px) min(100vw - 40px, 448px), (max-width: 1120px) 42vw, 430px"
               />
             </div>
             <a className={styles.galleryNote} href="#approach">
@@ -128,7 +128,7 @@ export default async function AboutPage() {
                 src="/brand/project-rescue/code-workspace.webp"
                 alt={copy.photoAlts[1]}
                 fill
-                sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1200px) 44vw, 510px"
+                sizes="(max-width: 700px) min(100vw - 40px, 448px), (max-width: 1120px) 42vw, 430px"
               />
             </div>
           </div>
@@ -152,7 +152,7 @@ export default async function AboutPage() {
               return (
                 <li className={styles.featureCard} key={title}>
                   <span className={styles.cardIcon}>
-                    <Icon size={23} aria-hidden="true" />
+                    <Icon size={20} aria-hidden="true" />
                   </span>
                   <h3>{title}</h3>
                   <p>{description}</p>
@@ -181,7 +181,7 @@ export default async function AboutPage() {
                       src={image}
                       className={styles.capabilityPhoto}
                       framing="card"
-                      sizes="(max-width: 560px) 94vw, (max-width: 900px) 46vw, (max-width: 1200px) 23vw, 275px"
+                      sizes="(max-width: 480px) 100px, (max-width: 900px) 46vw, (max-width: 1120px) 23vw, 240px"
                     />
                     <div className={styles.capabilityCopy}>
                       <span className={styles.stepNumber} aria-hidden="true">
@@ -240,7 +240,7 @@ export default async function AboutPage() {
               return (
                 <li className={styles.featureCard} key={title}>
                   <span className={styles.cardIcon}>
-                    <Icon size={23} aria-hidden="true" />
+                    <Icon size={20} aria-hidden="true" />
                   </span>
                   <h3>{title}</h3>
                   <p>{description}</p>
