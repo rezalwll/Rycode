@@ -73,10 +73,6 @@
   transition: translate 200ms ease;
 }
 
-.number {
-  font-family: var(--font-english, sans-serif);
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;

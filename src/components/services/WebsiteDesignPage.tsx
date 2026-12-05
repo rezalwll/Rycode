@@ -19,6 +19,7 @@ import { websiteDesignCopy as copy } from "./website-design-copy";
 import styles from "./WebsiteDesignPage.module.css";
 
 const inquiryHref = "/contact?service=build";
+const formatNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
 const qualityIcons = [
   Smartphone,
   Gauge,
@@ -123,7 +124,7 @@ export function WebsiteDesignPage() {
           <WebsiteTypePicker
             items={copy.types.items.map((item) => ({
               id: item.id,
-              number: item.number,
+              number: formatNumber.format(Number(item.number)),
               title: item.title,
               content: (
                 <>
@@ -206,7 +207,7 @@ export function WebsiteDesignPage() {
             {copy.process.items.map((step) => (
               <li key={step.number}>
                 <span className={styles.number} aria-hidden="true">
-                  {step.number}
+                  {formatNumber.format(Number(step.number))}
                 </span>
                 <div>
                   <h4>{step.title}</h4>
