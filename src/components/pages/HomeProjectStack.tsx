@@ -6,7 +6,13 @@ import styles from "./HomeProjectStack.module.css";
 const stackMedia =
   "(min-width: 768px) and (min-height: 580px) and (prefers-reduced-motion: no-preference)";
 
-export function HomeProjectStack({ children }: { children: ReactNode }) {
+export function HomeProjectStack({
+  children,
+  managed,
+}: {
+  children: ReactNode;
+  managed: boolean;
+}) {
   const ref = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -63,7 +69,13 @@ export function HomeProjectStack({ children }: { children: ReactNode }) {
   }, [children]);
 
   return (
-    <ol ref={ref} className={styles.stack} data-home-project-stack role="list">
+    <ol
+      ref={ref}
+      className={styles.stack}
+      data-home-project-stack
+      data-project-cards={managed || undefined}
+      role="list"
+    >
       {children}
     </ol>
   );
