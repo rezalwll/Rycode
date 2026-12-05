@@ -1,11 +1,44 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
+import { contentRoute } from "@/lib/content-route";
 
 /** Native React lifecycle for the reference's 1.5-second wheel easing and hero parallax. */
 export function ScrollEffects() {
   const pathname = usePathname();
+  const previousPathname = useRef(pathname);
+  const historyPathname = useRef<string | null>(null);
+
+  useLayoutEffect(() => {
+    const rememberHistoryNavigation = () => {
+      historyPathname.current =
+        location.pathname === previousPathname.current
+          ? null
+          : location.pathname;
+    };
+    window.addEventListener("popstate", rememberHistoryNavigation, true);
+    return () =>
+      window.removeEventListener("popstate", rememberHistoryNavigation, true);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    const restoringHistory = historyPathname.current === pathname;
+    historyPathname.current = null;
+
+    const path = pathname.replace(/^\/(?:fa|en)(?=\/|$)/, "");
+    // Next can keep the old scroll position when the new route is visible.
+    if (
+      !restoringHistory &&
+      !location.hash &&
+      contentRoute(path)?.kind === "PROJECT"
+    ) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [pathname]);
+
   useEffect(() => {
     const scroll = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? null
