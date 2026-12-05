@@ -13,12 +13,16 @@ export function BrandBanner({
   description,
   children,
   className,
+  heading: Heading = "h2",
+  layout,
 }: {
   id: string;
   title: string;
   description: string;
   children: ReactNode;
   className?: string;
+  heading?: "h2" | "h3";
+  layout?: "split";
 }) {
   const titleId = `${id}-title`;
 
@@ -26,11 +30,12 @@ export function BrandBanner({
     <section
       id={id}
       data-closing-banner="standard"
+      data-banner-layout={layout}
       className={className ? `${styles.banner} ${className}` : styles.banner}
       aria-labelledby={titleId}
     >
       <div className={styles.copy}>
-        <h2 id={titleId}>{title}</h2>
+        <Heading id={titleId}>{title}</Heading>
         <p>{description}</p>
         <div className={styles.actions}>{children}</div>
       </div>

@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { ActionBannerArt } from "./ActionBannerArt";
 import { BrandBanner } from "./BrandBanner";
 import { DisclosureIcon } from "./DisclosureIcon";
-import { ArrowUpLeft, ArrowUpRight, MessageCircle } from "lucide-react";
 import { getTranslations } from "@/lib/i18n-server";
 import styles from "./FaqSection.module.css";
 
@@ -83,37 +81,22 @@ export async function FaqSection({
             </div>
           </BrandBanner>
         ) : (
-          <div
+          <BrandBanner
+            id="faq-contact"
             className={styles.help}
-            data-action-banner="quiet"
-            data-closing-banner="standard"
-            data-banner-layout="side"
+            heading="h3"
+            layout="split"
+            title={fa ? "هنوز سؤالی دارید؟" : "Still have a question?"}
+            description={
+              fa
+                ? "درباره پروژه‌تان با هم صحبت کنیم"
+                : "Let’s talk about your project."
+            }
           >
-            <span className={styles.helpIcon} aria-hidden="true">
-              <MessageCircle size={22} strokeWidth={1.5} />
-            </span>
-            <div className={styles.helpCopy}>
-              <h3>{fa ? "هنوز سؤالی دارید؟" : "Still have a question?"}</h3>
-              <p>
-                {fa
-                  ? "درباره پروژه‌تان با هم صحبت کنیم"
-                  : "Let’s talk about your project."}
-              </p>
-            </div>
-            <Link
-              className={styles.contact}
-              href={href("/contact")}
-              data-fill-button
-            >
+            <Link href={href("/contact")} data-fill-button>
               {fa ? "گفت‌وگو با رایکد" : "Talk to RYCODE"}
-              {fa ? (
-                <ArrowUpLeft size={18} aria-hidden="true" />
-              ) : (
-                <ArrowUpRight size={18} aria-hidden="true" />
-              )}
             </Link>
-            <ActionBannerArt />
-          </div>
+          </BrandBanner>
         )}
       </div>
     </section>

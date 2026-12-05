@@ -28,7 +28,7 @@
   padding-inline: var(--closing-banner-padding) 8px;
 }
 
-.banner .copy h2 {
+.banner .copy :is(h2, h3) {
   margin: 0;
   color: light-dark(#253648, #edf5ff);
   font-size: var(--public-section-title-size);
@@ -137,6 +137,24 @@
   .plate {
     inline-size: 88px;
     margin-inline-end: 0;
+  }
+}
+
+@media (max-width: 760px) and (forced-colors: none) {
+  .banner[data-banner-layout="split"] {
+    grid-template-columns: minmax(0, 1fr) clamp(64px, 21vw, 144px);
+  }
+
+  .banner[data-banner-layout="split"] .art {
+    position: relative;
+    inset: auto;
+    inline-size: auto;
+    opacity: 1;
+    mask-image: linear-gradient(to right, #000 74%, transparent);
+  }
+
+  .banner[data-banner-layout="split"] .plate {
+    inline-size: clamp(42px, 13vw, 76px);
   }
 }
 
