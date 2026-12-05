@@ -1,0 +1,49 @@
+.stack {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack > li > a:focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+  .stack {
+    --stack-start: calc(var(--header-scrolled-height, 60px) + 17px);
+    --stack-step: clamp(38px, 6.4svh, 58px);
+    gap: 0;
+  }
+
+  .stack:has(> li + li)::after {
+    content: "";
+    block-size: clamp(42px, 9svh, 82px);
+  }
+
+  .stack > li {
+    position: sticky;
+    inset-block-start: calc(
+      var(--stack-start) + var(--project-card-index) * var(--stack-step)
+    );
+    scroll-margin-block-start: var(--stack-start);
+  }
+
+  .stack > li > a {
+    transform: scale(var(--project-card-scale, 1));
+    transform-origin: center top;
+  }
+
+  .stack > li:has(> a:focus-visible) {
+    z-index: 1;
+  }
+
+  .stack > li:has(> a:focus-visible) > a {
+    transform: none;
+  }
+}

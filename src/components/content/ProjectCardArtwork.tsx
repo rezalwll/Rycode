@@ -10,6 +10,7 @@ export function ProjectCardArtwork({
   locale,
   preview = false,
   number,
+  stacked = false,
 }: {
   image: string | null;
   imageAlt?: string;
@@ -18,6 +19,7 @@ export function ProjectCardArtwork({
   locale: Locale;
   preview?: boolean;
   number?: string;
+  stacked?: boolean;
 }) {
   const Heading = preview ? "p" : "h3";
 
@@ -25,6 +27,7 @@ export function ProjectCardArtwork({
     <div
       className={styles.artwork}
       data-work-card={number !== undefined || undefined}
+      data-stacked-project={stacked || undefined}
       dir={locale === "fa" ? "rtl" : "ltr"}
       data-card-preview={preview || undefined}
     >

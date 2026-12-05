@@ -125,3 +125,51 @@
 .artwork[data-work-card][data-card-preview] .number {
   font-size: 2rem;
 }
+
+.artwork[data-stacked-project] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-block-size: clamp(285px, min(43vw, 55svh), 463px);
+  padding: clamp(18px, 3vw, 36px);
+  padding-block-start: clamp(84px, 12vw, 120px);
+  border: 1px solid rgb(205 229 252 / 24%);
+  border-radius: inherit;
+}
+
+.artwork[data-stacked-project]::before {
+  background:
+    linear-gradient(0deg, #091a2ff5, #0b2138af 27%, transparent 76%),
+    linear-gradient(180deg, #091c32b3, transparent 36%);
+}
+
+.artwork[data-stacked-project] .number {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: clamp(14px, 3vw, 32px);
+  display: grid;
+  place-items: center;
+  min-inline-size: 40px;
+  min-block-size: 30px;
+  padding: 3px 8px;
+  border: 1px solid rgb(196 228 255 / 54%);
+  border-radius: 8px;
+  background: #102844d9;
+  color: #e6f4ff;
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.artwork[data-stacked-project] .arrow {
+  inset-block-start: 14px;
+}
+
+.artwork[data-stacked-project] .caption {
+  max-inline-size: 54ch;
+  padding-inline-start: 13px;
+  border-inline-start: 2px solid #8ccaff;
+}
+
+:global(#main.rycode-public) .artwork[data-stacked-project] .title {
+  color: #fff !important;
+  font-size: var(--public-section-title-size);
+}

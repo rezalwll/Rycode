@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { getTranslations } from "@/lib/i18n-server";
 import { ProgressLink as Link } from "@/components/ProgressLink";
 import { Reveal, SplitText } from "@/components/Motion";
@@ -5,6 +6,46 @@ import { referenceStyles } from "@/styles/reference-styles";
 import { listPublishedContent, siteSettings } from "@/server/content";
 import { ProjectCardArtwork } from "@/components/content/ProjectCardArtwork";
 import cardStyles from "@/components/content/ProjectCardArtwork.module.css";
+import { HomeProjectStack } from "./HomeProjectStack";
+
+const homeExamples = [
+  {
+    slug: "finance-saas-website",
+    image: "/assets/5c389cc347701526.png",
+    title: "Finance SaaS Website",
+    summary:
+      "A premium Framer website designed for a modern fintech startup with a focus on trust, speed, and conversion.",
+  },
+  {
+    slug: "ai-automation-platform",
+    image: "/assets/c055dfbc646842dc.png",
+    title: "AI Automation Platform",
+    summary:
+      "A scalable product website built to simplify complex AI solutions through clear storytelling and intuitive design.",
+  },
+  {
+    slug: "fashion-ecommerce",
+    image: "/assets/139099262b4af3c7.png",
+    title: "Fashion Ecommerce",
+    summary:
+      "An editorial shopping experience crafted to showcase premium products with a clean, modern aesthetic.",
+  },
+  {
+    slug: "logistics-company",
+    image: "/assets/9e6a623a95964bcc.png",
+    title: "Logistics Company",
+    summary:
+      "A conversion-focused website helping logistics businesses build credibility and attract enterprise clients.",
+  },
+  {
+    slug: "creative-agency",
+    image: "/assets/975c8c2047116118.png",
+    title: "Creative Agency",
+    summary:
+      "A bold agency website featuring immersive interactions, smooth animations, and premium visual storytelling.",
+  },
+];
+
 export async function HomeWorkSection({
   placement = "home",
 }: {
@@ -24,6 +65,22 @@ export async function HomeWorkSection({
       <div id="build-work" className={cardStyles.websiteSection} />
     ) : null;
   }
+  const homeCards = items.length
+    ? items.slice(0, 3).map((item) => ({
+        slug: item.slug,
+        image: item.homeCard?.image ?? item.image,
+        imageAlt: item.homeCard?.image && item.homeCard.image !== item.image ? "" : item.imageAlt,
+        title: item.homeCard?.title ?? item.title,
+        summary: item.homeCard?.summary ?? item.summary,
+      }))
+    : homeExamples.map(({ slug, image, title, summary }) => ({
+        slug,
+        image,
+        title: t(title),
+        summary: t(summary),
+        imageAlt: "",
+      }));
+  const numberFormat = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 });
   const section = (
     <section
       className={isWebsite ? `framer-1udbsna ${cardStyles.websiteSection}` : "framer-1udbsna"}
@@ -275,10 +332,31 @@ export async function HomeWorkSection({
               </div>
             </div>
           </Reveal>
-          {items.length > 0 ? (
+          {!isWebsite ? (
+            <HomeProjectStack>
+              {homeCards.map((card, index) => (
+                <li
+                  key={card.slug}
+                  style={{ "--project-card-index": index } as CSSProperties}
+                >
+                  <Link className={cardStyles.link} href={href("/work/" + card.slug)}>
+                    <ProjectCardArtwork
+                      image={card.image}
+                      imageAlt={card.imageAlt}
+                      title={card.title}
+                      summary={card.summary}
+                      locale={locale}
+                      number={numberFormat.format(index + 1)}
+                      stacked
+                    />
+                  </Link>
+                </li>
+              ))}
+            </HomeProjectStack>
+          ) : items.length > 0 ? (
             <div className={cardStyles.grid} data-project-cards>
               {items.slice(0, 3).map((item) => {
-                const card = isWebsite ? item.websiteCard : item.homeCard;
+                const card = item.websiteCard;
                 return (
                   <Link
                     key={item.id}
