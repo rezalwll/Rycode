@@ -89,14 +89,7 @@ export async function ProjectRescuePage() {
       <div className={styles.introRegion}>
         <div className={styles.introContainer}>
           <header className={styles.hero}>
-            <div className={styles.heroNav}>
-              <nav aria-label="دسترسی سریع به بخش‌های رفع باگ">
-                {sectionLinks.map(({ href, label }) => (
-                  <Link href={href} key={href}>
-                    {label}
-                  </Link>
-                ))}
-              </nav>
+            <div className={styles.heroIntro}>
               <Link
                 className={styles.back}
                 data-secondary-action="back"
@@ -104,32 +97,29 @@ export async function ProjectRescuePage() {
               >
                 همه خدمات
               </Link>
-            </div>
-            <div className={styles.heroLayout}>
-              <div className={styles.heroIntro}>
-                <h1>
-                  <span>{copy.hero.titleStart}</span>{" "}
-                  <span>{copy.hero.titleEnd}</span>
-                </h1>
+              <h1>
+                {copy.hero.titleStart} <span>{copy.hero.titleEnd}</span>
+              </h1>
+              <div className={styles.heroDescription}>
                 <p className={styles.lead}>{copy.hero.lead}</p>
                 <p>{copy.hero.intro}</p>
-                <div className={styles.actions}>
-                  <InquiryLink>{copy.hero.primary}</InquiryLink>
-                  <a data-secondary-action href="#rescue-findings">
-                    {copy.hero.secondary}
-                  </a>
-                </div>
               </div>
-              <div className={styles.heroVisual}>
-                <Image
-                  className={styles.heroPhoto}
-                  src="/brand/project-rescue/hero-code-desk.webp"
-                  alt="لپ‌تاپ با ویرایشگر کد روی میز کار"
-                  fill
-                  sizes="(max-width: 456px) calc(100vw - 40px), 416px"
-                  fetchPriority="high"
-                />
+              <div className={styles.actions}>
+                <InquiryLink>{copy.hero.primary}</InquiryLink>
+                <a data-secondary-action href="#rescue-findings">
+                  {copy.hero.secondary}
+                </a>
               </div>
+            </div>
+            <div className={styles.heroVisual}>
+              <Image
+                className={styles.heroPhoto}
+                src="/brand/project-rescue/hero-code-desk.webp"
+                alt="لپ‌تاپ با ویرایشگر کد روی میز کار"
+                fill
+                sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1200px) 44vw, 495px"
+                fetchPriority="high"
+              />
             </div>
           </header>
 
@@ -138,24 +128,38 @@ export async function ProjectRescuePage() {
             id="rescue-signs"
             aria-labelledby="rescue-situations-title"
           >
-            <h2 className="sr-only" id="rescue-situations-title">
-              {copy.situations.title}
-            </h2>
+            <div className={styles.situationHeader}>
+              <h2 id="rescue-situations-title">{copy.situations.title}</h2>
+              <nav
+                className={styles.heroNav}
+                aria-label="دسترسی سریع به بخش‌های رفع باگ"
+              >
+                {sectionLinks.map(({ href, label }) => (
+                  <Link href={href} key={href}>
+                    {label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
             <div className={styles.situationGrid}>
-              {copy.situations.items.map(({ title, description, target }, index) => {
-                const Icon = situationIcons[index];
-                return (
-                  <a className={styles.situation} key={target} href={`#${target}`}>
-                    <span className={styles.situationIcon}>
-                      <Icon aria-hidden="true" />
-                    </span>
-                    <div className={styles.situationCopy}>
+              {copy.situations.items.map(
+                ({ title, description, target }, index) => {
+                  const Icon = situationIcons[index];
+                  return (
+                    <a
+                      className={styles.situation}
+                      key={target}
+                      href={`#${target}`}
+                    >
+                      <span className={styles.situationIcon}>
+                        <Icon aria-hidden="true" />
+                      </span>
                       <h3>{title}</h3>
                       <p>{description}</p>
-                    </div>
-                  </a>
-                );
-              })}
+                    </a>
+                  );
+                },
+              )}
             </div>
           </section>
         </div>
