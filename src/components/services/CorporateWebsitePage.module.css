@@ -38,16 +38,14 @@
   gap: 8px 18px;
 }
 .heroNav a,
-.parentLink,
-.related a {
+.parentLink {
   color: var(--blue);
   text-decoration: none;
 }
 .heroNav nav a {
   color: var(--muted);
 }
-.heroNav a:hover,
-.related a:hover {
+.heroNav a:hover {
   color: var(--brand-blue);
 }
 .hero {
@@ -500,18 +498,6 @@
 }
 .faqs details[open] summary svg {
   transform: rotate(45deg);
-}
-.related {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  padding-block: 18px;
-}
-.related a {
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: var(--public-secondary-action-size);
 }
 .srOnly {
   position: absolute;

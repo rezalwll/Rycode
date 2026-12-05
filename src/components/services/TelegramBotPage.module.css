@@ -62,13 +62,11 @@
   color: var(--tg-muted);
 }
 .breadcrumb a,
-.docs a,
-.related a {
+.docs a {
   color: var(--tg-blue);
 }
 .breadcrumb a:hover,
 .docs a:hover,
-.related a:hover,
 .privacy:hover {
   color: var(--ui-ink);
 }
@@ -553,14 +551,6 @@
   color: var(--tg-blue);
   width: fit-content;
 }
-.related {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px 18px;
-  padding-block: 18px 42px;
-  font-size: var(--public-secondary-action-size);
-}
-
 @media (max-width: 940px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);

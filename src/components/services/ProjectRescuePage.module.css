@@ -666,50 +666,6 @@
   border-radius: 12px;
 }
 
-.related {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: baseline;
-  gap: 4px 12px;
-  width: min(100%, var(--closing-banner-inline-size));
-  margin: 14px auto 0;
-  padding-inline: 8px;
-  font-size: var(--public-meta-size);
-}
-
-.relatedLabel {
-  font-weight: 700;
-}
-
-.related ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 8px;
-  padding: 0;
-  list-style: none;
-}
-
-.related a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-block-size: 32px;
-  color: var(--rescue-muted);
-  line-height: 1.5;
-  text-decoration: none;
-}
-
-.related a svg {
-  color: var(--rescue-blue);
-}
-
-.related a:is(:hover, :focus-visible) {
-  color: var(--rescue-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--rescue-blue);
-  text-underline-offset: 3px;
-}
-
 .closing {
   position: relative;
   isolation: isolate;
@@ -759,8 +715,7 @@
   .faq,
   .inquiryGrid,
   .inquiryNotes,
-  .processFeature,
-  .related {
+  .processFeature {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -788,12 +743,6 @@
 }
 
 @media (max-width: 480px) {
-  .related ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-  }
-
   .inquiryList > div {
     grid-template-columns: minmax(0, 1fr);
   }

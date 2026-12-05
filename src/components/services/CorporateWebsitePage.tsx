@@ -331,17 +331,6 @@ export function CorporateWebsitePage() {
           </ContactForm>
           <ActionBannerArt />
         </section>
-
-        <nav
-          className={styles.related}
-          aria-label="خدمات مرتبط با طراحی سایت شرکتی"
-        >
-          <Link href="/services/build">طراحی سایت و فروشگاه</Link>
-          <Link href="/services/grow">سئو و رشد سایت</Link>
-          <Link href="/services/software">نرم‌افزار اختصاصی</Link>
-          <Link href="/services/integrations-bots">ربات‌ها و خودکارسازی</Link>
-          <Link href="/services/support">پشتیبانی و توسعه مستمر</Link>
-        </nav>
       </div>
     </main>
   );

@@ -520,37 +520,6 @@
 .faq details p {
   padding-block-end: 10px;
 }
-.related {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 7px 15px;
-  margin-block-start: 20px;
-  padding-block-start: 12px;
-  border-block-start: 1px solid var(--panel-edge);
-}
-.related ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.related li a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 32px;
-  padding-inline: 9px;
-  border: 1px solid var(--panel-edge);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: var(--public-card-copy-size);
-}
-.related li a:is(:hover, :focus-visible) {
-  border-color: var(--accent);
-  background: var(--soft);
-}
-
 @media (max-width: 900px) {
   .service {
     grid-template-columns: 42px minmax(0, 1fr) minmax(0, 0.84fr);

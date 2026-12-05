@@ -257,19 +257,6 @@ export function SeoGrowthPage() {
             </Link>
           </div>
         </BrandBanner>
-
-        <nav
-          className={styles.related}
-          id="growth-related"
-          aria-label="خدمات مرتبط"
-        >
-          <span>خدمات مرتبط</span>
-          {copy.related.map((item) => (
-            <Link href={item.href} key={item.href}>
-              {item.title} <ArrowUpLeft size={14} aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
       </div>
     </main>
   );

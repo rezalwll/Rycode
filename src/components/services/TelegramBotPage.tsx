@@ -288,13 +288,6 @@ export function TelegramBotPage() {
             </div>
             <TelegramBotInquiry />
           </section>
-
-          <nav className={styles.related} aria-label="صفحات مرتبط">
-            <Link href="/services/integrations-bots">ربات‌ها و خودکارسازی</Link>
-            <Link href="/services/software">نرم‌افزار اختصاصی</Link>
-            <Link href="/services/rescue">رفع مشکل و توسعه</Link>
-            <Link href="/services/support">پشتیبانی و نگهداری</Link>
-          </nav>
         </div>
       </TelegramBotProvider>
     </main>

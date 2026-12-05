@@ -62,12 +62,10 @@
   color: var(--muted);
 }
 .breadcrumb a,
-.related a,
 .callouts a {
   color: var(--blue);
 }
 .breadcrumb a:hover,
-.related a:hover,
 .callouts a:hover {
   color: var(--ui-ink);
 }
@@ -488,14 +486,6 @@
   color: var(--brand-blue);
   border-color: var(--line);
 }
-.related {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 17px;
-  padding-block: 17px 40px;
-  font-size: var(--public-secondary-action-size);
-}
-
 @keyframes preview-in {
   from {
     opacity: 0.45;

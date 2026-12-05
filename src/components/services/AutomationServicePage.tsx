@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDownLeft,
-  ArrowLeft,
   ArrowUpLeft,
   BellRing,
   Bot,
@@ -62,14 +61,6 @@ const shortcuts = [
     icon: Layers3,
   },
   { href: "/work", title: "مشاهده نمونه‌کارهای رایکد", icon: LayoutGrid },
-];
-const related = [
-  ["/services/telegram-bot-development", "ربات تلگرام"],
-  ["#automation-notifications", "اطلاع‌رسانی خودکار"],
-  ["/services/data-tools", "ابزارهای اکسل و داده"],
-  ["#automation-integrations", "اتصال سیستم‌ها"],
-  ["/services/software", "نرم‌افزار اختصاصی"],
-  ["/services/build", "طراحی سایت و فروشگاه"],
 ];
 const decisions = [
   [
@@ -386,24 +377,6 @@ export async function AutomationServicePage() {
             sizes="(max-width: 640px) 130px, 320px"
           />
         </div>
-        <nav className={styles.related} aria-label="خدمات مرتبط با خودکارسازی">
-          <strong>خدمات مرتبط</strong>
-          <ul role="list">
-            {related
-              .filter(
-                ([href]) =>
-                  telegram || href !== "/services/telegram-bot-development",
-              )
-              .map(([href, title]) => (
-                <li key={href}>
-                  <Link href={href}>{title}</Link>
-                </li>
-              ))}
-          </ul>
-          <Link href="/services" className={styles.textLink}>
-            مشاهده همه خدمات <ArrowLeft size={15} aria-hidden="true" />
-          </Link>
-        </nav>
       </section>
     </main>
   );

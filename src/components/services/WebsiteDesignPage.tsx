@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
-  ArrowUpLeft,
   Blocks,
   Gauge,
   MousePointer2,
@@ -255,22 +254,6 @@ export function WebsiteDesignPage() {
             ))}
           </div>
         </section>
-
-        <DesignSection id="website-related" title={copy.related.title}>
-          <Paragraphs items={copy.related.paragraphs} />
-          <div className={styles.relatedGrid}>
-            {copy.related.items.map((service) => (
-              <Link key={service.slug} href={`/services/${service.slug}`}>
-                <h3>
-                  {service.title}
-                  <ArrowUpLeft size={16} aria-hidden="true" />
-                </h3>
-                <p>{service.body}</p>
-              </Link>
-            ))}
-          </div>
-        </DesignSection>
-
       </div>
 
       <section

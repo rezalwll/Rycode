@@ -697,27 +697,6 @@
   border-radius: 11px;
   box-shadow: 0 12px 28px rgb(20 34 53 / 22%);
 }
-.related {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 22px;
-  width: min(100%, var(--closing-banner-inline-size));
-  margin: 0 auto 18px;
-}
-.related a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-block: 8px;
-  border-block-end: 1px solid var(--data-line);
-  color: var(--data-blue);
-  font-size: var(--public-secondary-action-size);
-}
-.related a:hover {
-  color: var(--ui-ink);
-}
-
 @keyframes enter {
   from {
     opacity: 0;

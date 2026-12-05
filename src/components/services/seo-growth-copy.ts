@@ -176,10 +176,4 @@ export const seoGrowthCopy = {
         "برای گفت‌وگوی اولیه نیازی نیست. برای بررسی دقیق‌تر ممکنه دسترسی مشخصی به Search Console، آمار بازدید یا پنل سایت لازم باشه.",
     },
   ],
-  related: [
-    { title: "طراحی سایت و فروشگاه", href: "/services/build" },
-    { title: "رفع مشکل و توسعه پروژه", href: "/services/rescue" },
-    { title: "داده و ابزارهای کاری", href: "/services/data" },
-    { title: "پشتیبانی و توسعه", href: "/services/continue" },
-  ],
 };

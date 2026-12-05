@@ -68,11 +68,6 @@
   scroll-margin-block-start: 110px;
 }
 
-.relatedGrid svg {
-  flex: none;
-  transition: translate 200ms ease;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -147,7 +142,7 @@
 }
 
 .sectionBody
-  > :is(a, .typePicker, .qualityGrid, .comparisonGrid, .relatedGrid, .steps) {
+  > :is(a, .typePicker, .qualityGrid, .comparisonGrid, .steps) {
   margin-block-start: 6px;
 }
 
@@ -348,8 +343,6 @@
 
 .qualityGrid,
 .comparisonGrid,
-.relatedGrid,
-
 .faqGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -360,13 +353,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.relatedGrid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
 .qualityGrid article,
-.comparisonGrid article,
-.relatedGrid a {
+.comparisonGrid article {
   display: grid;
   align-content: start;
   gap: 7px;
@@ -384,8 +372,7 @@
 }
 
 .qualityGrid p,
-.comparisonGrid p,
-.relatedGrid p {
+.comparisonGrid p {
   font-size: var(--public-card-copy-size);
 }
 
@@ -485,19 +472,6 @@
   font-size: var(--public-answer-size);
 }
 
-.relatedGrid a:is(:hover, :focus-visible) {
-  border-color: var(--brand-blue);
-  background: var(--button-hover);
-}
-
-.relatedGrid h3 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: var(--public-card-title-size);
-}
-
 .closing {
   --closing-ink: light-dark(#10284c, #eef6ff);
   --closing-muted: light-dark(#4d5e76, #c6d7eb);
@@ -580,7 +554,6 @@
   }
 
   .qualityGrid,
-  .relatedGrid,
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -625,7 +598,6 @@
 @media (max-width: 620px) {
   .comparisonGrid,
   .qualityGrid,
-  .relatedGrid,
   .steps,
   .featureList {
     grid-template-columns: minmax(0, 1fr);

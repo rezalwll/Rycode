@@ -187,11 +187,3 @@ export const softwareFaq = [
     link: "رفع مشکل و ادامه پروژه",
   },
 ];
-
-export const softwareRelated = [
-  { title: "طراحی سایت و فروشگاه اینترنتی", href: "/services/build" },
-  { title: "اتصال سیستم‌ها و ربات‌ها", href: "/services/connect" },
-  { title: "داده و ابزارهای کاری", href: "/services/data" },
-  { title: "رفع مشکل و ادامه پروژه", href: "/services/rescue" },
-  { title: "پشتیبانی و توسعه", href: "/services/continue" },
-];

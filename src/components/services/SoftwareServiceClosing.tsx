@@ -1,8 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpLeft } from "lucide-react";
-import { localizedHref } from "@/lib/i18n";
-import { softwareRelated } from "./software-copy";
 import styles from "./SoftwareServiceClosing.module.css";
 
 export function SoftwareServiceClosing({
@@ -38,21 +35,6 @@ export function SoftwareServiceClosing({
           />
         </div>
       </section>
-      <nav className={styles.related} aria-labelledby="software-related-title">
-        <div className={styles.relatedHeader}>
-          <span id="software-related-title">خدمات مرتبط</span>
-          <Link className={styles.allServices} href="/services">
-            همه خدمات <ArrowUpLeft size={14} aria-hidden="true" />
-          </Link>
-        </div>
-        <ul role="list">
-          {softwareRelated.map(({ href, title }) => (
-            <li key={href}>
-              <Link href={localizedHref(href, "fa")}>{title}</Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </div>
   );
 }

@@ -127,13 +127,6 @@ export function WordPressRepairPage() {
             </div>
           </section>
         </WordPressRepairFlow>
-        <nav className={styles.related} aria-label="خدمات مرتبط">
-          <Link href="/services/rescue">رفع باگ و توسعه پروژه‌ها</Link>
-          <Link href="/services/build">طراحی و بازطراحی سایت</Link>
-          <Link href="/services/grow">سئو و رشد سایت</Link>
-          <Link href="/services/support">پشتیبانی و نگهداری</Link>
-          <Link href="/services">همه خدمات رایکد</Link>
-        </nav>
       </div>
     </main>
   );
