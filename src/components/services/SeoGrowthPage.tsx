@@ -12,7 +12,6 @@ import {
   Handshake,
   Plus,
   Search,
-  TrendingUp,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { seoGrowthCopy as copy } from "./seo-growth-copy";
@@ -70,13 +69,10 @@ export function SeoGrowthPage() {
                 src="/brand/seo-growth/search-analysis.webp"
                 alt="لپ‌تاپ با تحلیل جست‌وجو کنار نقشه صفحات سایت"
                 fill
-                sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
+                unoptimized
                 preload
               />
             </div>
-            <span className={styles.heroBadge} aria-hidden="true">
-              <TrendingUp strokeWidth={1.75} />
-            </span>
           </div>
         </header>
 
