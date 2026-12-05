@@ -5869,6 +5869,9 @@
   --line: var(--ui-line);
   background: var(--ui-canvas);
 }
+.page > :is(.statement, .specialties, .contentSection) {
+  padding-inline: var(--service-section-inset);
+}
 .page .contentCard:nth-child(even),
 .page .cta,
 .page .specialty:hover {

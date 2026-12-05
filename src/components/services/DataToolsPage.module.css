@@ -42,14 +42,11 @@
   scroll-margin-block-start: 92px;
 }
 
-.section {
-  padding-inline: clamp(18px, 4vw, 58px);
-}
 .hero {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: clamp(18px, 2vw, 34px) clamp(30px, 4vw, 65px);
+  padding-block: var(--service-hero-padding);
   background:
     radial-gradient(ellipse at 18% 31%, light-dark(#d8e9fc, #253d58), transparent 64%),
     linear-gradient(155deg, light-dark(#eef5fd, #1c2b3e), light-dark(#f8fbff, #182637) 62%);
@@ -447,6 +444,7 @@
 
 .section {
   padding-block: var(--public-section-space);
+  padding-inline: var(--service-section-inset);
   border-block-start: 1px dashed var(--data-line);
 }
 .heading {
@@ -754,9 +752,6 @@
 }
 
 @media (max-width: 680px) {
-  .section {
-    padding-inline: 13px;
-  }
   .demoGrid,
   .problemGrid,
   .compareGrid,

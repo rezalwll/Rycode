@@ -5,17 +5,10 @@
   --accent: light-dark(#17699e, #8bcbfa);
   --soft: light-dark(#edf6fd, #253a51);
   --edge: light-dark(#dce7f1, #3a4e65);
-  --section-width: var(--public-content-width);
-  --section-gap: clamp(29px, 4vw, 56px);
   --panel-padding: clamp(17px, 3vw, 34px);
   --panel-radius: clamp(17px, 2.3vw, 25px);
-  --public-title-size: clamp(2rem, 1.65rem + 1.55vw, 3.125rem);
-  --public-section-title-size: clamp(1.375rem, 1.16rem + 0.9vw, 2rem);
-  --public-card-title-size: clamp(1rem, 0.94rem + 0.26vw, 1.1875rem);
-  --public-question-size: var(--public-secondary-action-size);
-  --public-answer-size: var(--public-card-copy-size);
   width: 100%;
-  padding-block-end: var(--section-gap);
+  padding-block-end: var(--public-section-space);
   color: var(--ink);
   line-height: 1.75;
 }
@@ -52,7 +45,7 @@
 }
 
 .hero {
-  padding-block: clamp(22px, 4vw, 54px);
+  padding-block: var(--service-hero-padding);
   background:
     radial-gradient(
       ellipse at 16% 25%,
@@ -67,7 +60,7 @@
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
   gap: clamp(22px, 4vw, 64px);
-  width: var(--section-width);
+  width: var(--public-content-width);
   margin-inline: auto;
 }
 
@@ -201,12 +194,16 @@
 }
 
 .section {
-  width: var(--section-width);
-  margin: var(--section-gap) auto 0;
+  width: var(--public-content-width);
+  margin: var(--public-section-space) auto 0;
+}
+
+.section:not(.example, .inquiry) {
+  padding-inline: var(--service-section-inset);
 }
 
 .hero + .section {
-  margin-block-start: clamp(10px, 1.6vw, 22px);
+  margin-block-start: 0;
 }
 
 .sectionHeading {
@@ -314,6 +311,7 @@
 }
 
 .example {
+  width: calc(var(--public-content-width) - 2 * var(--service-section-inset));
   padding: var(--panel-padding);
   border: 1px solid var(--edge);
   border-radius: var(--panel-radius);

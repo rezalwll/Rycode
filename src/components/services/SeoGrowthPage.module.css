@@ -70,6 +70,7 @@
   width: var(--public-content-width);
   margin-inline: auto;
   gap: clamp(16px, 3vw, 42px);
+  padding-block: var(--service-hero-padding-start) var(--public-card-padding);
 }
 
 .heroCopy {
@@ -79,7 +80,6 @@
   align-content: center;
   justify-items: start;
   gap: clamp(14px, 1.65vw, 27px);
-  padding-block: clamp(22px, 4vw, 54px);
   padding-inline-end: clamp(10px, 1.75vw, 26px);
 }
 
@@ -226,6 +226,7 @@
   align-items: start;
   gap: clamp(16px, 3vw, 42px);
   padding-block: var(--public-section-space);
+  padding-inline: var(--service-section-inset);
 }
 
 .diagnosis {
@@ -238,7 +239,8 @@
   grid-template-columns: minmax(0, 0.83fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(14px, 3.2vw, 36px);
-  padding-block: clamp(24px, 3vw, 38px);
+  padding-block: var(--public-section-space);
+  padding-inline: var(--service-section-inset);
 }
 
 .diagnosisCopy,
@@ -430,6 +432,7 @@
   padding: clamp(14px, 2vw, 24px);
   border: 1px solid var(--line);
   border-radius: 16px;
+  margin-inline: var(--service-section-inset);
 }
 
 .estimateImage {
@@ -516,7 +519,7 @@
   }
   .heroCopy {
     max-inline-size: 560px;
-    padding: 22px 18px 12px;
+    padding: 0 18px 12px;
   }
   .jumpLinks ul {
     justify-content: start;

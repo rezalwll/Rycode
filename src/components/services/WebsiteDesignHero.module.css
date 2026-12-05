@@ -3,7 +3,7 @@
   --hero-muted: var(--ui-muted);
   --hero-blue: light-dark(#206d9f, #94d0fb);
   --hero-rule: light-dark(#cbddec, #344a68);
-  padding-block: clamp(32px, 5vw, 72px);
+  padding-block: var(--service-hero-padding);
   border-block-end: 1px solid var(--hero-rule);
   background:
     radial-gradient(

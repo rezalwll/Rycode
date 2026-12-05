@@ -73,7 +73,7 @@
   transform: rotate(-34deg);
 }
 .heroShell {
-  padding-block: clamp(24px, 2.65vw, 38px) clamp(22px, 3vw, 38px);
+  padding-block: var(--service-hero-padding);
 }
 .heroLayout {
   display: grid;
@@ -288,6 +288,7 @@
 
 .section {
   padding-block: var(--public-section-space);
+  padding-inline: var(--service-section-inset);
   border-block-start: 1px solid var(--support-line);
 }
 .sectionHead {

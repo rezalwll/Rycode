@@ -31,6 +31,11 @@
   --public-section-space: clamp(28px, 4vw, 56px);
   --public-card-padding: clamp(14px, 1.8vw, 24px);
   --public-hero-media-width: 26rem;
+  --service-section-inset: clamp(18px, 4vw, 58px);
+  --service-hero-padding-start: clamp(18px, 2vw, 34px);
+  --service-hero-padding-end: clamp(30px, 4vw, 65px);
+  --service-hero-padding: var(--service-hero-padding-start)
+    var(--service-hero-padding-end);
   --closing-banner-width: 60rem;
   --closing-banner-height: 14rem;
   --closing-banner-gutter: 2rem;
@@ -333,6 +338,12 @@ html.dark:has(.rycode-public) {
     --public-content-max: 40rem;
     --public-gutter: 1.25rem;
     --public-hero-media-width: 18rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .rycode-public {
+    --service-section-inset: 13px;
   }
 }
 

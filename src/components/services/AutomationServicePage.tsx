@@ -258,6 +258,7 @@ export function AutomationServicePage() {
         id="automation-inquiry"
         className={`${styles.section} ${styles.inquiry}`}
         aria-labelledby="automation-inquiry-title"
+        data-closing-banner="form"
       >
         <header className={styles.inquiryIntro}>
           <span className={styles.icon}>

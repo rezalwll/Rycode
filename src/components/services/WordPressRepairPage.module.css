@@ -74,7 +74,7 @@
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
   gap: clamp(16px, 3vw, 42px);
-  padding-block: var(--public-section-space);
+  padding-block: var(--service-hero-padding);
 }
 .intro h1 {
   width: fit-content;
@@ -300,6 +300,7 @@
 
 .section {
   padding-block: var(--public-section-space);
+  padding-inline: var(--service-section-inset);
   border-block-start: 1px solid var(--line);
 }
 .sectionIntro {

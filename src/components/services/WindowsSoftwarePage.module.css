@@ -71,7 +71,7 @@
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
   gap: clamp(16px, 3vw, 42px);
-  padding-block: var(--public-section-space);
+  padding-block: var(--service-hero-padding);
 }
 .heroCopy {
   display: grid;
@@ -286,6 +286,7 @@
 .process,
 .faq {
   padding-block: var(--public-section-space);
+  padding-inline: var(--service-section-inset);
   border-block-start: 1px solid var(--line);
 }
 .sectionIntro > p,
@@ -528,7 +529,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: clamp(18px, 4vw, 48px);
+  padding: var(--closing-banner-padding);
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--blue-soft);

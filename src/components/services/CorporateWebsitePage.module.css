@@ -50,10 +50,10 @@
 }
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
   gap: clamp(16px, 3vw, 42px);
-  padding-block: var(--public-section-space);
+  padding-block: var(--service-hero-padding);
 }
 .heroCopy {
   display: grid;
@@ -63,6 +63,7 @@
   font-size: var(--public-title-size);
   letter-spacing: normal;
   text-wrap: initial;
+  line-height: 1.25;
 }
 .hero h1 span {
   display: block;
@@ -134,6 +135,10 @@
 }
 .journeySection {
   background: light-dark(#f5f9fc, #202833);
+}
+.section,
+.journeySection > .shell {
+  padding-inline: var(--service-section-inset);
 }
 .sectionIntro {
   display: grid;

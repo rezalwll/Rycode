@@ -87,7 +87,7 @@
   align-items: center;
   gap: clamp(18px, 3.25vw, 60px);
   max-width: var(--hero-content-width);
-  padding-block: var(--public-section-space);
+  padding-block: var(--service-hero-padding);
 }
 .heroCopy {
   display: flex;
@@ -165,6 +165,10 @@
 }
 .headingNote {
   max-width: 380px;
+}
+
+:is(.capabilityPanel, .details, .process) > .inner {
+  padding-inline: var(--service-section-inset);
 }
 
 /* Channel's expanding rail; colors and reading direction come from RYCODE. */
