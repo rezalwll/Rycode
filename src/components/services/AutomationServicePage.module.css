@@ -233,8 +233,7 @@
   background: var(--surface);
 }
 
-.service:target,
-.service:has(details[open]) {
+.service:target {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--edge));
 }
 
@@ -271,53 +270,11 @@
   }
 }
 
-.serviceDetails {
-  border-block-start: 1px solid var(--edge);
-}
-
-.serviceDetails summary,
-.faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 9px;
-  min-block-size: 44px;
-  cursor: pointer;
-  list-style: none;
-}
-
-.serviceDetails summary {
-  padding-inline: var(--card-padding);
-  border-radius: 0 0 14px 14px;
-  color: var(--accent);
-  font-size: var(--public-meta-size);
-  font-weight: 700;
-}
-
-.serviceDetails summary::-webkit-details-marker,
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.serviceDetails summary:is(:hover, :focus-visible),
-.faq summary:is(:hover, :focus-visible) {
-  background: var(--soft);
-  color: var(--accent);
-}
-
-.serviceDetails[open] summary {
-  border-radius: 0;
-  background: var(--soft);
-}
-
-.serviceDetails[open] summary svg {
-  rotate: 180deg;
-}
-
 .serviceBody {
   display: grid;
   gap: 12px;
   padding: var(--card-padding);
+  border-block-start: 1px solid var(--edge);
 }
 
 .serviceList,
@@ -527,8 +484,24 @@
 }
 
 .faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-block-size: 44px;
   padding: 7px 8px;
   font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:is(:hover, :focus-visible) {
+  background: var(--soft);
+  color: var(--accent);
 }
 
 .faq summary svg,

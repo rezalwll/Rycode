@@ -4,7 +4,6 @@ import {
   Bot,
   ChartNoAxesCombined,
   Check,
-  ChevronDown,
   CodeXml,
   FileSpreadsheet,
   Link2,
@@ -157,37 +156,31 @@ export function AutomationServicePage() {
                       <p>{intro}</p>
                     </div>
                   </div>
-                  <details className={styles.serviceDetails}>
-                    <summary>
-                      امکانات و جزئیات<span className="sr-only"> {title}</span>
-                      <ChevronDown size={17} aria-hidden="true" />
-                    </summary>
-                    <div className={styles.serviceBody}>
-                      <ul className={styles.serviceList} role="list">
-                        {items.map((item) => (
-                          <li key={item}>
-                            <Check size={16} aria-hidden="true" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                      <dl>
-                        <div>
-                          <dt>ورودی</dt>
-                          <dd>{input}</dd>
-                        </div>
-                        <div>
-                          <dt>خروجی</dt>
-                          <dd>{output}</dd>
-                        </div>
-                        <div>
-                          <dt>ابزارها</dt>
-                          <dd>{tools}</dd>
-                        </div>
-                      </dl>
-                      <p>{condition}</p>
-                    </div>
-                  </details>
+                  <div className={styles.serviceBody}>
+                    <ul className={styles.serviceList} role="list">
+                      {items.map((item) => (
+                        <li key={item}>
+                          <Check size={16} aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <dl>
+                      <div>
+                        <dt>ورودی</dt>
+                        <dd>{input}</dd>
+                      </div>
+                      <div>
+                        <dt>خروجی</dt>
+                        <dd>{output}</dd>
+                      </div>
+                      <div>
+                        <dt>ابزارها</dt>
+                        <dd>{tools}</dd>
+                      </div>
+                    </dl>
+                    <p>{condition}</p>
+                  </div>
                 </article>
               );
             },
