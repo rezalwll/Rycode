@@ -167,7 +167,7 @@ export function SeoGrowthPage() {
                 src="/brand/seo-growth/planning-session.webp"
                 alt=""
                 fill
-                sizes="(max-width: 760px) 94vw, 520px"
+                sizes="(max-width: 470px) calc(100vw - 40px), 440px"
               />
             </div>
           </div>
@@ -191,15 +191,6 @@ export function SeoGrowthPage() {
           id="growth-pricing"
           aria-labelledby="growth-pricing-title"
         >
-          <div className={styles.estimateImage}>
-            {/* Estimating photograph from the Margin Growth Framer template. */}
-            <Image
-              src="/brand/seo-growth/project-estimate.webp"
-              alt=""
-              fill
-              sizes="(max-width: 760px) 94vw, 400px"
-            />
-          </div>
           <div className={styles.pricingCopy}>
             <h2 id="growth-pricing-title">هزینه و زمان سئو</h2>
             <div className={styles.pricingNotes}>
@@ -221,6 +212,15 @@ export function SeoGrowthPage() {
               </article>
             </div>
             <InquiryLink>برآورد هزینه سئوی سایت</InquiryLink>
+          </div>
+          <div className={styles.estimateImage}>
+            {/* Estimating photograph from the Margin Growth Framer template. */}
+            <Image
+              src="/brand/seo-growth/project-estimate.webp"
+              alt=""
+              fill
+              sizes="(max-width: 400px) calc(100vw - 68px), 330px"
+            />
           </div>
         </section>
 
