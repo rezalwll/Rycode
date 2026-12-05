@@ -1,12 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowUpLeft,
   Blocks,
   CalendarDays,
   ClipboardList,
-  CodeXml,
   Globe2,
   LayoutDashboard,
   LayoutGrid,
@@ -79,11 +77,15 @@ export function SoftwareServicePage() {
       <header className={styles.hero}>
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
-            <Link className={styles.back} href="/services">
-              همه خدمات <ArrowLeft size={16} aria-hidden="true" />
+            <Link
+              className={styles.back}
+              href="/services"
+              data-secondary-action="back"
+            >
+              همه خدمات
             </Link>
             <h1>
-              طراحی و توسعه
+              طراحی و توسعه{" "}
               <br />
               نرم‌افزار <span>اختصاصی</span>
             </h1>
@@ -92,9 +94,8 @@ export function SoftwareServicePage() {
                 بعضی کارها، نرم‌افزار خودشون رو می‌خوان.
               </p>
               <p>
-                از یک ابزار برای کارهای روزمره تا پنل تحت وب، نرم‌افزار ویندوز و
-                اپ اندروید. نرم‌افزار رو با توجه به روش کار تیم و نیاز مشتری‌هات
-                می‌سازیم.
+                از پنل تحت وب تا برنامهٔ ویندوز و اندروید، نرم‌افزار رو بر اساس
+                روش کار تیم و نیاز مشتری‌هات می‌سازیم.
               </p>
             </div>
             <div className={styles.actions}>
@@ -105,19 +106,14 @@ export function SoftwareServicePage() {
             </div>
           </div>
           <figure className={styles.heroVisual}>
-            <div className={styles.heroFrame}>
-              <Image
-                className={styles.heroPhoto}
-                src="/brand/software-service/desktop-workspace.webp"
-                alt="مانیتور و میز کار در نور پنجره"
-                fill
-                sizes="(max-width: 760px) min(calc(100vw - 40px), 288px), 416px"
-                preload
-              />
-            </div>
-            <span className={styles.heroBadge} aria-hidden="true">
-              <CodeXml strokeWidth={1.7} />
-            </span>
+            <Image
+              className={styles.heroPhoto}
+              src="/brand/software-service/desktop-workspace.webp"
+              alt="مانیتور و میز کار در نور پنجره"
+              fill
+              unoptimized
+              preload
+            />
           </figure>
         </div>
         <nav className={styles.heroLinks} aria-label="انواع نرم‌افزار">
