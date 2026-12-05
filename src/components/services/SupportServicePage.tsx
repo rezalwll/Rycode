@@ -124,7 +124,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
                 alt=""
                 width={1100}
                 height={880}
-                sizes="(max-width: 760px) min(65vw, 220px), 390px"
+                sizes="(max-width: 760px) min(54vw, 176px), 320px"
                 fetchPriority="high"
               />
               <svg

@@ -5,6 +5,10 @@
   --support-muted: light-dark(#566674, #b7c4d3);
   --support-line: light-dark(#dce7ef, #405064);
   --support-tint: light-dark(#eef7ff, #253447);
+  --support-section-space: clamp(21px, 3vw, 39px);
+  --support-card-padding: clamp(10px, 1.3vw, 17px);
+  --public-title-size: clamp(2rem, 1.6rem + 1.5vw, 3.125rem);
+  --public-section-title-size: clamp(1.5rem, 1.3rem + 0.85vw, 2rem);
   --ui-ink: var(--support-ink);
   color: var(--support-ink);
   background: var(--ui-surface, #fff);
@@ -73,7 +77,7 @@
   transform: rotate(-34deg);
 }
 .heroShell {
-  padding-block: var(--service-hero-padding);
+  padding-block: var(--service-hero-padding-start) clamp(20px, 2.5vw, 36px);
 }
 .heroLayout {
   display: grid;
@@ -97,9 +101,9 @@
   color: var(--support-blue);
 }
 .hero .intro {
-  max-inline-size: 45ch;
-  margin-block: 12px 16px;
-  font-size: var(--public-lead-size);
+  max-inline-size: 50ch;
+  margin-block: 10px 13px;
+  font-size: var(--public-body-size);
 }
 .heroCopy,
 .heroVisual {
@@ -109,7 +113,7 @@
   position: relative;
   isolation: isolate;
   justify-self: center;
-  width: min(100%, 390px);
+  width: min(100%, 320px);
   aspect-ratio: 1.4;
   animation-delay: 70ms;
 }
@@ -145,6 +149,13 @@
   align-items: center;
   gap: 6px 12px;
 }
+.page [data-fill-button] {
+  --cta-height: 46px;
+  --cta-badge-size: 38px;
+  --cta-arrow-size: 17px;
+  --cta-padding-block: 7px;
+  --cta-text-size: var(--public-secondary-action-size);
+}
 .scopeGrid,
 .process,
 .qualityGrid,
@@ -159,8 +170,8 @@
 .heroPanels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 1.25vw, 16px);
-  margin-block-start: clamp(16px, 2.3vw, 28px);
+  gap: clamp(8px, 1.2vw, 14px);
+  margin-block-start: clamp(12px, 1.6vw, 20px);
 }
 .scopeGrid > article,
 .process > li,
@@ -168,14 +179,14 @@
 .models > article {
   min-width: 0;
   background: var(--ui-surface, #fff);
-  padding: var(--public-card-padding);
+  padding: var(--support-card-padding);
 }
 .heroPanel {
   isolation: isolate;
   position: relative;
   overflow: clip;
   min-width: 0;
-  padding: var(--public-card-padding);
+  padding: var(--support-card-padding);
   border: 1px solid light-dark(#f5f9fd, #3b5570);
   border-radius: 18px;
   background: light-dark(#ffffffed, #202e3e);
@@ -201,16 +212,16 @@
 :global(#main.rycode-public) .heroPanel h2 {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: var(--public-card-title-size);
+  gap: 7px;
+  font-size: var(--public-lead-size);
   font-weight: 800;
-  margin-block-end: 12px;
+  margin-block-end: 9px;
 }
 .panelIcon {
   display: grid;
   flex: none;
   place-items: center;
-  width: 36px;
+  width: 30px;
   aspect-ratio: 1;
   border-radius: 28%;
   background: light-dark(#deedff, #2d4966);
@@ -226,8 +237,9 @@
   color: #fff;
 }
 .heroPanel p {
-  margin-block-start: 9px;
+  margin-block-start: 7px;
   font-size: var(--public-card-copy-size);
+  line-height: 1.6;
 }
 .lifecyclePanel p {
   color: #f0f8ff;
@@ -281,13 +293,13 @@
   font-size: var(--public-meta-size);
 }
 .tags li {
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-color: light-dark(#cce4f7, #3d5b77);
   font-size: var(--public-meta-size);
 }
 
 .section {
-  padding-block: var(--public-section-space);
+  padding-block: var(--support-section-space);
   padding-inline: var(--service-section-inset);
   border-block-start: 1px solid var(--support-line);
 }
@@ -297,7 +309,7 @@
   align-items: end;
   flex-wrap: wrap;
   gap: 10px 20px;
-  margin-block-end: clamp(14px, 2vw, 24px);
+  margin-block-end: clamp(12px, 1.7vw, 18px);
 }
 .sectionHead h2 {
   font-size: var(--public-section-title-size);
@@ -336,7 +348,7 @@
 }
 .gallery {
   display: flex;
-  min-block-size: 260px;
+  min-block-size: 212px;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--support-line);
@@ -361,7 +373,7 @@
 }
 .galleryImage {
   position: relative;
-  flex: 1 0 116px;
+  flex: 1 0 96px;
   background: var(--support-tint);
 }
 .galleryImage img {
@@ -377,7 +389,8 @@
   font: inherit;
   font-weight: 760;
   font-size: var(--public-secondary-action-size);
-  padding: 10px clamp(9px, 1.5vw, 17px);
+  min-block-size: 44px;
+  padding: 7px clamp(9px, 1.5vw, 17px);
   border: 0;
   background: transparent;
   line-height: 1.45;
@@ -405,7 +418,7 @@
   padding-block-end: 4px;
 }
 .galleryCopy {
-  padding: 0 clamp(9px, 1.5vw, 17px) 14px;
+  padding: 0 clamp(9px, 1.5vw, 17px) 10px;
   animation: rise 320ms ease both;
 }
 .galleryCopy p {
@@ -500,7 +513,7 @@
   animation: rise 320ms ease both;
 }
 .scenarioPhoto {
-  min-block-size: 216px;
+  min-block-size: 186px;
   position: relative;
 }
 .scenarioPhoto > img {
@@ -509,8 +522,8 @@
 .scenarioCopy {
   display: grid;
   align-content: center;
-  gap: 10px;
-  padding: var(--public-card-padding);
+  gap: 7px;
+  padding: var(--support-card-padding);
 }
 .scenarioCopy h3 {
   font-size: var(--public-card-title-size);
@@ -561,6 +574,9 @@
 .models h3 {
   font-size: var(--public-card-title-size);
 }
+.models > article > p:not(.cadence) {
+  font-size: var(--public-card-copy-size);
+}
 .models .cadence {
   color: var(--support-blue);
   font-weight: 700;
@@ -587,8 +603,11 @@
   padding-block-start: 9px;
 }
 .faq {
+  --public-question-size: var(--public-secondary-action-size);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(16px, 3vw, 32px);
 }
 .faq details {
   border-block-start: 1px solid var(--support-line);
@@ -599,7 +618,7 @@
   align-items: center;
   gap: 12px;
   min-block-size: 44px;
-  padding-block: 9px;
+  padding-block: 7px;
   cursor: pointer;
   list-style: none;
   font-weight: 720;
@@ -654,7 +673,7 @@
     gap: 10px;
   }
   .heroVisual {
-    width: min(65vw, 220px);
+    width: min(54vw, 176px);
   }
 }
 @media (max-width: 720px) {
@@ -675,16 +694,16 @@
   .galleryCard[data-active="false"] {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-rows: minmax(54px, auto);
+    grid-template-rows: minmax(48px, auto);
   }
   .galleryCard[data-active="false"] > button {
     align-items: center;
   }
   .scenarioPhoto {
-    min-block-size: clamp(130px, 38vw, 180px);
+    min-block-size: clamp(108px, 34vw, 150px);
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 359px) {
   .process,
   .qualityGrid {
     grid-template-columns: minmax(0, 1fr);
