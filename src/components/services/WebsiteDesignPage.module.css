@@ -54,8 +54,6 @@
 
 .page p a {
   color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .page :is(a, summary):focus-visible {

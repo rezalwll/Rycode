@@ -246,8 +246,6 @@
 
 .heroNav a:is(:hover, :focus-visible) {
   color: var(--rescue-ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .situationGrid {

@@ -413,9 +413,6 @@
   color: var(--brand-blue) !important;
   text-underline-offset: 4px;
 }
-.textLink:hover {
-  text-decoration: underline;
-}
 .searchTotals {
   display: flex;
   flex-wrap: wrap;

@@ -180,8 +180,6 @@
 }
 .rich a {
   color: #ff7565;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .rich img {
   max-width: 100%;

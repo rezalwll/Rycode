@@ -221,10 +221,6 @@
   font-weight: 650;
   text-underline-offset: 4px;
 }
-
-.inlineLink:hover {
-  text-decoration: underline;
-}
 .chartHeader {
   margin-block: 15px 10px;
   align-items: end;

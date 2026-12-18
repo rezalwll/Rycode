@@ -401,8 +401,6 @@
   align-items: center;
   gap: 6px;
   padding-block: 4px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .rycode-services-source .feature-card-actions .feature-related-link {
   color: #666;

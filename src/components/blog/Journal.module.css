@@ -973,8 +973,6 @@
 }
 .articleBody a {
   color: var(--journal-blue);
-  text-decoration: underline;
-  text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
 .articleBody img {

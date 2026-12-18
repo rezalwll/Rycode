@@ -498,7 +498,6 @@
 }
 .editor a {
   color: var(--admin-accent);
-  text-decoration: underline;
 }
 .editor blockquote {
   border-inline-start: 3px solid var(--admin-accent);
@@ -682,8 +681,6 @@
 }
 .contactDetails a {
   color: var(--admin-accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .leadMessage {
   margin: 14px 0;
