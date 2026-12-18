@@ -66,6 +66,9 @@
   border-bottom: 1px solid var(--journal-line);
   padding-block: 8px;
 }
+.heroLinks > a:last-child:hover {
+  border-bottom-color: transparent;
+}
 .note {
   display: flex;
   align-items: center;

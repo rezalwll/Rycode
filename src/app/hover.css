@@ -1,6 +1,5 @@
 /* Hover keeps link text, icons and layouts stationary. */
-a:hover,
-span.framer-text[data-nested-link]:hover {
+:is(a[href], [role="link"], [data-nested-link]):hover {
   text-decoration-line: none !important;
 }
 
