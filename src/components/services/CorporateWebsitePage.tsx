@@ -231,7 +231,7 @@ export function CorporateWebsitePage() {
           <div>
             <h2>نمونه‌های طراحی وب رایکد</h2>
             <p>
-              طراحی‌ها و جزئیات اجرا رو در صفحهٔ پروژه‌ها ببین.
+              طراحی‌ها و جزئیات اجرا رو در صفحه پروژه‌ها ببین.
             </p>
           </div>
           <Link href="/work" data-secondary-action>

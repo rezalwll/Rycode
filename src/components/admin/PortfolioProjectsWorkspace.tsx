@@ -61,7 +61,7 @@ export function PortfolioProjectsWorkspace({
           {isWebsite ? "بخش پروژه‌های صفحه طراحی سایت" : "پروژه‌های صفحه اصلی"}
         </h1>
         <p className={styles.muted}>
-          در هر زبان، حداکثر سه پروژهٔ منتخب و منتشرشده با ترجمهٔ تأییدشده نمایش
+          در هر زبان، حداکثر سه پروژه منتخب و منتشرشده با ترجمه تأییدشده نمایش
           داده می‌شود. عدد کمتر، اولویت بالاتری دارد.
         </p>
         <Link className={styles.button} href="/admin/projects">
@@ -141,7 +141,7 @@ export function PortfolioProjectsWorkspace({
             className={styles.button}
             href={"/admin/projects?project=" + project.id}
           >
-            باز کردن صفحهٔ پروژه در پنل
+            باز کردن صفحه پروژه در پنل
           </Link>
           {!editable && (
             <p className={styles.muted}>

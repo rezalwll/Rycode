@@ -88,7 +88,7 @@ describe.skipIf(!enabled)(
                   locale: "fa",
                   approved: true,
                   title: "محتوای تست",
-                  summary: "خلاصهٔ تست",
+                  summary: "خلاصه تست",
                   body: textDocument("متن تست برای بررسی حفظ ویرایش‌ها"),
                 },
               },

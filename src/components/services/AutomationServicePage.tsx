@@ -197,7 +197,7 @@ export function AutomationServicePage() {
           <h2 id="automation-examples-title">
             یک جریان خودکار چطور کار می‌کنه؟
           </h2>
-          <p>یکی از کارها رو انتخاب کن تا ورودی و نتیجهٔ هر مسیر رو ببینی.</p>
+          <p>یکی از کارها رو انتخاب کن تا ورودی و نتیجه هر مسیر رو ببینی.</p>
         </header>
         <AutomationDemo />
       </section>
@@ -246,7 +246,7 @@ export function AutomationServicePage() {
           <h2 id="automation-questions-title">سؤال‌های متداول</h2>
           <p>
             هزینه به مراحل، اتصال‌ها، امکانات پنل و شرایط نگهداری بستگی داره.
-            هزینهٔ سرویس‌هایی مثل پیامک یا میزبانی جدا مشخص می‌شه.
+            هزینه سرویس‌هایی مثل پیامک یا میزبانی جدا مشخص می‌شه.
           </p>
         </header>
         <div className={styles.questionBody}>

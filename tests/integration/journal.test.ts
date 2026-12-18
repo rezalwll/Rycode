@@ -39,7 +39,7 @@ describe.skipIf(!enabled)("Developer journal publication and filtering", () => {
               locale: "fa",
               approved: true,
               title: "عنوان نمونه",
-              summary: "خلاصهٔ مشخص",
+              summary: "خلاصه مشخص",
               body: textDocument(
                 "متن کافی برای بررسی رفتار جست‌وجوی دسته‌بندی و برچسب",
               ),

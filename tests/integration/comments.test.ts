@@ -49,7 +49,7 @@ const payload = (overrides = {}) => ({
   locale: "fa",
   name: "کاربر آزمایشی",
   email: "private@example.test",
-  body: "یک پرسش آزمایشی دربارهٔ مقاله",
+  body: "یک پرسش آزمایشی درباره مقاله",
   requestKey: randomUUID(),
   startedAt: Date.now() - 2000,
   ...overrides,

@@ -18,10 +18,10 @@ const article = {
     {
       locale: "fa",
       approved: true,
-      title: "مقالهٔ نمونه",
-      summary: "خلاصهٔ مقالهٔ نمونه",
+      title: "مقاله نمونه",
+      summary: "خلاصه مقاله نمونه",
       body: textDocument(
-        "این یک متن فارسی کامل برای بررسی انتشار یک مقالهٔ مستقل است.",
+        "این یک متن فارسی کامل برای بررسی انتشار یک مقاله مستقل است.",
       ),
     },
   ],
@@ -159,7 +159,7 @@ describe("Lead validation", () => {
     name: "نام نمونه",
     email: "",
     phone: "۰۹۹۸ - ۱۲۲ - ۲۰۲۲",
-    message: "درخواست بررسی یک پروژهٔ نمونه",
+    message: "درخواست بررسی یک پروژه نمونه",
     locale: "fa",
     sourcePath: "/contact",
     requestKey: "2e244d2e-28d6-4dc3-aa5d-294d806608e8",

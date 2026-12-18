@@ -17,7 +17,7 @@ pages, in English and Persian, at 1280×900, 820×1000, and 390×844. This cover
 - Gallery image entrances use the same spring, 100ms delay, and reference alpha
   curve (`min(1, progress × 3)`). Once-only playback, responsive crop/stacking,
   and reduced-motion image fallback remain supported.
-- “View All Work” / “همهٔ پروژه‌ها” now returns to the index in the current
+- “View All Work” / “همه پروژه‌ها” now returns to the index in the current
   language. Its appearance and hover styling retain the reference variant.
 
 ## Verification

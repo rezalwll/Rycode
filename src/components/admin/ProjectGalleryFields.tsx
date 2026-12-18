@@ -28,7 +28,7 @@ export function ProjectGalleryFields({
     <fieldset className={styles.homeCardFields}>
       <legend>گالری تصاویر پروژه</legend>
       <p className={styles.muted}>
-        تا {projectGalleryLimit.toLocaleString("fa-IR")} تصویر برای صفحهٔ جزئیات
+        تا {projectGalleryLimit.toLocaleString("fa-IR")} تصویر برای صفحه جزئیات
         اضافه کنید و ترتیب نمایش‌شون رو تعیین کنید.
       </p>
       {images.length > 0 && (

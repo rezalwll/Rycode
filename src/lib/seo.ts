@@ -30,7 +30,7 @@ const descriptions: Record<string, Record<Locale, string>> = {
     en: "Send RYCODE a project inquiry for website design, custom software or help with an existing project.",
   },
   "/work": {
-    fa: "پروژه‌های رایکد در طراحی و توسعهٔ تجربه‌های دیجیتال، همراه با جزئیات اجرا و رویکرد طراحی",
+    fa: "پروژه‌های رایکد در طراحی و توسعه تجربه‌های دیجیتال، همراه با جزئیات اجرا و رویکرد طراحی",
     en: "Explore RYCODE's digital projects, design approaches and delivery process.",
   },
   "/blog": {

@@ -44,7 +44,7 @@ export async function HomeProcessSection() {
               <div>
                 <h2 id="home-process-title">
                   {locale === "fa"
-                    ? "از ایده تا تجربهٔ دیجیتال"
+                    ? "از ایده تا تجربه دیجیتال"
                     : "From idea to digital experience"}{" "}
                   <span>
                     {locale === "fa"

@@ -31,7 +31,7 @@ describe.skipIf(!enabled)("Real PostgreSQL publication and persistence", () => {
             locale: "fa",
             approved: true,
             title: "آزمون فارسی",
-            summary: "خلاصهٔ آزمون",
+            summary: "خلاصه آزمون",
             body: { type: "doc", content: [] },
           },
         },

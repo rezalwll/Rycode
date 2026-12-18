@@ -18,7 +18,7 @@ export const rescueCopy = {
       },
       {
         title: "تکمیل پروژه‌های نیمه‌کاره",
-        description: "ادامهٔ توسعه و آماده‌سازی پروژه‌ای که متوقف شده.",
+        description: "ادامه توسعه و آماده‌سازی پروژه‌ای که متوقف شده.",
         target: "finish-project",
       },
       {
