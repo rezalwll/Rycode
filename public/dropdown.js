@@ -1,9 +1,21 @@
 // Keep the real form control and supply a listbox only when CSS cannot style its picker.
 (() => {
-  if (typeof document === 'undefined' || (
+  if (typeof document === 'undefined') return;
+
+  // An authored title suppresses the browser's hover hint for an empty required field.
+  /** @param {Event} event */
+  function suppressRequiredHint(event) {
+    const field = event.target;
+    if (field instanceof HTMLSelectElement && field.required && !field.multiple &&
+      field.size <= 1 && !field.hasAttribute('title')) field.title = ' ';
+  }
+  document.addEventListener('pointerover', suppressRequiredHint, true);
+  document.addEventListener('focusin', suppressRequiredHint, true);
+
+  if (
     CSS.supports('appearance', 'base-select') &&
     CSS.supports('selector(select::picker(select))')
-  )) return;
+  ) return;
 
   /** @typedef {{option: HTMLOptionElement, row: HTMLDivElement, disabled: boolean}} Choice */
   /** @typedef {{select: HTMLSelectElement, list: HTMLDivElement, attributes: Map<string, string | null>, observer: MutationObserver, entries: Choice[], index: number}} OpenMenu */
@@ -61,7 +73,7 @@
     list.style.width = menuWidth + 'px';
     list.style.left = Math.min(right - edge - menuWidth, Math.max(left + edge, anchorX)) + 'px';
 
-    const preferredHeight = Math.min(list.scrollHeight + 2, 336, height * .6);
+    const preferredHeight = Math.min(list.scrollHeight + 2, 256, height * .45);
     const below = bottom - rect.bottom - gap - edge;
     const above = rect.top - top - gap - edge;
     const opensAbove = below < preferredHeight && above > below;
@@ -97,7 +109,9 @@
 
     /** @param {HTMLOptionElement} option @param {HTMLElement} root */
     function append(option, root, groupDisabled = false) {
-      if (option.hidden) return;
+      const placeholder = select.required && option === select.firstElementChild &&
+        option.disabled && option.value === '';
+      if (option.hidden || placeholder) return;
       const row = document.createElement('div');
       const index = entries.length;
       const disabled = option.disabled || groupDisabled;
@@ -189,7 +203,7 @@
     }
     list.dir = style.direction;
     list.style.fontFamily = style.fontFamily;
-    list.style.fontSize = style.fontSize;
+    list.style.setProperty('--dropdown-field-size', style.fontSize);
     if (typeof list.showPopover === 'function') list.setAttribute('popover', 'manual');
     (select.closest('dialog[open]') ?? document.body).append(list);
     if (list.hasAttribute('popover')) list.showPopover();
