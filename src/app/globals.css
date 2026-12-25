@@ -19846,3 +19846,141 @@ html.lenis {
     scroll-behavior: auto;
   }
 }
+
+select {
+  --dropdown-paper: var(--ui-surface, #fff);
+  --dropdown-ink: var(--ui-ink, #212931);
+  --dropdown-border: var(--ui-line, #e1dfea);
+  --dropdown-accent: var(--brand-blue, #2782bd);
+  --dropdown-radius: 12px;
+}
+
+/* Branded option lists for single-select fields. */
+.site-dropdown {
+  box-sizing: border-box;
+  padding: 4px;
+  border: 1px solid var(--dropdown-border);
+  border-radius: var(--dropdown-radius);
+  background: var(--dropdown-paper);
+  color: var(--dropdown-ink);
+  box-shadow: 0 8px 26px rgb(22 16 15 / 14%);
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+
+.site-dropdown {
+  position: fixed;
+  z-index: 2147483000;
+  inset: auto;
+  margin: 0;
+  text-align: start;
+  line-height: 1.45;
+}
+
+.site-dropdown-option,
+select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .5rem .65rem;
+  min-block-size: 2.5rem;
+  border-radius: max(4px, calc(var(--dropdown-radius) - 4px));
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.site-dropdown-option:not([aria-disabled="true"]),
+select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option:not(:disabled) {
+  cursor: pointer;
+}
+
+.site-dropdown-option[data-active],
+select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option:focus-visible,
+select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--dropdown-accent) 9%, var(--dropdown-paper));
+  outline: 1px solid color-mix(in srgb, var(--dropdown-accent) 25%, var(--dropdown-paper));
+  outline-offset: -1px;
+}
+
+.site-dropdown-option[aria-selected="true"]:not([aria-disabled="true"]),
+select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option:checked:not(:disabled) {
+  background: color-mix(in srgb, var(--dropdown-accent) 15%, var(--dropdown-paper));
+  font-weight: 600;
+}
+
+.site-dropdown-option[aria-selected="true"]:not([aria-disabled="true"])::after {
+  content: "✓";
+  flex: none;
+  color: var(--dropdown-accent);
+}
+
+.site-dropdown-option[aria-disabled="true"],
+select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option:disabled {
+  opacity: .5;
+}
+
+.site-dropdown-group {
+  padding: .5rem .65rem .25rem;
+  font-size: .85em;
+  font-weight: 600;
+}
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  select:not([multiple]):is(:not([size]), [size="0"], [size="1"]),
+  select:not([multiple]):is(:not([size]), [size="0"], [size="1"])::picker(select) {
+  box-sizing: border-box;
+  padding: 4px;
+  border: 1px solid var(--dropdown-border);
+  border-radius: var(--dropdown-radius);
+  background: var(--dropdown-paper);
+  color: var(--dropdown-ink);
+  box-shadow: 0 8px 26px rgb(22 16 15 / 14%);
+  overscroll-behavior: contain;
+  overflow: auto;
+    appearance: base-select !important;
+  }
+
+  select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) {
+    background-image: none !important;
+    column-gap: .65rem;
+  }
+
+  select:not([multiple]):is(:not([size]), [size="0"], [size="1"])::picker(select) {
+    margin-block: 4px;
+    min-inline-size: anchor-size(width);
+    max-inline-size: calc(100vw - 16px);
+    max-block-size: min(21rem, 60dvh);
+    text-align: start;
+    font: inherit;
+  }
+
+  select:not([multiple]):is(:not([size]), [size="0"], [size="1"])::picker-icon {
+    content: "";
+    box-sizing: border-box;
+    inline-size: .5rem;
+    block-size: .5rem;
+    margin-inline-start: auto;
+    margin-inline-end: .12rem;
+    margin-block-end: .2rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+
+  select:not([multiple]):is(:not([size]), [size="0"], [size="1"]):open::picker-icon {
+    margin-block: .2rem 0;
+    transform: rotate(225deg);
+  }
+
+  select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option:disabled::checkmark {
+    visibility: hidden;
+  }
+
+  select:not([multiple]):is(:not([size]), [size="0"], [size="1"]) option::checkmark {
+    order: 1;
+    flex: none;
+    color: var(--dropdown-accent);
+    content: "✓";
+  }
+}

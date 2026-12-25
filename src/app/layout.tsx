@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { getTranslations } from "@/lib/i18n-server";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -45,6 +46,7 @@ export default async function Layout({
       </head>
       <body>
         <LocaleProvider locale={locale}>{children}</LocaleProvider>
+        <Script src="/dropdown.js" strategy="afterInteractive" />
       </body>
     </html>
   );
