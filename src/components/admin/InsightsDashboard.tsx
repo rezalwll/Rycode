@@ -187,7 +187,7 @@ function timeSeries(date: string, days: number, rows: InsightGroup[]) {
 async function fetchReport<T>(url: string, signal: AbortSignal): Promise<T> {
   const response = await fetch(url, { cache: "no-store", signal });
   const payload = await response.json();
-  if (!response.ok) throw new Error(payload.error || "گزارش در دسترس نیست.");
+  if (!response.ok) throw new Error(payload.error || "گزارش در دسترس نیست");
   return payload;
 }
 
@@ -210,7 +210,7 @@ function Panel({
 }
 
 function Empty({
-  children = "برای این بازه هنوز داده‌ای ثبت نشده.",
+  children = "برای این بازه هنوز داده‌ای ثبت نشده",
 }: {
   children?: ReactNode;
 }) {
@@ -492,7 +492,7 @@ function SitePages({ data }: { data: Summary }) {
     <>
       <Panel
         title="عملکرد صفحه‌ها"
-        caption="خروج ثبت‌شده از رویداد خروج مرورگر به دست میاد."
+        caption="خروج ثبت‌شده از رویداد خروج مرورگر به دست میاد"
       >
         {pages.length ? (
           <DataTable
@@ -530,7 +530,7 @@ function SitePages({ data }: { data: Summary }) {
       </Panel>
       <Panel
         title="دیده‌شدن و تعامل سکشن‌ها"
-        caption="هر دیده‌شدن و هر تعامل با یک بخش، یک بار در بازدید همان صفحه شمرده می‌شه."
+        caption="هر دیده‌شدن و هر تعامل با یک بخش، یک بار در بازدید همان صفحه شمرده می‌شه"
       >
         {sections.length ? (
           <DataTable
@@ -604,7 +604,7 @@ function SitePages({ data }: { data: Summary }) {
       </Panel>
       <Panel
         title="سرعت و پایداری صفحه‌ها"
-        caption="اندازه‌گیری از مرورگر بازدیدکننده. هر شاخص تعداد نمونه خودش رو داره."
+        caption="اندازه‌گیری از مرورگر بازدیدکننده هر شاخص تعداد نمونه خودش رو داره"
       >
         {vitals.length ? (
           <DataTable
@@ -677,7 +677,7 @@ function Audience({ data }: { data: Summary }) {
       </div>
       <Panel
         title="ورودی لینک‌های کمپین"
-        caption="از برچسب‌های utm_source، utm_campaign و utm_content خوانده می‌شه."
+        caption="از برچسب‌های utm_source، utm_campaign و utm_content خوانده می‌شه"
       >
         {campaigns.length ? (
           <DataTable
@@ -772,7 +772,7 @@ function SearchTable({
           ))}
         </DataTable>
       ) : (
-        <Empty>گوگل برای این بازه هنوز داده‌ای برنگردونده.</Empty>
+        <Empty>گوگل برای این بازه هنوز داده‌ای برنگردونده</Empty>
       )}
     </Panel>
   );
@@ -821,12 +821,12 @@ function GoogleSearch() {
         }
       >
         <ol className={styles.steps}>
-          <li>مالکیت دامنه را در Search Console با DNS تأیید کن.</li>
+          <li>مالکیت دامنه را در Search Console با DNS تأیید کن</li>
           <li>
-            نقشه سایت را با مسیر <bdi>/sitemap.xml</bdi> ثبت کن.
+            نقشه سایت را با مسیر <bdi>/sitemap.xml</bdi> ثبت کن
           </li>
           <li>
-            دسترسی فقط‌خواندنی را برای حساب سرویس روی همان دامنه تنظیم کن.
+            دسترسی فقط‌خواندنی را برای حساب سرویس روی همان دامنه تنظیم کن
           </li>
         </ol>
         <a
@@ -981,7 +981,7 @@ function OperationalLogs({ data }: { data: Summary | null }) {
           </p>
           {report?.backupNeedsAttention && (
             <p role="alert" className={styles.banner}>
-              وضعیت بکاپ نیاز به بررسی داره.
+              وضعیت بکاپ نیاز به بررسی داره
             </p>
           )}
         </Panel>
@@ -1097,7 +1097,7 @@ function OperationalLogs({ data }: { data: Summary | null }) {
               </div>
             </>
           ) : (
-            <Empty>رویدادی با این فیلتر ثبت نشده.</Empty>
+            <Empty>رویدادی با این فیلتر ثبت نشده</Empty>
           )
         ) : (
           <BrandTableLoading label="در حال دریافت لاگ‌ها…" />
@@ -1342,7 +1342,7 @@ export function InsightsDashboard() {
           </div>
           <p className={styles.note}>
             <Clock size={16} /> جزئیات دستگاه، ساعت، منبع و تعامل از زمان
-            فعال‌شدن این گزارش ثبت می‌شن.
+            فعال‌شدن این گزارش ثبت می‌شن
           </p>
         </>
       )}

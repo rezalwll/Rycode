@@ -12,7 +12,7 @@ export async function generateMetadata() {
     description:
       locale === "fa"
         ? "از طراحی سایت و نرم‌افزار تا سئو، خودکارسازی و پشتیبانی؛ خدمت مناسب پروژه‌ات را پیدا کن"
-        : "Find website, software, SEO, automation, data and ongoing support services for your business.",
+        : "Find website, software, SEO, automation, data and ongoing support services for your business",
   });
 }
 export default async function ServicesPage() {

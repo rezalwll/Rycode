@@ -89,8 +89,8 @@ export function AdminComments() {
   return (
     <section aria-label="مدیریت دیدگاه‌ها">
       <p className={styles.muted}>
-        دیدگاه‌های جدید تا زمان تأیید فقط در این پنل دیده می‌شوند. ایمیل
-        ارسال‌کننده عمومی نیست.
+        دیدگاه‌های جدید تا زمان تأیید فقط در این پنل دیده می‌شوند ایمیل
+        ارسال‌کننده عمومی نیست
       </p>
       <div className={styles.toolbar}>
         <input
@@ -137,7 +137,7 @@ export function AdminComments() {
       ) : (
         !error && (
           <>
-            {!data?.items.length && <p>دیدگاهی با این فیلتر پیدا نشد.</p>}
+            {!data?.items.length && <p>دیدگاهی با این فیلتر پیدا نشد</p>}
             {data?.items.map((row) => (
               <article key={row.id + row.updatedAt} className={styles.panel}>
                 <div className={styles.actions}>
@@ -198,8 +198,8 @@ export function AdminComments() {
                     />
                   </label>
                   <small className={styles.wide}>
-                    پاسخ همراه دیدگاه تأییدشده نمایش داده می‌شود. برای برداشتن
-                    دیدگاه از سایت، وضعیت را به «ردشده» تغییر دهید.
+                    پاسخ همراه دیدگاه تأییدشده نمایش داده می‌شود برای برداشتن
+                    دیدگاه از سایت، وضعیت را به «ردشده» تغییر دهید
                   </small>
                   <button className={styles.primary} disabled={saving !== null}>
                     {saving === row.id

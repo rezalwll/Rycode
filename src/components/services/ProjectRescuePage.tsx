@@ -242,7 +242,7 @@ export async function ProjectRescuePage() {
               <h2 id="rescue-checklist-title">شروع بررسی و برآورد هزینه</h2>
               <p>
                 مشکل پروژه‌ات رو برامون بفرست تا بعد از بررسی اولیه، محدوده کار و
-                برآورد هزینه رو بهت اعلام کنیم.
+                برآورد هزینه رو بهت اعلام کنیم
               </p>
             </div>
             <div className={styles.estimateArt}>
@@ -345,7 +345,7 @@ export async function ProjectRescuePage() {
         >
           <div className={styles.closingCopy} data-action-banner="quiet">
             <h2 id="rescue-closing-title">{copy.closing.title}</h2>
-            <p>بگو پروژه الان کجاست و دوست داری به چه نتیجه‌ای برسی.</p>
+            <p>بگو پروژه الان کجاست و دوست داری به چه نتیجه‌ای برسی</p>
             <div className={styles.actions}>
               <InquiryLink>{copy.closing.primary}</InquiryLink>
               <Link data-secondary-action href="/work">

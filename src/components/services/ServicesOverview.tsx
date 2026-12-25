@@ -28,16 +28,16 @@ export function ServicesOverview({
               </>
             ) : (
               <>
-                Good ideas.
+                Good ideas
                 <br />
-                <span>Built to go</span> <em>further.</em>
+                <span>Built to go</span> <em>further</em>
               </>
             )}
           </h1>
           <p className={styles.intro}>
             {fa
-              ? "برای هر مسئله، یک راه‌حل درست. از طراحی و توسعه تا خودکارسازی و رشد، کنارت هستیم تا ایده‌ات به چیزی تبدیل شود که کار می‌کند"
-              : "The right solution for the challenge ahead. From design and development to automation and growth, we turn your idea into something that works."}
+              ? "برای هر مسئله، یک راه‌حل درست از طراحی و توسعه تا خودکارسازی و رشد، کنارت هستیم تا ایده‌ات به چیزی تبدیل شود که کار می‌کند"
+              : "The right solution for the challenge ahead From design and development to automation and growth, we turn your idea into something that works"}
           </p>
           <div className={styles.heroActions}>
             <Link data-fill-button className={styles.button} href={href("/contact")}>
@@ -154,7 +154,7 @@ export function ServicesOverview({
             <p>
               {fa
                 ? "از مسئله‌ات بگو؛ با هم نقطه شروع درست را پیدا می‌کنیم"
-                : "Tell us what you’re working through. We’ll find the right starting point together."}
+                : "Tell us what you’re working through We’ll find the right starting point together"}
             </p>
             <Link data-fill-button className={styles.button} href={href("/contact")}>
               <span>{fa ? "بیایید صحبت کنیم" : "Let’s talk it through"}</span>

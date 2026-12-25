@@ -30,7 +30,7 @@ export async function FaqSection({
           <p className={styles.description}>
             {fa
               ? "هر چیزی که پیش از شروع همکاری خوب است بدانید"
-              : "Everything worth knowing before we build together."}
+              : "Everything worth knowing before we build together"}
           </p>
         </div>
         <div className={styles.questions}>
@@ -67,8 +67,8 @@ export async function FaqSection({
             }
             description={
               fa
-                ? "از هدفت، زمان‌بندی و چیزی که الان داری بگو. با هم مشخص می‌کنیم از کجا شروع کنیم."
-                : "Tell us what you want to achieve, what you already have, and when you need it. We’ll figure out where to start together."
+                ? "از هدفت، زمان‌بندی و چیزی که الان داری بگو با هم مشخص می‌کنیم از کجا شروع کنیم"
+                : "Tell us what you want to achieve, what you already have, and when you need it We’ll figure out where to start together"
             }
           >
             <div className={styles.homeInviteActions}>
@@ -90,7 +90,7 @@ export async function FaqSection({
             description={
               fa
                 ? "درباره پروژه‌تان با هم صحبت کنیم"
-                : "Let’s talk about your project."
+                : "Let’s talk about your project"
             }
           >
             <Link href={href("/contact")} data-fill-button>

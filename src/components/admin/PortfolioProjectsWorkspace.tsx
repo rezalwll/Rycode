@@ -62,7 +62,7 @@ export function PortfolioProjectsWorkspace({
         </h1>
         <p className={styles.muted}>
           در هر زبان، حداکثر سه پروژه منتخب و منتشرشده با ترجمه تأییدشده نمایش
-          داده می‌شود. عدد کمتر، اولویت بالاتری دارد.
+          داده می‌شود عدد کمتر، اولویت بالاتری دارد
         </p>
         <Link className={styles.button} href="/admin/projects">
           مدیریت صفحه پروژه‌ها
@@ -94,7 +94,7 @@ export function PortfolioProjectsWorkspace({
         </form>
       ) : (
         <p className={styles.empty}>
-          ابتدا یک پروژه در بخش صفحه پروژه‌ها ایجاد کنید.
+          ابتدا یک پروژه در بخش صفحه پروژه‌ها ایجاد کنید
         </p>
       )}
 
@@ -145,17 +145,17 @@ export function PortfolioProjectsWorkspace({
           </Link>
           {!editable && (
             <p className={styles.muted}>
-              برای تغییر این کارت، دسترسی مدیر لازم است.
+              برای تغییر این کارت، دسترسی مدیر لازم است
             </p>
           )}
           {project.sample && (
             <p className={styles.muted}>
-              این پروژه آزمایشی است و در فهرست عمومی نمایش داده نمی‌شود.
+              این پروژه آزمایشی است و در فهرست عمومی نمایش داده نمی‌شود
             </p>
           )}
           {project.status === "DRAFT" && (
             <p className={styles.muted}>
-              این کارت پس از انتشار پروژه قابل نمایش است.
+              این کارت پس از انتشار پروژه قابل نمایش است
             </p>
           )}
           <fieldset
@@ -194,7 +194,7 @@ export function PortfolioProjectsWorkspace({
             </div>
             <p className={styles.muted}>
               اگر نشانی عکس خالی باشه، تصویر شاخص پروژه روی کارت نمایش داده
-              می‌شه.
+              می‌شه
             </p>
             {editable && (
               <details
@@ -213,8 +213,8 @@ export function PortfolioProjectsWorkspace({
                   {!translation.approved && (
                     <p className={styles.muted}>
                       {translation.locale === "fa"
-                        ? "این ترجمه هنوز تأیید نشده است."
-                        : "This translation is awaiting approval."}
+                        ? "این ترجمه هنوز تأیید نشده است"
+                        : "This translation is awaiting approval"}
                     </p>
                   )}
                   <ProjectCardFields

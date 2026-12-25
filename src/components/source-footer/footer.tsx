@@ -47,8 +47,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <p className="rycode-footer-name">{isFa ? "رایکد" : "RYCODE"}</p>
             <p>
               {isFa
-                ? "طراحی، توسعه و رشد راه‌حل‌های دیجیتال برای کسب‌وکارهایی که می‌خواهند جدی‌تر دیده شوند."
-                : "Digital design, development and growth for businesses ready to stand out."}
+                ? "طراحی، توسعه و رشد راه‌حل‌های دیجیتال برای کسب‌وکارهایی که می‌خواهند جدی‌تر دیده شوند"
+                : "Digital design, development and growth for businesses ready to stand out"}
             </p>
           </div>
         </div>
@@ -59,8 +59,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           title={isFa ? "برای پروژه‌ات چه کمکی لازم داری؟" : "What do you need help with?"}
           description={
             isFa
-              ? "برای طراحی سایت، توسعه نرم‌افزار یا رفع باگ، توی فرم درخواست بگو چه کمکی لازم داری."
-              : "Tell us whether you need a new site, custom software, or help fixing an existing project."
+              ? "برای طراحی سایت، توسعه نرم‌افزار یا رفع باگ، توی فرم درخواست بگو چه کمکی لازم داری"
+              : "Tell us whether you need a new site, custom software, or help fixing an existing project"
           }
         >
           <div className="rycode-footer-actions">

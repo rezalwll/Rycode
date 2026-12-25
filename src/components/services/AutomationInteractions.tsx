@@ -55,7 +55,7 @@ export function AutomationDemo() {
       </div>
       <div className={styles.demoFooter}>
         <p>
-          این مسیر بر اساس سیستم‌ها و دسترسی‌های موردنیاز پروژه تنظیم می‌شه.
+          این مسیر بر اساس سیستم‌ها و دسترسی‌های موردنیاز پروژه تنظیم می‌شه
         </p>
         <button type="button" onClick={() => setRun((value) => value + 1)}>
           <Play size={15} aria-hidden="true" /> اجرای دوباره

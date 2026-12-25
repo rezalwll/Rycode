@@ -246,7 +246,7 @@ export async function ContentDetail({
           <p>
             {fa
               ? "برای شناخت دقیق‌تر امکانات، مراحل و شرایط تحویل، صفحه مرتبط با پروژه‌ات را ببین"
-              : "Explore the scope, delivery process and handover for your project."}
+              : "Explore the scope, delivery process and handover for your project"}
           </p>
           <div className={styles.services}>
             {hierarchy.children.map((child) => (
@@ -313,7 +313,7 @@ export async function ContentDetail({
           <p>
             {fa
               ? "بگو چه مشکلی داری و چه نتیجه‌ای می‌خوای تا گزینه‌های اجرا رو بررسی کنیم"
-              : "Describe the problem and the result you want so we can review the available options."}
+              : "Describe the problem and the result you want so we can review the available options"}
           </p>
           <Link data-fill-button className={styles.button} href={inquiryHref}>
             {fa ? "شروع همکاری" : "Get started"}{" "}

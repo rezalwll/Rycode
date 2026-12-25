@@ -47,8 +47,8 @@ export function ProjectCardFields({
       </legend>
       <p className={styles.muted}>
         {fa
-          ? `این نوشته‌ها روی کارت ${page} نمایش داده می‌شوند. اگر خالی باشند، عنوان و خلاصه پروژه روی کارت می‌آید.`
-          : `This text appears on the ${page} card. Empty fields use the project title and summary.`}
+          ? `این نوشته‌ها روی کارت ${page} نمایش داده می‌شوند اگر خالی باشند، عنوان و خلاصه پروژه روی کارت می‌آید`
+          : `This text appears on the ${page} card Empty fields use the project title and summary`}
       </p>
       <label>
         {fa ? "تیتر روی عکس" : "Title on image"}

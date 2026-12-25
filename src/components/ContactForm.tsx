@@ -82,7 +82,7 @@ export function ContactForm({
             trackInsight("form_invalid", "message");
             setStatus(
               locale === "fa"
-                ? "توضیح پروژه را وارد کنید."
+                ? "توضیح پروژه را وارد کنید"
                 : "Enter a project description.",
             );
             return;
@@ -91,7 +91,7 @@ export function ContactForm({
             trackInsight("form_invalid", "message");
             setStatus(
               locale === "fa"
-                ? "در قسمت توضیح پروژه دست‌کم ۱۰ نویسه بنویسید."
+                ? "در قسمت توضیح پروژه دست‌کم ۱۰ نویسه بنویسید"
                 : "Enter at least 10 characters in the project description.",
             );
             return;
@@ -132,7 +132,7 @@ export function ContactForm({
             setComplete(true);
             setStatus(
               locale === "fa"
-                ? `درخواست شما ثبت شد. کد پیگیری: ${result.receipt}`
+                ? `درخواست شما ثبت شد کد پیگیری: ${result.receipt}`
                 : `Your request was saved. Reference: ${result.receipt}`,
             );
           } catch (error) {

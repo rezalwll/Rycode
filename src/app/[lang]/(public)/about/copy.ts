@@ -52,7 +52,7 @@ export const aboutCopy = {
     title: "درباره رایکد",
     headline: ["پشت یه محصول خوب،", "فقط کد نیست"],
     intro:
-      "فکر، دقت و تصمیم‌های درست هم هست. ما توی رایکد اول مسئله رو می‌فهمیم، راه مناسب رو پیدا می‌کنیم و چیزی می‌سازیم که واقعاً به کار بیاد.",
+      "فکر، دقت و تصمیم‌های درست هم هست ما توی رایکد اول مسئله رو می‌فهمیم، راه مناسب رو پیدا می‌کنیم و چیزی می‌سازیم که واقعاً به کار بیاد",
     photoAlts: [
       "میز کار چوبی و صندلی سبز در فضای روشن کنار پنجره",
       "لپ‌تاپ با صفحه کدنویسی روی میز کار",
@@ -63,8 +63,8 @@ export const aboutCopy = {
     identity: {
       title: "یه برند مستقل برای ساختن، درست کردن و بهتر کردن",
       description: [
-        "رایکد یک برند مستقل در زمینه طراحی سایت، توسعه نرم‌افزار و راه‌حل‌های دیجیتاله. گاهی نقطه شروع یک ایده تازه‌ست، گاهی یک سایت قدیمی یا پروژه‌ای که وسط راه به مشکل خورده.",
-        "اول وضعیت پروژه و چیزی رو که باید تغییر کنه بررسی می‌کنیم. راه‌حل می‌تونه یک سایت وردپرسی، یک نرم‌افزار اختصاصی، ربات یا فایل اکسل باشه. گاهی هم همون چیزی که داری به اصلاح نیاز داره.",
+        "رایکد یک برند مستقل در زمینه طراحی سایت، توسعه نرم‌افزار و راه‌حل‌های دیجیتاله گاهی نقطه شروع یک ایده تازه‌ست، گاهی یک سایت قدیمی یا پروژه‌ای که وسط راه به مشکل خورده",
+        "اول وضعیت پروژه و چیزی رو که باید تغییر کنه بررسی می‌کنیم راه‌حل می‌تونه یک سایت وردپرسی، یک نرم‌افزار اختصاصی، ربات یا فایل اکسل باشه گاهی هم همون چیزی که داری به اصلاح نیاز داره",
       ],
     },
     principles: {
@@ -74,27 +74,27 @@ export const aboutCopy = {
       items: [
         [
           "اول مسئله رو بفهمیم",
-          "قبل از پیشنهاد فناوری یا قیمت، روشن می‌کنیم قرار چه مشکلی حل بشه.",
+          "قبل از پیشنهاد فناوری یا قیمت، روشن می‌کنیم قرار چه مشکلی حل بشه",
         ],
         [
           "پیچیدگی بی‌دلیل اضافه نکنیم",
-          "اگه یک ابزار ساده‌تر جواب بده، همون رو بررسی می‌کنیم.",
+          "اگه یک ابزار ساده‌تر جواب بده، همون رو بررسی می‌کنیم",
         ],
         [
           "واضح حرف بزنیم",
-          "می‌گیم چه چیزی ساخته می‌شه، چه محدودیت‌هایی داره و چه انتظاری می‌تونی داشته باشی.",
+          "می‌گیم چه چیزی ساخته می‌شه، چه محدودیت‌هایی داره و چه انتظاری می‌تونی داشته باشی",
         ],
         [
           "چیزی بسازیم که بشه ازش استفاده کرد",
-          "سرعت، تجربه کاربری و نگهداری محصول به اندازه ظاهرش مهمن.",
+          "سرعت، تجربه کاربری و نگهداری محصول به اندازه ظاهرش مهمن",
         ],
         [
           "برای فردای پروژه هم فکر کنیم",
-          "تا جایی که شرایط اجازه بده، امروز تصمیم‌هایی می‌گیریم که فردا راه توسعه رو باز بذارن.",
+          "تا جایی که شرایط اجازه بده، امروز تصمیم‌هایی می‌گیریم که فردا راه توسعه رو باز بذارن",
         ],
         [
           "قولی بدیم که پشتش بررسی هست",
-          "علت یک خطای پیچیده، امکان اتصال یا زمان اجرا رو بعد از بررسی روشن می‌کنیم.",
+          "علت یک خطای پیچیده، امکان اتصال یا زمان اجرا رو بعد از بررسی روشن می‌کنیم",
         ],
       ],
     },
@@ -105,19 +105,19 @@ export const aboutCopy = {
       items: [
         [
           "می‌سازیم",
-          "از سایت شرکتی و فروشگاه تا نرم‌افزار اختصاصی، امکانات ضروری رو مشخص می‌کنیم و برای ساخت مسیر می‌چینیم.",
+          "از سایت شرکتی و فروشگاه تا نرم‌افزار اختصاصی، امکانات ضروری رو مشخص می‌کنیم و برای ساخت مسیر می‌چینیم",
         ],
         [
           "درست می‌کنیم",
-          "سایت، نرم‌افزار یا پروژه نیمه‌کاره رو بررسی می‌کنیم تا معلوم بشه چه بخش‌هایی رو می‌شه حفظ یا اصلاح کرد.",
+          "سایت، نرم‌افزار یا پروژه نیمه‌کاره رو بررسی می‌کنیم تا معلوم بشه چه بخش‌هایی رو می‌شه حفظ یا اصلاح کرد",
         ],
         [
           "متصل و ساده می‌کنیم",
-          "با ربات، اتصال سیستم‌ها، پردازش داده و خودکارسازی، کارهای تکراری رو کمتر می‌کنیم.",
+          "با ربات، اتصال سیستم‌ها، پردازش داده و خودکارسازی، کارهای تکراری رو کمتر می‌کنیم",
         ],
         [
           "بهترش می‌کنیم",
-          "برای نگهداری، امکانات تازه، بهبود عملکرد یا بهتر دیده شدن همراهت می‌مونیم، در محدوده‌ای که با هم مشخص می‌کنیم.",
+          "برای نگهداری، امکانات تازه، بهبود عملکرد یا بهتر دیده شدن همراهت می‌مونیم، در محدوده‌ای که با هم مشخص می‌کنیم",
         ],
       ],
     },
@@ -127,49 +127,49 @@ export const aboutCopy = {
       items: [
         [
           "تو از مسئله میگی",
-          "میگی چه ایده‌ای داری، الان چطور کار می‌کنی یا کدوم بخش پروژه به مشکل خورده.",
+          "میگی چه ایده‌ای داری، الان چطور کار می‌کنی یا کدوم بخش پروژه به مشکل خورده",
         ],
         [
           "با هم نیاز رو روشن می‌کنیم",
-          "سؤال‌های لازم رو می‌پرسیم، راه‌ها رو بررسی می‌کنیم و ضروری‌ها رو مشخص می‌کنیم.",
+          "سؤال‌های لازم رو می‌پرسیم، راه‌ها رو بررسی می‌کنیم و ضروری‌ها رو مشخص می‌کنیم",
         ],
         [
           "محدوده کار رو مشخص می‌کنیم",
-          "روشن می‌کنیم چه چیزی ساخته یا اصلاح می‌شه و چه خروجی‌ای باید تحویل بگیری.",
+          "روشن می‌کنیم چه چیزی ساخته یا اصلاح می‌شه و چه خروجی‌ای باید تحویل بگیری",
         ],
         [
           "پروژه رو مرحله‌به‌مرحله جلو می‌بریم",
-          "طراحی، توسعه، بررسی و تحویل رو بر اساس نوع همکاری پیش می‌بریم.",
+          "طراحی، توسعه، بررسی و تحویل رو بر اساس نوع همکاری پیش می‌بریم",
         ],
         [
           "درباره ادامه مسیر تصمیم می‌گیریم",
-          "اگر پروژه به نگهداری یا امکانات تازه نیاز داشته باشه، محدوده پشتیبانی و توسعه رو مشخص می‌کنیم.",
+          "اگر پروژه به نگهداری یا امکانات تازه نیاز داشته باشه، محدوده پشتیبانی و توسعه رو مشخص می‌کنیم",
         ],
       ],
     },
     fit: {
       title: "رایکد برای چه کسانی مناسبه؟",
       description:
-        "از یک اصلاح محدود تا طراحی یک محصول اختصاصی، اول نیاز، امکانات فنی و شرایط همکاری رو بررسی می‌کنیم.",
+        "از یک اصلاح محدود تا طراحی یک محصول اختصاصی، اول نیاز، امکانات فنی و شرایط همکاری رو بررسی می‌کنیم",
       items: [
         [
           "راه‌اندازی سایت یا فروشگاه",
-          "اگه می‌خوای کسب‌وکارت رو آنلاین معرفی کنی یا فروش اینترنتی داشته باشی، با هم امکاناتی رو مشخص می‌کنیم که برای شروع لازم داری.",
+          "اگه می‌خوای کسب‌وکارت رو آنلاین معرفی کنی یا فروش اینترنتی داشته باشی، با هم امکاناتی رو مشخص می‌کنیم که برای شروع لازم داری",
         ],
         [
           "شرکت یا تیم",
-          "اگه به نرم‌افزار داخلی، پنل مدیریت یا راه ساده‌تری برای کارهای تکراری نیاز داری.",
+          "اگه به نرم‌افزار داخلی، پنل مدیریت یا راه ساده‌تری برای کارهای تکراری نیاز داری",
         ],
         [
           "صاحب محصول یا توسعه‌دهنده",
-          "اگه پروژه‌ات جایی گیر کرده و برای بررسی، اصلاح یا ادامه‌دادنش کمک فنی می‌خوای.",
+          "اگه پروژه‌ات جایی گیر کرده و برای بررسی، اصلاح یا ادامه‌دادنش کمک فنی می‌خوای",
         ],
       ],
     },
     closing: {
       title: "پروژه‌ات رو با رایکد تعریف کن",
       description:
-        "بگو چه چیزی می‌خوای بسازی یا کدوم کار رو می‌خوای ساده‌تر کنی. اگه سایت یا نرم‌افزاری داری که درست کار نمی‌کنه، لینک و شرح کوتاهی از مشکل رو بفرست.",
+        "بگو چه چیزی می‌خوای بسازی یا کدوم کار رو می‌خوای ساده‌تر کنی اگه سایت یا نرم‌افزاری داری که درست کار نمی‌کنه، لینک و شرح کوتاهی از مشکل رو بفرست",
       action: "ثبت درخواست پروژه",
     },
   },
@@ -177,7 +177,7 @@ export const aboutCopy = {
     title: "About RYCODE",
     headline: ["There’s more to a good product", "than code"],
     intro:
-      "It takes thought, care, and good decisions. At RYCODE, we start by understanding the problem, find the right approach, and build something people can use.",
+      "It takes thought, care, and good decisions At RYCODE, we start by understanding the problem, find the right approach, and build something people can use",
     photoAlts: [
       "A wooden desk and green chair in a sunlit workspace",
       "A laptop showing code on a wooden desk",
@@ -189,14 +189,14 @@ export const aboutCopy = {
       title:
         "An independent practice that builds, fixes, and improves digital products",
       description: [
-        "RYCODE works across web design, software development, and digital solutions. Some projects start with a new idea. Others start with an ageing website or a product that got stuck halfway.",
-        "We look at where you are and what makes sense next. It might be a WordPress site, custom software, a bot, a spreadsheet, or an improvement to something you already use.",
+        "RYCODE works across web design, software development, and digital solutions Some projects start with a new idea Others start with an ageing website or a product that got stuck halfway",
+        "We look at where you are and what makes sense next It might be a WordPress site, custom software, a bot, a spreadsheet, or an improvement to something you already use",
       ],
     },
     principles: {
       title: "What matters to us at RYCODE",
       description:
-        "From the first conversation to delivery, we make decisions around what the project needs.",
+        "From the first conversation to delivery, we make decisions around what the project needs",
       items: [
         [
           "Understand the problem first",
@@ -227,7 +227,7 @@ export const aboutCopy = {
     capabilities: {
       title: "From building to improving",
       description:
-        "We can build, fix, connect, or improve your product at the stage you’re in.",
+        "We can build, fix, connect, or improve your product at the stage you’re in",
       items: [
         [
           "We build",
@@ -249,7 +249,7 @@ export const aboutCopy = {
     },
     process: {
       title: "We start with a simple conversation",
-      description: "Explore each step to see what working together looks like.",
+      description: "Explore each step to see what working together looks like",
       items: [
         [
           "Tell us what you’re dealing with",
@@ -276,7 +276,7 @@ export const aboutCopy = {
     fit: {
       title: "Who do we work with?",
       description:
-        "From a targeted fix to a custom product, we start by reviewing the need, technical options, and terms of working together.",
+        "From a targeted fix to a custom product, we start by reviewing the need, technical options, and terms of working together",
       items: [
         [
           "Launching a website or online store",
@@ -295,7 +295,7 @@ export const aboutCopy = {
     closing: {
       title: "Tell us about your project",
       description:
-        "Tell us what you want to build or which task you want to simplify. If an existing website or application has a problem, share a link and a short description.",
+        "Tell us what you want to build or which task you want to simplify If an existing website or application has a problem, share a link and a short description",
       action: "Submit a project inquiry",
     },
   },

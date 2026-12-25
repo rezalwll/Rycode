@@ -14,35 +14,35 @@ const projectExamples = [
     image: "/assets/5c389cc347701526.png",
     title: "Finance SaaS Website",
     summary:
-      "A premium Framer website designed for a modern fintech startup with a focus on trust, speed, and conversion.",
+      "A premium Framer website designed for a modern fintech startup with a focus on trust, speed, and conversion",
   },
   {
     slug: "ai-automation-platform",
     image: "/assets/c055dfbc646842dc.png",
     title: "AI Automation Platform",
     summary:
-      "A scalable product website built to simplify complex AI solutions through clear storytelling and intuitive design.",
+      "A scalable product website built to simplify complex AI solutions through clear storytelling and intuitive design",
   },
   {
     slug: "fashion-ecommerce",
     image: "/assets/139099262b4af3c7.png",
     title: "Fashion Ecommerce",
     summary:
-      "An editorial shopping experience crafted to showcase premium products with a clean, modern aesthetic.",
+      "An editorial shopping experience crafted to showcase premium products with a clean, modern aesthetic",
   },
   {
     slug: "logistics-company",
     image: "/assets/9e6a623a95964bcc.png",
     title: "Logistics Company",
     summary:
-      "A conversion-focused website helping logistics businesses build credibility and attract enterprise clients.",
+      "A conversion-focused website helping logistics businesses build credibility and attract enterprise clients",
   },
   {
     slug: "creative-agency",
     image: "/assets/975c8c2047116118.png",
     title: "Creative Agency",
     summary:
-      "A bold agency website featuring immersive interactions, smooth animations, and premium visual storytelling.",
+      "A bold agency website featuring immersive interactions, smooth animations, and premium visual storytelling",
   },
 ];
 

@@ -14,7 +14,7 @@ export async function GET() {
         error:
           error instanceof HttpError
             ? error.message
-            : "گزارش جست‌وجو در دسترس نیست.",
+            : "گزارش جست‌وجو در دسترس نیست",
       },
       { status: error instanceof HttpError ? error.status : 503 },
     );

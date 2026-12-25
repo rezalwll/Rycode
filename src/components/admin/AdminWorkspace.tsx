@@ -721,7 +721,7 @@ export function AdminWorkspace({
     leadTrigger.current = trigger;
     try {
       const lead = await api("leads?id=" + id);
-      if (!lead) throw new Error("درخواست پیدا نشد.");
+      if (!lead) throw new Error("درخواست پیدا نشد");
       setSelected(lead);
       setMessage("");
     } catch (error) {
@@ -756,12 +756,12 @@ export function AdminWorkspace({
         <h1>{titles[section]}</h1>
         {section === "leads" && (
           <p className={styles.muted}>
-            پیام‌های فرم تماس را بخوانید و وضعیت پیگیری را ثبت کنید.
+            پیام‌های فرم تماس را بخوانید و وضعیت پیگیری را ثبت کنید
           </p>
         )}
         {isProject && (
           <p className={styles.muted}>
-            کاور، ترتیب فهرست، مشخصات و گالری صفحه هر پروژه را اینجا مدیریت کنید.
+            کاور، ترتیب فهرست، مشخصات و گالری صفحه هر پروژه را اینجا مدیریت کنید
           </p>
         )}
       </header>
@@ -896,7 +896,7 @@ export function AdminWorkspace({
                   </ul>
                 ) : (
                   !listError && (
-                    <p className={styles.empty}>درخواستی پیدا نشد.</p>
+                    <p className={styles.empty}>درخواستی پیدا نشد</p>
                   )
                 )}
               </div>
@@ -1030,7 +1030,7 @@ export function AdminWorkspace({
               ) : (
                 <div className={styles.inboxHint}>
                   <Inbox size={25} aria-hidden="true" />
-                  <p>برای خواندن پیام، یک درخواست را انتخاب کنید.</p>
+                  <p>برای خواندن پیام، یک درخواست را انتخاب کنید</p>
                 </div>
               )}
             </div>

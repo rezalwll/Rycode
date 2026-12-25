@@ -167,7 +167,7 @@ export function TelegramBotDemo() {
               نمای مدیر · {scenario.manager.title}، {scenario.manager.status}
             </>
           ) : (
-            "یکی از گزینه‌ها رو انتخاب کن تا مسیر ربات رو ببینی."
+            "یکی از گزینه‌ها رو انتخاب کن تا مسیر ربات رو ببینی"
           )}
         </p>
         <a
@@ -236,7 +236,7 @@ export function TelegramBotInquiry() {
           minLength={10}
           maxLength={4800}
           required
-          placeholder="مثلاً مشتری محصولش رو در تلگرام انتخاب کنه و سفارش به پنل فروشگاه برسه."
+          placeholder="مثلاً مشتری محصولش رو در تلگرام انتخاب کنه و سفارش به پنل فروشگاه برسه"
         />
       </label>
       <FormSubmit className={styles.primary}>

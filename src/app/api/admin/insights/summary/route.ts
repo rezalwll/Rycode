@@ -20,7 +20,7 @@ export async function GET(request: Request) {
         error:
           error instanceof HttpError
             ? error.message
-            : "گزارش فعلاً در دسترس نیست.",
+            : "گزارش فعلاً در دسترس نیست",
       },
       { status: error instanceof HttpError ? error.status : 503 },
     );

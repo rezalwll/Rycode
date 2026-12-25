@@ -98,7 +98,7 @@ export async function Journal({
           <p>
             {fa
               ? "راهنماهایی برای انتخاب آگاهانه سایت، نرم‌افزار و مسیر رشد کسب‌وکار؛ از مقایسه راه‌حل‌ها تا هزینه و نگهداری"
-              : "Practical guides to choosing a website, business software or SEO service. Compare requirements, costs and maintenance options."}
+              : "Practical guides to choosing a website, business software or SEO service Compare requirements, costs and maintenance options"}
           </p>
           <form
             key={filters.q + filters.category}
@@ -226,7 +226,7 @@ export async function Journal({
               <p>
                 {fa
                   ? "عبارت کوتاه‌تری جست‌وجو کن یا همه مقاله‌ها را ببین"
-                  : "Try a shorter search or browse all articles."}
+                  : "Try a shorter search or browse all articles"}
               </p>
               <Link data-secondary-action href={articlesHref}>
                 {fa ? "دیدن همه مقالات" : "View all articles"}
@@ -292,8 +292,8 @@ export async function Journal({
               </h2>
               <p>
                 {fa
-                  ? "مقاله‌های رایکد رو بر اساس موضوع مرور کن."
-                  : "Browse the RYCODE guides by topic."}
+                  ? "مقاله‌های رایکد رو بر اساس موضوع مرور کن"
+                  : "Browse the RYCODE guides by topic"}
               </p>
               <Link href="#journal-topics">
                 {fa ? "دیدن موضوعات" : "Browse topics"}
@@ -359,8 +359,8 @@ export async function Journal({
           </h2>
           <p>
             {fa
-              ? "بگو دوست داری در بلاگ رایکد درباره چه چیزی بخونی."
-              : "Tell us what you’d like to read about in the RYCODE journal."}
+              ? "بگو دوست داری در بلاگ رایکد درباره چه چیزی بخونی"
+              : "Tell us what you’d like to read about in the RYCODE journal"}
           </p>
         </div>
         <Link href={href("/contact")} className={styles.closingAction}>

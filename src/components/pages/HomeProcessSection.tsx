@@ -55,7 +55,7 @@ export async function HomeProcessSection() {
                 <p>
                   {locale === "fa"
                     ? "تجربه‌هایی می‌سازیم که به برندها کمک می‌کند با مخاطبانشان ارتباط بگیرند و متمایز شوند"
-                    : "We build experiences that help brands connect with their audiences and stand out."}
+                    : "We build experiences that help brands connect with their audiences and stand out"}
                 </p>
               </div>
               <Link href={href("/contact")} data-fill-button>

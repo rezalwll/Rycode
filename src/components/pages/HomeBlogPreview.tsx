@@ -31,8 +31,8 @@ export async function HomeBlogPreview() {
             </h2>
             <p className={styles.description}>
               {fa
-                ? "درباره طراحی سایت، نرم‌افزار و راه‌های ساده‌تر کردن کارها."
-                : "Practical ideas on websites, software and making everyday work simpler."}
+                ? "درباره طراحی سایت، نرم‌افزار و راه‌های ساده‌تر کردن کارها"
+                : "Practical ideas on websites, software and making everyday work simpler"}
             </p>
           </div>
           <Link data-secondary-action href={href("/blog")}>
@@ -107,7 +107,7 @@ export async function HomeBlogPreview() {
           <p className={styles.empty}>
             {fa
               ? "مقاله‌های رایکد به‌زودی اینجا منتشر می‌شوند"
-              : "New articles from RYCODE will appear here soon."}
+              : "New articles from RYCODE will appear here soon"}
           </p>
         )}
       </div>

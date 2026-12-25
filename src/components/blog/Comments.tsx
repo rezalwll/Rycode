@@ -97,7 +97,7 @@ export function Comments({
         ok: true,
         text: fa
           ? "دیدگاهت ثبت شد؛ پس از تأیید رایکد همین‌جا نمایش داده می‌شود"
-          : "Your comment was received. It will appear here after RYCODE approves it.",
+          : "Your comment was received It will appear here after RYCODE approves it",
       });
       form.reset();
       submission.current = {
@@ -112,7 +112,7 @@ export function Comments({
             ? error.message
             : fa
               ? "ارتباط برقرار نشد؛ دوباره تلاش کن"
-              : "Connection failed. Please retry.",
+              : "Connection failed Please retry",
       });
       // Refresh expired timing while keeping the idempotency key for safe retries.
       submission.current.startedAt = Date.now();
@@ -156,7 +156,7 @@ export function Comments({
               <p>
                 {fa
                   ? "سؤال یا تجربه‌ات درباره این مقاله را با ما به اشتراک بگذار"
-                  : "Share a question or your experience with this article."}
+                  : "Share a question or your experience with this article"}
               </p>
             </div>
           )}
@@ -221,7 +221,7 @@ export function Comments({
           <p>
             {fa
               ? "دیدگاه‌ها پس از بررسی و تأیید منتشر می‌شوند"
-              : "Comments are published after review and approval."}
+              : "Comments are published after review and approval"}
           </p>
           <fieldset disabled={sending}>
             <label htmlFor="comment-name">

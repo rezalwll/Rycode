@@ -20,7 +20,7 @@ export function SoftwareServiceClosing({
             ایده‌ات رو بگو تا راه ساختنش رو پیدا کنیم
           </h2>
           <p>
-            بگو نرم‌افزار قراره چه کاری انجام بده و چه کسانی ازش استفاده می‌کنن.
+            بگو نرم‌افزار قراره چه کاری انجام بده و چه کسانی ازش استفاده می‌کنن
           </p>
           <Link data-fill-button className={styles.action} href={inquiryHref}>
             گفت‌وگو درباره پروژه

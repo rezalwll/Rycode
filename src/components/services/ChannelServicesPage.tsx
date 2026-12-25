@@ -77,14 +77,14 @@ export function ChannelServicesPage({
         <div className={`${styles.inner} ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
             <h1 className={styles.heroTitle} id="channel-title">
-              <span>{fa ? "از ایده،" : "Good ideas."}</span>
+              <span>{fa ? "از ایده،" : "Good ideas"}</span>
               <br />
-              {fa ? "تا یک قدم جلوتر" : "Built to go further."}
+              {fa ? "تا یک قدم جلوتر" : "Built to go further"}
             </h1>
             <p className={styles.heroNote}>
               {fa
-                ? "برای هر مسئله، یک راه‌حل درست. از طراحی و توسعه تا خودکارسازی و رشد، کنارت هستیم تا ایده‌ات به چیزی تبدیل شود که کار می‌کند."
-                : "The right solution for the challenge ahead. From design and development to automation and growth, we turn your idea into something that works."}
+                ? "برای هر مسئله، یک راه‌حل درست از طراحی و توسعه تا خودکارسازی و رشد، کنارت هستیم تا ایده‌ات به چیزی تبدیل شود که کار می‌کند"
+                : "The right solution for the challenge ahead From design and development to automation and growth, we turn your idea into something that works"}
             </p>
             <div className={styles.heroActions}>
               <Link data-fill-button href={href("/contact")}>
@@ -120,8 +120,8 @@ export function ChannelServicesPage({
                   title={fa ? "از کجا شروع کنیم؟" : "Where do we start?"}
                   note={
                     fa
-                      ? "هر خدمت را انتخاب کن تا بیشتر درباره‌اش ببینی."
-                      : "Choose a service to see what it includes."
+                      ? "هر خدمت را انتخاب کن تا بیشتر درباره‌اش ببینی"
+                      : "Choose a service to see what it includes"
                   }
                   id="channel-capability-title"
                 />
@@ -199,8 +199,8 @@ export function ChannelServicesPage({
             title={fa ? "پروژه چطور پیش می‌رود؟" : "How a project runs"}
             note={
               fa
-                ? "از شناخت نیاز تا تحویل پروژه و پشتیبانی پس از آن."
-                : "From discussing requirements to delivery and ongoing support."
+                ? "از شناخت نیاز تا تحویل پروژه و پشتیبانی پس از آن"
+                : "From discussing requirements to delivery and ongoing support"
             }
             id="channel-process-title"
           />
@@ -220,7 +220,7 @@ export function ChannelServicesPage({
           <h2 className={styles.heroTitle} id="channel-project-title">
             <span>{fa ? "ایده‌ای داری؟" : "Have an idea?"}</span>
             <br />
-            {fa ? "با هم شروع کنیم" : "Let’s get started."}
+            {fa ? "با هم شروع کنیم" : "Let’s get started"}
           </h2>
           <Link data-fill-button href={href("/contact")}>
             {contactLabel}

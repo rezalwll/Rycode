@@ -137,7 +137,7 @@ export async function ArticleDetail({
           <p className={styles.sampleNotice}>
             {fa
               ? "محتوای نمونه برای نمایش امکانات مجله؛ این مقاله آموزش منتشرشده نهایی رایکد نیست"
-              : "Sample content demonstrating the journal. This is not a final published RYCODE tutorial."}
+              : "Sample content demonstrating the journal This is not a final published RYCODE tutorial"}
           </p>
         )}
       </header>
@@ -183,7 +183,7 @@ export async function ArticleDetail({
             <p>
               {fa
                 ? "شرایط و هدفت را بگو تا مسیر مناسب را برای همان مسئله بررسی کنیم"
-                : "Tell us what you are trying to achieve and where you are stuck so we can review your options."}
+                : "Tell us what you are trying to achieve and where you are stuck so we can review your options"}
             </p>
             <div className={business.consultActions}>
               <Link

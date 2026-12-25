@@ -21,7 +21,7 @@ export async function GET(request: Request) {
         )) ||
       (level && !["info", "warning", "error"].includes(level))
     )
-      throw new HttpError(400, "فیلتر لاگ معتبر نیست.");
+      throw new HttpError(400, "فیلتر لاگ معتبر نیست");
     const db = database();
     const where = {
       ...(area ? { area } : {}),
@@ -92,7 +92,7 @@ export async function GET(request: Request) {
         error:
           error instanceof HttpError
             ? error.message
-            : "لاگ‌ها فعلاً در دسترس نیستند.",
+            : "لاگ‌ها فعلاً در دسترس نیستند",
       },
       { status: error instanceof HttpError ? error.status : 503 },
     );

@@ -22,19 +22,19 @@ import styles from "./SupportServicePage.module.css";
 const qualities = [
   [
     "محدوده روشن",
-    "قبل از شروع مشخص می‌کنیم مسئول هر کار کیه و چه درخواست‌هایی پوشش داده می‌شن.",
+    "قبل از شروع مشخص می‌کنیم مسئول هر کار کیه و چه درخواست‌هایی پوشش داده می‌شن",
   ],
   [
     "تغییر کنترل‌شده",
-    "تغییر مهم با توجه به ریسک، امکان بازگشت و آزمایش بخش‌های مرتبط اجرا می‌شه.",
+    "تغییر مهم با توجه به ریسک، امکان بازگشت و آزمایش بخش‌های مرتبط اجرا می‌شه",
   ],
   [
     "اولویت‌بندی درخواست‌ها",
-    "اختلالی که فروش رو متوقف کرده با یک تغییر ظاهری در یک اولویت قرار نمی‌گیره.",
+    "اختلالی که فروش رو متوقف کرده با یک تغییر ظاهری در یک اولویت قرار نمی‌گیره",
   ],
   [
     "گزارش قابل فهم",
-    "توی گزارش، کارهای انجام‌شده و مواردی رو که هنوز نیاز به پیگیری دارن می‌بینی.",
+    "توی گزارش، کارهای انجام‌شده و مواردی رو که هنوز نیاز به پیگیری دارن می‌بینی",
   ],
 ];
 const stepNumber = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 });
@@ -108,7 +108,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
               </h1>
               <p className={styles.intro}>
                 از نگهداری و رفع خطا تا اضافه کردن امکانات تازه، برای ادامه مسیر
-                سایت یا نرم‌افزارت هم می‌تونیم برنامه داشته باشیم.
+                سایت یا نرم‌افزارت هم می‌تونیم برنامه داشته باشیم
               </p>
               <div className={styles.actions}>
                 <Action href={inquiryHref}>{supportRequestLabel}</Action>
@@ -157,7 +157,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
               </ol>
               <p>
                 بسته به وضعیت پروژه، می‌تونیم از یک اصلاح کوچک یا یک برنامه
-                نگهداری شروع کنیم.
+                نگهداری شروع کنیم
               </p>
             </section>
             <section
@@ -183,7 +183,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
               </ul>
               <p>
                 اگه پروژه جای دیگه ساخته شده، اول فناوری، دسترسی‌ها و وضعیت
-                فنی‌اش رو بررسی می‌کنیم.
+                فنی‌اش رو بررسی می‌کنیم
               </p>
             </section>
           </div>
@@ -194,7 +194,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
         <Section
           id="support-scope"
           title="حل یک مشکل یا برنامه‌ای برای ادامه؟"
-          intro="از توقف ثبت سفارش تا نیاز به امکانات تازه، نوع درخواست مشخص می‌کنه از کجا شروع کنیم."
+          intro="از توقف ثبت سفارش تا نیاز به امکانات تازه، نوع درخواست مشخص می‌کنه از کجا شروع کنیم"
         >
           <div className={styles.scopeGrid}>
             <article>
@@ -202,7 +202,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
               <h3>رفع باگ و اختلال</h3>
               <p>
                 وقتی خطای مشخصی مثل خرابی فرم تماس یا پرداخت داری، تمرکز روی
-                تشخیص علت و اصلاح همون مسیر است.
+                تشخیص علت و اصلاح همون مسیر است
               </p>
               <Action href="/services/rescue" secondary>
                 خدمات رفع باگ و توسعه پروژه
@@ -213,7 +213,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
               <h3>پشتیبانی و نگهداری</h3>
               <p>
                 برای بررسی‌های منظم، به‌روزرسانی کنترل‌شده و اولویت‌بندی
-                بهبودها، محدوده و روش همکاری رو مشخص می‌کنیم.
+                بهبودها، محدوده و روش همکاری رو مشخص می‌کنیم
               </p>
               <Action href="#support-models" secondary>
                 دیدن مدل‌های همکاری
@@ -225,7 +225,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
         <Section
           id="support-services"
           title="برای بهتر شدن پروژه‌ات چه کار می‌کنیم؟"
-          intro="هر خدمت رو باز کن تا ببینی چه چیزهایی رو می‌تونیم بررسی یا اصلاح کنیم."
+          intro="هر خدمت رو باز کن تا ببینی چه چیزهایی رو می‌تونیم بررسی یا اصلاح کنیم"
           action={<Action href={inquiryHref}>درخواست بررسی پروژه</Action>}
         >
           <div className={styles.galleries}>
@@ -243,7 +243,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
         <Section
           id="support-process"
           title="پشتیبانی چطور شروع می‌شه؟"
-          intro="قبل از انجام تغییرات، وضعیت فعلی پروژه و محدوده رسیدگی رو باهم مشخص می‌کنیم."
+          intro="قبل از انجام تغییرات، وضعیت فعلی پروژه و محدوده رسیدگی رو باهم مشخص می‌کنیم"
         >
           <ol className={styles.process}>
             {supportProcess.map(({ title, detail }, index) => (
@@ -262,7 +262,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
         <Section
           id="support-scenarios"
           title="رسیدگی توی عمل چه شکلیه؟"
-          intro="نوع پروژه رو انتخاب کن تا مسیر بررسی مشکل و اولویت‌بندی درخواست رو ببینی."
+          intro="نوع پروژه رو انتخاب کن تا مسیر بررسی مشکل و اولویت‌بندی درخواست رو ببینی"
         >
           <SupportScenarios />
         </Section>
@@ -282,11 +282,11 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
           <div className={styles.scopeNote}>
             <p>
               <strong>در محدوده توافق</strong> بررسی فنی، به‌روزرسانی‌های مشخص،
-              رفع خطاهای توافق‌شده، اصلاح محدود و گزارش کار.
+              رفع خطاهای توافق‌شده، اصلاح محدود و گزارش کار
             </p>
             <p>
               <strong>با برآورد جداگانه</strong> بازطراحی گسترده، توسعه قابلیت
-              بزرگ، مهاجرت پیچیده، خدمات سئو و هزینه سرویس‌های جانبی.
+              بزرگ، مهاجرت پیچیده، خدمات سئو و هزینه سرویس‌های جانبی
             </p>
           </div>
         </Section>
@@ -294,7 +294,7 @@ export function SupportServicePage({ model }: { model?: string | string[] }) {
         <Section
           id="support-models"
           title="سه مدل همکاری برای سه نوع نیاز"
-          intro="هزینه به وضعیت پروژه، تعداد درخواست‌ها، سطح پوشش و شرایط پاسخ‌گویی بستگی داره. بعد از بررسی، محدوده و هزینه رو مشخص می‌کنیم."
+          intro="هزینه به وضعیت پروژه، تعداد درخواست‌ها، سطح پوشش و شرایط پاسخ‌گویی بستگی داره بعد از بررسی، محدوده و هزینه رو مشخص می‌کنیم"
         >
           <div className={styles.models}>
             {supportModels.map(

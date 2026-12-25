@@ -100,8 +100,8 @@ export async function PortfolioShowcase({
           </div>
           <p className={styles.lead}>
             {fa
-              ? "پروژه‌های واقعی پس از تأیید مشتری منتشر می‌شوند؛ هر پروژه از مسئله، تصمیم و مسیر تحویلش حرف می‌زند."
-              : "Real work is published after client approval. Every case study explains the challenge, the decisions and the path to delivery."}
+              ? "پروژه‌های واقعی پس از تأیید مشتری منتشر می‌شوند؛ هر پروژه از مسئله، تصمیم و مسیر تحویلش حرف می‌زند"
+              : "Real work is published after client approval Every case study explains the challenge, the decisions and the path to delivery"}
           </p>
         </div>
         {!compact && (
@@ -145,8 +145,8 @@ export async function PortfolioShowcase({
             </h2>
             <p>
               {fa
-                ? "پس از تأیید مشتری، پروژه‌ها همراه با جزئیات واقعی اینجا نمایش داده می‌شوند."
-                : "Approved projects will appear here with their real context and delivery details."}
+                ? "پس از تأیید مشتری، پروژه‌ها همراه با جزئیات واقعی اینجا نمایش داده می‌شوند"
+                : "Approved projects will appear here with their real context and delivery details"}
             </p>
             {!compact && (
               <Link href={href("/contact")} className={styles.emptyCta}>

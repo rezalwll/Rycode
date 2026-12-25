@@ -52,7 +52,7 @@ export function CorporateWebsitePage() {
             <p className={styles.heroDescription}>
               کمک می‌کنیم مشتری‌هات سریع بفهمن چه کاری انجام می‌دی، پروژه‌ها و
               محصولاتت رو ببینن و راحت درخواست مشاوره، همکاری یا استعلام قیمت
-              بدن.
+              بدن
             </p>
             <div className={styles.actions}>
               <a href="#corporate-inquiry" data-fill-button className={styles.primary}>
@@ -87,7 +87,7 @@ export function CorporateWebsitePage() {
             <h2 id="company-types-title">چه نوع سایت شرکتی می‌سازیم؟</h2>
             <p>
               ساختار سایت رو با نوع فعالیت و سؤال‌هایی که مشتری‌هات موقع انتخاب
-              دارن هماهنگ می‌کنیم.
+              دارن هماهنگ می‌کنیم
             </p>
           </div>
           <CorporateSiteTypes />
@@ -104,7 +104,7 @@ export function CorporateWebsitePage() {
             <h2 id="journey-title">مشتری چطور به شرکتت می‌رسه؟</h2>
             <p>
               نقش بازدیدکننده رو انتخاب کن و ببین از کدوم صفحه وارد می‌شه و چطور
-              درخواستش رو ثبت می‌کنه.
+              درخواستش رو ثبت می‌کنه
             </p>
           </div>
           <CorporateCustomerJourney />
@@ -121,7 +121,7 @@ export function CorporateWebsitePage() {
             <h2 id="features-title">سایت شرکتت چه بخش‌هایی لازم داره؟</h2>
             <p>
               از صفحه معرفی تا پنل مدیریت، امکانات رو با توجه به کاری که سایت
-              باید انجام بده انتخاب می‌کنیم.
+              باید انجام بده انتخاب می‌کنیم
             </p>
           </div>
           <ul className={styles.features}>
@@ -136,8 +136,8 @@ export function CorporateWebsitePage() {
             <strong>در تحویل سایت چه چیزهایی بررسی می‌شن؟</strong>
             <p>
               نمایش موبایل، سرعت صفحه‌ها، مسیر تماس، دسترسی مدیران، فرم‌ها و
-              پایه‌های فنی سئو. نیازهای پشتیبان‌گیری و توسعه بعدی هم در محدوده
-              پروژه مشخص می‌شن.
+              پایه‌های فنی سئو نیازهای پشتیبان‌گیری و توسعه بعدی هم در محدوده
+              پروژه مشخص می‌شن
             </p>
           </div>
         </section>
@@ -150,7 +150,7 @@ export function CorporateWebsitePage() {
             <h2 id="build-method-title">وردپرس یا توسعه اختصاصی؟</h2>
             <p>
               نوع محتوا، امکانات، بودجه و ارتباط با سیستم‌های داخلی مشخص می‌کنن
-              کدوم روش مناسب‌تره.
+              کدوم روش مناسب‌تره
             </p>
           </div>
           <table className={styles.comparison}>
@@ -190,7 +190,7 @@ export function CorporateWebsitePage() {
               <h2 id="process-title">از شناخت شرکت تا تحویل سایت</h2>
               <p>
                 برای شروع، بگو شرکتت چه کاری انجام می‌ده، مشتری‌هات چه کسانی هستن
-                و از سایت چه انتظاری داری.
+                و از سایت چه انتظاری داری
               </p>
             </div>
             <ServicePhoto
@@ -218,7 +218,7 @@ export function CorporateWebsitePage() {
             <p>
               قبل از بازطراحی، محتوای قابل انتقال، عملکرد موبایل و آدرس‌هایی که
               از گوگل بازدید می‌گیرن رو بررسی می‌کنیم تا محدوده تغییرات مشخص
-              بشه.
+              بشه
             </p>
           </div>
         </section>
@@ -231,7 +231,7 @@ export function CorporateWebsitePage() {
           <div>
             <h2>نمونه‌های طراحی وب رایکد</h2>
             <p>
-              طراحی‌ها و جزئیات اجرا رو در صفحه پروژه‌ها ببین.
+              طراحی‌ها و جزئیات اجرا رو در صفحه پروژه‌ها ببین
             </p>
           </div>
           <Link href="/work" data-secondary-action>
@@ -246,7 +246,7 @@ export function CorporateWebsitePage() {
         >
           <div className={styles.sectionIntro}>
             <h2 id="corporate-faq-title">سؤال‌های پرتکرار</h2>
-            <p>درباره هزینه، مدیریت محتوا و راه‌اندازی سایت.</p>
+            <p>درباره هزینه، مدیریت محتوا و راه‌اندازی سایت</p>
           </div>
           <div className={styles.faqs}>
             {corporateFaqs.map(([question, answer]) => (
@@ -271,8 +271,8 @@ export function CorporateWebsitePage() {
           <div className={styles.contactIntro}>
             <h2 id="corporate-inquiry-title">شرکتت رو بهتر معرفی کنیم؟</h2>
             <p>
-              از کار شرکتت، مشتری‌هات و هدف سایت بگو. با هم مشخص می‌کنیم چه
-              صفحه‌ها و امکاناتی نقطه شروع خوبی هستن.
+              از کار شرکتت، مشتری‌هات و هدف سایت بگو با هم مشخص می‌کنیم چه
+              صفحه‌ها و امکاناتی نقطه شروع خوبی هستن
             </p>
             <Link href="/services" className={styles.parentLink}>
               همه خدمات رایکد <ArrowLeft size={16} aria-hidden="true" />
@@ -323,7 +323,7 @@ export function CorporateWebsitePage() {
                 rows={4}
                 minLength={10}
                 maxLength={5000}
-                placeholder="مثلاً یک سایت صنعتی می‌خوام که کاتالوگ محصول و فرم استعلام داشته باشه."
+                placeholder="مثلاً یک سایت صنعتی می‌خوام که کاتالوگ محصول و فرم استعلام داشته باشه"
               />
             </label>
             <FormSubmit className={styles.primary}>

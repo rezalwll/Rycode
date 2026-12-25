@@ -168,7 +168,7 @@ function Traffic({
       ) : (
         <div className={styles.chartEmpty}>
           <Activity size={26} aria-hidden="true" /> در این بازه هنوز بازدیدی ثبت
-          نشده.
+          نشده
         </div>
       )}
     </Panel>
@@ -405,7 +405,7 @@ export function AdminDashboard({
               </ul>
             ) : (
               <div className={styles.empty}>
-                <Inbox size={24} aria-hidden="true" /> هنوز درخواستی ثبت نشده.
+                <Inbox size={24} aria-hidden="true" /> هنوز درخواستی ثبت نشده
               </div>
             )}
           </Panel>
@@ -440,7 +440,7 @@ export function AdminDashboard({
             </ul>
           ) : (
             <div className={styles.empty}>
-              <FileText size={24} aria-hidden="true" /> هنوز نوشته‌ای ثبت نشده.
+              <FileText size={24} aria-hidden="true" /> هنوز نوشته‌ای ثبت نشده
             </div>
           )}
         </Panel>

@@ -74,22 +74,22 @@ function ProjectSteps({ fa }: { fa: boolean }) {
       icon: Inbox,
       title: fa ? "ثبت درخواست" : "Send an inquiry",
       summary: fa
-        ? "نیاز پروژه و راه ارتباطی‌تان را می‌فرستید."
-        : "Share what you need and how to reach you.",
+        ? "نیاز پروژه و راه ارتباطی‌تان را می‌فرستید"
+        : "Share what you need and how to reach you",
     },
     {
       icon: ListChecks,
       title: fa ? "بررسی نیاز" : "Review the scope",
       summary: fa
-        ? "جزئیات فنی، هزینه و زمان‌بندی بررسی می‌شود."
-        : "Review technical details, pricing and timing.",
+        ? "جزئیات فنی، هزینه و زمان‌بندی بررسی می‌شود"
+        : "Review technical details, pricing and timing",
     },
     {
       icon: FilePenLine,
       title: fa ? "توافق پروژه" : "Agree on the work",
       summary: fa
-        ? "تحویل، پرداخت و پشتیبانی در توافق مشخص می‌شوند."
-        : "Set deliverables, payment and support in the agreement.",
+        ? "تحویل، پرداخت و پشتیبانی در توافق مشخص می‌شوند"
+        : "Set deliverables, payment and support in the agreement",
     },
   ];
 

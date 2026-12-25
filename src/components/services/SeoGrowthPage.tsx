@@ -49,12 +49,12 @@ export function SeoGrowthPage() {
             <div>
               <h1>سئو و رشد سایت</h1>
               <p className={styles.heroLead}>
-                سایتت رو ساختی. حالا وقتشه دیده بشه.
+                سایتت رو ساختی حالا وقتشه دیده بشه
               </p>
             </div>
             <p>
               سایتت رو بررسی می‌کنیم، موانع رشد رو پیدا می‌کنیم و کمک می‌کنیم
-              مخاطب درست از جست‌وجو به صفحه درست برسه.
+              مخاطب درست از جست‌وجو به صفحه درست برسه
             </p>
             <div className={styles.actions}>
               <InquiryLink>درخواست بررسی سئو</InquiryLink>
@@ -98,7 +98,7 @@ export function SeoGrowthPage() {
             <h2 id="growth-diagnosis-title">چرا سایتت دیده نمی‌شه؟</h2>
             <p>
               با بررسی وضعیت فعلی معلوم می‌شه اول باید سراغ مشکل فنی بریم، محتوا
-              رو بهتر کنیم یا روی ورودی‌ها کار کنیم.
+              رو بهتر کنیم یا روی ورودی‌ها کار کنیم
             </p>
           </div>
           <ul className={styles.signals}>
@@ -120,7 +120,7 @@ export function SeoGrowthPage() {
             <h2 id="growth-services-title">برای رشد سایت چه کار می‌کنیم؟</h2>
             <p>
               بسته به وضعیت سایت، می‌تونیم از یک بررسی کوتاه، اصلاح چند صفحه یا
-              یک برنامه مستمر شروع کنیم.
+              یک برنامه مستمر شروع کنیم
             </p>
             <InquiryLink>می‌خوام سایتم بررسی بشه</InquiryLink>
           </div>
@@ -159,7 +159,7 @@ export function SeoGrowthPage() {
           <div className={styles.processCover}>
             <div className={styles.processHeading}>
               <h2 id="growth-process-title">روند همکاری</h2>
-              <p>از شناخت سایت تا گزارش تغییرات.</p>
+              <p>از شناخت سایت تا گزارش تغییرات</p>
             </div>
             {/* Office photograph from the Dayframe Framer template. */}
             <div className={styles.processImage}>
@@ -198,7 +198,7 @@ export function SeoGrowthPage() {
                 <h3>هزینه به حجم کار بستگی داره</h3>
                 <p>
                   اندازه سایت، وضعیت فنی، رقابت و حجم محتوا رو بررسی می‌کنیم تا
-                  بشه هزینه پروژه رو برآورد کرد.
+                  بشه هزینه پروژه رو برآورد کرد
                 </p>
               </article>
               <article id="growth-timing">
@@ -207,7 +207,7 @@ export function SeoGrowthPage() {
                 </h3>
                 <p>
                   بعد از بررسی سایت، برنامه اجرا و نحوه سنجش تغییرات رو مشخص
-                  می‌کنیم. رتبه و زمان نتیجه تضمینی نیست.
+                  می‌کنیم رتبه و زمان نتیجه تضمینی نیست
                 </p>
               </article>
             </div>
@@ -248,7 +248,7 @@ export function SeoGrowthPage() {
         <BrandBanner
           id="growth-contact"
           title="بیا ببینیم از کجا شروع کنیم"
-          description="آدرس سایتت رو بفرست و بگو دوست داری چه چیزی بهتر بشه."
+          description="آدرس سایتت رو بفرست و بگو دوست داری چه چیزی بهتر بشه"
         >
           <div className={styles.actions}>
             <InquiryLink>درخواست بررسی سئو</InquiryLink>

@@ -41,7 +41,7 @@ const systemOptions = [
     icon: HardDrive,
     title: { fa: "آفلاین و محلی", en: "Local and offline" },
     description: {
-      fa: "ثبت و مشاهده اطلاعات روی همان رایانه، با مسیر مشخص پشتیبان‌گیری.",
+      fa: "ثبت و مشاهده اطلاعات روی همان رایانه، با مسیر مشخص پشتیبان‌گیری",
       en: "Enter and view data on the same computer with a clear way to back it up.",
     },
   },
@@ -52,7 +52,7 @@ const systemOptions = [
       en: "Shared access on a local network",
     },
     description: {
-      fa: "داده مشترک برای چند رایانه، با دسترسی متناسب با نقش هر کاربر.",
+      fa: "داده مشترک برای چند رایانه، با دسترسی متناسب با نقش هر کاربر",
       en: "Share data across computers, with access tailored to each user's role.",
     },
   },
@@ -60,7 +60,7 @@ const systemOptions = [
     icon: Printer,
     title: { fa: "چاپ و تجهیزات", en: "Printing and equipment" },
     description: {
-      fa: "چاپ فاکتور و لیبل، یا دریافت اطلاعات از دستگاه پس از بررسی رابط و مدل آن.",
+      fa: "چاپ فاکتور و لیبل، یا دریافت اطلاعات از دستگاه پس از بررسی رابط و مدل آن",
       en: "Print invoices and labels, or read data from equipment after checking the model and interface.",
     },
   },
@@ -68,7 +68,7 @@ const systemOptions = [
     icon: FileSpreadsheet,
     title: { fa: "ورود و خروجی فایل", en: "File imports and exports" },
     description: {
-      fa: "خواندن و بررسی داده‌های اکسل و CSV و تهیه خروجی متناسب با کار.",
+      fa: "خواندن و بررسی داده‌های اکسل و CSV و تهیه خروجی متناسب با کار",
       en: "Read and validate Excel and CSV data, then export it in the format your work requires.",
     },
   },
@@ -111,7 +111,7 @@ const solutionCards = [
   {
     title: { fa: "اداری و مدیریتی", en: "Office and operations" },
     text: {
-      fa: "فرم‌ها، پرونده‌ها، مشتریان و وضعیت کارها را در یک برنامه‌ی مشخص جمع کن.",
+      fa: "فرم‌ها، پرونده‌ها، مشتریان و وضعیت کارها را در یک برنامه‌ی مشخص جمع کن",
       en: "Bring forms, records, customers and task status into one application.",
     },
     icon: ClipboardList,
@@ -126,7 +126,7 @@ const solutionCards = [
       en: "Calculators and specialist tools",
     },
     text: {
-      fa: "قواعد محاسبه‌ی قیمت، هزینه یا نتیجه را یک‌بار تعریف کن و خروجی قابل پیگیری بگیر.",
+      fa: "قواعد محاسبه‌ی قیمت، هزینه یا نتیجه را یک‌بار تعریف کن و خروجی قابل پیگیری بگیر",
       en: "Define pricing, cost or calculation rules once and keep a record of the results.",
     },
     icon: Gauge,
@@ -138,7 +138,7 @@ const solutionCards = [
   {
     title: { fa: "ثبت و مدیریت اطلاعات", en: "Data entry and records" },
     text: {
-      fa: "داده‌های پراکنده را به رکوردهایی تبدیل کن که سریع پیدا، اصلاح و خروجی گرفته می‌شوند.",
+      fa: "داده‌های پراکنده را به رکوردهایی تبدیل کن که سریع پیدا، اصلاح و خروجی گرفته می‌شوند",
       en: "Turn scattered data into records your team can find, edit and export quickly.",
     },
     icon: Boxes,
@@ -150,7 +150,7 @@ const solutionCards = [
   {
     title: { fa: "انبار، سفارش و عملیات", en: "Inventory and order tracking" },
     text: {
-      fa: "ورود و خروج کالا، مراحل سفارش و مسئول هر مرحله را قابل مشاهده کن.",
+      fa: "ورود و خروج کالا، مراحل سفارش و مسئول هر مرحله را قابل مشاهده کن",
       en: "See stock movements, order stages and who is responsible for each step.",
     },
     icon: PackageCheck,
@@ -162,7 +162,7 @@ const solutionCards = [
   {
     title: { fa: "گزارش و داشبورد", en: "Reports and dashboards" },
     text: {
-      fa: "از فایل یا پایگاه داده به یک تصویر روشن از فروش، موجودی و عملکرد برس.",
+      fa: "از فایل یا پایگاه داده به یک تصویر روشن از فروش، موجودی و عملکرد برس",
       en: "Turn files and databases into a clear view of sales, stock and performance.",
     },
     icon: BarChart3,
@@ -174,7 +174,7 @@ const solutionCards = [
   {
     title: { fa: "فایل‌ها و Excel", en: "Files and Excel" },
     text: {
-      fa: "ترکیب، پاک‌سازی، تبدیل و پردازش انبوه فایل‌ها را از کار دستی جدا کن.",
+      fa: "ترکیب، پاک‌سازی، تبدیل و پردازش انبوه فایل‌ها را از کار دستی جدا کن",
       en: "Automate merging, cleaning and converting files in batches.",
     },
     icon: FileSpreadsheet,
@@ -189,42 +189,42 @@ const processSteps = [
   [
     "01",
     "شناخت کار واقعی",
-    "یک یا چند کار روزمره را قدم‌به‌قدم بررسی می‌کنیم.",
+    "یک یا چند کار روزمره را قدم‌به‌قدم بررسی می‌کنیم",
     "Understand the work",
     "We walk through one or more everyday tasks with your team.",
   ],
   [
     "02",
     "طراحی نسخه‌ی اول",
-    "ورودی، خروجی، نقش‌ها و صفحه‌های ضروری را مشخص می‌کنیم.",
+    "ورودی، خروجی، نقش‌ها و صفحه‌های ضروری را مشخص می‌کنیم",
     "Design the first version",
     "We define the inputs, outputs, roles and screens the first version needs.",
   ],
   [
     "03",
     "ساخت و اتصال",
-    "برنامه، داده، فایل‌ها و تجهیزات موردنیاز را به هم وصل می‌کنیم.",
+    "برنامه، داده، فایل‌ها و تجهیزات موردنیاز را به هم وصل می‌کنیم",
     "Build and connect",
     "We connect the application to the data, files and equipment your workflow depends on.",
   ],
   [
     "04",
     "آزمون روی محیط واقعی",
-    "نصب، چاپ، ورود فایل، دسترسی و سناریوهای خطا را می‌سنجیم.",
+    "نصب، چاپ، ورود فایل، دسترسی و سناریوهای خطا را می‌سنجیم",
     "Test in your environment",
     "We test installation, printing, imports, access and common failure scenarios.",
   ],
   [
     "05",
     "تحویل و آموزش",
-    "روش نصب، پشتیبان‌گیری و استفاده‌ی تیم را روشن می‌کنیم.",
+    "روش نصب، پشتیبان‌گیری و استفاده‌ی تیم را روشن می‌کنیم",
     "Hand over and train",
     "We show your team how to install, back up and use the software.",
   ],
   [
     "06",
     "نگهداری و توسعه",
-    "بعد از راه‌اندازی، مسیر اصلاح و قابلیت‌های بعدی مشخص می‌شود.",
+    "بعد از راه‌اندازی، مسیر اصلاح و قابلیت‌های بعدی مشخص می‌شود",
     "Maintain and improve",
     "After launch, we agree how to handle fixes and plan the next features.",
   ],
@@ -233,19 +233,19 @@ const processSteps = [
 const fallbackFaq = [
   [
     "نرم‌افزار بدون اینترنت هم کار می‌کند؟",
-    "اگر کار آفلاین جزو نیاز باشد، ذخیره‌سازی محلی و روش پشتیبان‌گیری از ابتدا طراحی می‌شود. اتصال به سرویس بیرونی همچنان به اینترنت نیاز دارد.",
+    "اگر کار آفلاین جزو نیاز باشد، ذخیره‌سازی محلی و روش پشتیبان‌گیری از ابتدا طراحی می‌شود اتصال به سرویس بیرونی همچنان به اینترنت نیاز دارد",
   ],
   [
     "می‌شود چند نفر هم‌زمان از برنامه استفاده کنند؟",
-    "بله؛ تعداد کاربران، محل ذخیره‌ی داده و شرایط شبکه در معماری و آزمون پذیرش لحاظ می‌شوند.",
+    "بله؛ تعداد کاربران، محل ذخیره‌ی داده و شرایط شبکه در معماری و آزمون پذیرش لحاظ می‌شوند",
   ],
   [
     "اطلاعات Excel یا برنامه‌ی قبلی قابل انتقال است؟",
-    "بعد از بررسی ساختار فایل، کیفیت داده و دسترسی به خروجی، محدوده‌ی انتقال و پاک‌سازی مشخص می‌شود.",
+    "بعد از بررسی ساختار فایل، کیفیت داده و دسترسی به خروجی، محدوده‌ی انتقال و پاک‌سازی مشخص می‌شود",
   ],
   [
     "برنامه روی چه نسخه‌ای از ویندوز نصب می‌شود؟",
-    "نسخه‌های هدف و پیش‌نیازهای نصب برای همان پروژه اعلام و روی محیط‌های توافق‌شده آزمایش می‌شوند.",
+    "نسخه‌های هدف و پیش‌نیازهای نصب برای همان پروژه اعلام و روی محیط‌های توافق‌شده آزمایش می‌شوند",
   ],
 ] as const;
 
@@ -325,7 +325,7 @@ export async function WindowsSoftwarePage() {
               </h1>
               <p className={styles.lead}>
                 {text(
-                  "ثبت سفارش، محاسبات، گزارش‌گیری یا کار با تجهیزات رو در برنامه‌ای جمع کن که برای روال کاری مجموعه‌ات ساخته شده.",
+                  "ثبت سفارش، محاسبات، گزارش‌گیری یا کار با تجهیزات رو در برنامه‌ای جمع کن که برای روال کاری مجموعه‌ات ساخته شده",
                   "Bring orders, calculations, reports or equipment into a desktop application designed around how your team works.",
                 )}
               </p>
@@ -434,7 +434,7 @@ export async function WindowsSoftwarePage() {
             </h2>
             <p>
               {text(
-                "مشکل همیشه از روش کارت نیست؛ گاهی ابزار مناسبی برای همان روش وجود ندارد.",
+                "مشکل همیشه از روش کارت نیست؛ گاهی ابزار مناسبی برای همان روش وجود ندارد",
                 "Sometimes the workflow is fine and you just need a tool that fits it.",
               )}
             </p>
@@ -442,27 +442,27 @@ export async function WindowsSoftwarePage() {
           <ul className={styles.problemList}>
             {[
               text(
-                "اطلاعات کاری بین چند فایل Excel پخش شده.",
+                "اطلاعات کاری بین چند فایل Excel پخش شده",
                 "Business data is scattered across spreadsheets.",
               ),
               text(
-                "هر روز محاسبات مشابه را چند بار انجام می‌دهی.",
+                "هر روز محاسبات مشابه را چند بار انجام می‌دهی",
                 "You repeat the same calculations several times a day.",
               ),
               text(
-                "برای چاپ فاکتور، لیبل یا گزارش چند مرحله طی می‌کنی.",
+                "برای چاپ فاکتور، لیبل یا گزارش چند مرحله طی می‌کنی",
                 "Printing an invoice, label or report takes several steps.",
               ),
               text(
-                "نرم‌افزار آماده با فرایند واقعی مجموعه هماهنگ نیست.",
+                "نرم‌افزار آماده با فرایند واقعی مجموعه هماهنگ نیست",
                 "Off-the-shelf tools do not fit your team's workflow.",
               ),
               text(
-                "باید اطلاعات یک دستگاه را دریافت و ثبت کنی.",
+                "باید اطلاعات یک دستگاه را دریافت و ثبت کنی",
                 "You need to capture and save data from a device.",
               ),
               text(
-                "بخشی از کار باید بدون اینترنت انجام شود.",
+                "بخشی از کار باید بدون اینترنت انجام شود",
                 "Part of the work needs to happen offline.",
               ),
             ].map((item) => (
@@ -485,7 +485,7 @@ export async function WindowsSoftwarePage() {
             </h2>
             <p>
               {text(
-                "نوع نرم‌افزار، امکانات و شیوه‌ی ذخیره‌ی اطلاعات را بر اساس کاری که واقعاً انجام می‌دهی مشخص می‌کنیم.",
+                "نوع نرم‌افزار، امکانات و شیوه‌ی ذخیره‌ی اطلاعات را بر اساس کاری که واقعاً انجام می‌دهی مشخص می‌کنیم",
                 "We choose the application, its features and the way it stores data based on the work you do every day.",
               )}
             </p>
@@ -522,7 +522,7 @@ export async function WindowsSoftwarePage() {
             </h2>
             <p>
               {text(
-                "از یک رایانه آفلاین تا چند کاربر روی شبکه داخلی، شیوه نصب رو بر اساس محل ذخیره داده، دستگاه‌ها و نیاز تیم مشخص می‌کنیم.",
+                "از یک رایانه آفلاین تا چند کاربر روی شبکه داخلی، شیوه نصب رو بر اساس محل ذخیره داده، دستگاه‌ها و نیاز تیم مشخص می‌کنیم",
                 "From one offline computer to multiple users on a local network, we plan the setup around your data, devices and team.",
               )}
             </p>
@@ -554,7 +554,7 @@ export async function WindowsSoftwarePage() {
             </h2>
             <p>
               {text(
-                "کد، داده‌ها و مشکلات برنامه رو بررسی می‌کنیم تا معلوم بشه چه بخش‌هایی رو می‌شه حفظ کرد و کجا به اصلاح یا بازسازی نیاز داریم.",
+                "کد، داده‌ها و مشکلات برنامه رو بررسی می‌کنیم تا معلوم بشه چه بخش‌هایی رو می‌شه حفظ کرد و کجا به اصلاح یا بازسازی نیاز داریم",
                 "We review the code, data and known issues to see what can stay and what needs a fix or a rebuild.",
               )}
             </p>
@@ -610,7 +610,7 @@ export async function WindowsSoftwarePage() {
             </h2>
             <p>
               {text(
-                "نسخه اول رو با کارهای روزمره تیمت می‌سنجیم. قبل از تحویل، نصب و مسیرهای اصلی رو در محیط توافق‌شده آزمایش می‌کنیم.",
+                "نسخه اول رو با کارهای روزمره تیمت می‌سنجیم قبل از تحویل، نصب و مسیرهای اصلی رو در محیط توافق‌شده آزمایش می‌کنیم",
                 "We check the first version against your team's daily tasks, then test installation and core workflows in the agreed environment before handover.",
               )}
             </p>
@@ -662,7 +662,7 @@ export async function WindowsSoftwarePage() {
             </h2>
             <p>
               {text(
-                "بگو امروز چطور انجامش می‌دی و چه خروجی‌ای لازم داری. از همین‌جا محدوده نسخه اول رو مشخص می‌کنیم.",
+                "بگو امروز چطور انجامش می‌دی و چه خروجی‌ای لازم داری از همین‌جا محدوده نسخه اول رو مشخص می‌کنیم",
                 "Tell us how you do it today and what result you need. We can use that to scope the first version.",
               )}
             </p>

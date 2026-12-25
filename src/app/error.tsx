@@ -18,8 +18,8 @@ export default function ErrorPage({
       </h1>
       <p className={styles.summary}>
         {locale === "fa"
-          ? "کمی بعد دوباره تلاش کنید. اگر موضوع فوری است با ۰۹۹۸۱۲۲۲۰۲۲ تماس بگیرید"
-          : "Please try again shortly, or call 09981222022 for an urgent inquiry."}
+          ? "کمی بعد دوباره تلاش کنید اگر موضوع فوری است با ۰۹۹۸۱۲۲۲۰۲۲ تماس بگیرید"
+          : "Please try again shortly, or call 09981222022 for an urgent inquiry"}
       </p>
       <div className={styles.actions}>
         <button className={styles.button} onClick={retry}>

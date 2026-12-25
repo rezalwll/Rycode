@@ -204,7 +204,7 @@ export async function GET(request: Request, context: Context) {
             take: 100,
           }),
         ]);
-        if (!lead) throw new HttpError(404, "درخواست پیدا نشد.");
+        if (!lead) throw new HttpError(404, "درخواست پیدا نشد");
         const actors = await db.user.findMany({
           where: { id: { in: [...new Set(history.map((row) => row.actorId))] } },
           select: { id: true, name: true },
@@ -372,7 +372,7 @@ export async function POST(request: Request, context: Context) {
           if (!project.translations.some((translation) => translation.locale === locale))
             throw new HttpError(
               409,
-              "زبان‌های پروژه تغییر کرده‌اند. صفحه را تازه کنید و دوباره ذخیره کنید.",
+              "زبان‌های پروژه تغییر کرده‌اند صفحه را تازه کنید و دوباره ذخیره کنید",
             );
           await tx.contentTranslation.update({
             where: { contentId_locale: { contentId: project.id, locale } },
@@ -428,7 +428,7 @@ export async function POST(request: Request, context: Context) {
           existing = current;
         }
         if (kind === "PROJECT" && input.slug !== existing?.slug && reservedProjectSlugs.has(input.slug))
-          throw new HttpError(409, "این نشانی در صفحه پروژه‌ها استفاده می‌شه. نشانی دیگری انتخاب کنید.");
+          throw new HttpError(409, "این نشانی در صفحه پروژه‌ها استفاده می‌شه نشانی دیگری انتخاب کنید");
         if (existing && existing.slug !== input.slug) {
           await tx.faq.updateMany({
             where: { scope: contentPath(existing).slice(1) },
@@ -557,7 +557,7 @@ export async function POST(request: Request, context: Context) {
         const [previous] = await tx.$queryRaw<{ status: LeadStatus }[]>`
           SELECT status FROM "Lead" WHERE id = ${input.id} FOR UPDATE
         `;
-        if (!previous) throw new HttpError(404, "درخواست پیدا نشد.");
+        if (!previous) throw new HttpError(404, "درخواست پیدا نشد");
         const changed = input.status && previous.status !== input.status;
         if (changed)
           await tx.lead.update({

@@ -22,10 +22,10 @@ export function insightFilters(query: URLSearchParams) {
     locale: query.get("locale") ?? "",
     page: query.get("page") ?? "",
   });
-  if (!parsed.success) throw new HttpError(400, "فیلتر گزارش معتبر نیست.");
+  if (!parsed.success) throw new HttpError(400, "فیلتر گزارش معتبر نیست");
   const { page, ...filters } = parsed.data;
   const canonical = page ? analyticsPath(page) : "";
-  if (canonical === null) throw new HttpError(400, "نشانی صفحه معتبر نیست.");
+  if (canonical === null) throw new HttpError(400, "نشانی صفحه معتبر نیست");
   return { ...filters, page: canonical };
 }
 

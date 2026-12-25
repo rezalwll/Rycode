@@ -46,8 +46,8 @@ export function WordPressRepairFlow({ children }: { children: ReactNode }) {
             سایتت به مشکل خورده؟ <strong>بیا ببینیم چی شده</strong>
           </p>
           <p className={styles.lead}>
-            از صفحه سفید و تداخل افزونه تا فرم تماس، ووکامرس و پرداخت. اول خطا
-            رو بررسی می‌کنیم تا معلوم بشه کدوم بخش به اصلاح نیاز داره.
+            از صفحه سفید و تداخل افزونه تا فرم تماس، ووکامرس و پرداخت اول خطا
+            رو بررسی می‌کنیم تا معلوم بشه کدوم بخش به اصلاح نیاز داره
           </p>
           <div className={styles.actions}>
             <a data-fill-button className={styles.primary} href="#wp-inquiry">
@@ -133,12 +133,12 @@ export function WordPressRepairFlow({ children }: { children: ReactNode }) {
         <div className={styles.inquiryCopy}>
           <h2 id="wp-inquiry-title">مشکل سایتت رو توضیح بده</h2>
           <p>
-            بگو چه اتفاقی افتاده، از کی متوجهش شدی و قبلش چه تغییری انجام شده.
-            آدرس عمومی سایت، اگر در دسترسه، به بررسی کمک می‌کنه.
+            بگو چه اتفاقی افتاده، از کی متوجهش شدی و قبلش چه تغییری انجام شده
+            آدرس عمومی سایت، اگر در دسترسه، به بررسی کمک می‌کنه
           </p>
           <p className={styles.note}>
             <TriangleAlert size={18} aria-hidden="true" /> رمز ورود، اطلاعات
-            پرداخت و کلید دسترسی رو توی فرم وارد نکن.
+            پرداخت و کلید دسترسی رو توی فرم وارد نکن
           </p>
         </div>
         <ContactForm
@@ -223,7 +223,7 @@ export function WordPressRepairFlow({ children }: { children: ReactNode }) {
               required
               placeholder={
                 choice === null
-                  ? "صفحه یا بخش درگیر و آخرین تغییری که انجام دادی رو بنویس."
+                  ? "صفحه یا بخش درگیر و آخرین تغییری که انجام دادی رو بنویس"
                   : issue.hint
               }
             />
